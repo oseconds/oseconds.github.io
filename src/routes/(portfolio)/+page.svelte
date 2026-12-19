@@ -17,6 +17,35 @@
     
     <meta property="og:url" content="https://oseconds.github.io/" />
     <meta property="og:type" content="website" />
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Person",
+                    "@id": "https://oseconds.github.io/#0seconds",
+                    "name": "0seconds",
+                    "url": "https://oseconds.github.io/",
+                    "jobTitle": "New Media Artist / Creative Technologist",
+                    "description": "Seoul-based new media artist working with realtime visuals, directional sound, and physical computing.",
+                    "sameAs": [
+                        "https://github.com/oseconds",
+                        "https://www.instagram.com/secondary_production/",
+                        "https://www.instagram.com/free0sfree0s/",
+                        "https://soundcloud.com/0seconds",
+                        "https://0seconds.bandcamp.com/"
+                    ]
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "https://oseconds.github.io/#website",
+                    "url": "https://oseconds.github.io/",
+                    "name": "0seconds — New Media Artist",
+                    "author": { "@id": "https://oseconds.github.io/#0seconds" }
+                }
+            ]
+        }
+    </script>
 </svelte:head>
 
 <main class="home-page">
@@ -26,8 +55,9 @@
             <p class="discipline">Audiovisual Artist / Creative Technologist</p>
         </div>
         <p class="introduction-copy">
-            Working across visuals, sound, realtime systems, generative
-            processes, and interactive media.
+            Seoul-based new media artist working across visuals, sound,
+            realtime systems, generative processes, and interactive media.
+            This is the official portfolio of 0seconds.
         </p>
     </header>
 

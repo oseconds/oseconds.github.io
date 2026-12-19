@@ -48,6 +48,18 @@
 <svelte:head>
 	<title>VOID-a — 0seconds</title>
 	<meta name="description" content="VOID-a (보이다), an interactive audiovisual installation from 2023." />
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "VisualArtwork",
+			"name": "VOID-a",
+			"url": "https://oseconds.github.io/work/void-a",
+			"dateCreated": "2023",
+			"artform": "Interactive audiovisual installation",
+			"description": "Interactive audiovisual installation with dual-display realtime visuals, viewer tracking, and a custom parametric directional speaker.",
+			"creator": { "@id": "https://oseconds.github.io/#0seconds" }
+		}
+	</script>
 </svelte:head>
 
 <main class="project-page" lang="en">
