@@ -1,3 +1,7 @@
+<script lang="ts">
+	import YouTubeFacade from '$lib/YouTubeFacade.svelte';
+</script>
+
 <svelte:head>
 	<title>Archive — 0seconds</title>
 </svelte:head>
@@ -11,16 +15,7 @@
 	<section class="embed-block">
 		<h2>yunè pinku — Heartbeat</h2>
 		<p>AI-generated music video.</p>
-		<div class="embed">
-			<iframe
-				src="https://www.youtube-nocookie.com/embed/XdIuk-2ph_k?rel=0&iv_load_policy=3"
-				title="yunè pinku - Heartbeat (AI Generated Music Video)"
-				loading="lazy"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-				referrerpolicy="strict-origin-when-cross-origin"
-				allowfullscreen
-			></iframe>
-		</div>
+		<YouTubeFacade id="XdIuk-2ph_k" title="yunè pinku - Heartbeat (AI Generated Music Video)" />
 	</section>
 </main>
 
