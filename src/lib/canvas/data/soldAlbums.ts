@@ -117,6 +117,8 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: 'pedlar',
 				artwork: '/media/Healthy-Amount/healthy-amount.jpg',
 				video: '/media/Healthy-Amount/healthy-amount-canvas.mp4',
+				bpm: 165,
+				recommendedBars: 4,
 				tags: ['pedlar', 'hander', 'Spotify Canvas'],
 				spotifyUrl: 'https://open.spotify.com/track/7nGOCdQiYlwnE4dH0wMZhE'
 			}
@@ -135,6 +137,8 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: '0seconds',
 				artwork: '/media/Blind-Minotaur/blind-minotaur.jpg',
 				video: '/media/Blind-Minotaur/blind-minotaur-canvas.mp4',
+				bpm: 140,
+				recommendedBars: 4,
 				tags: ['0seconds', 'Spotify Canvas'],
 				spotifyUrl: 'https://open.spotify.com/track/7tIjZ2lNfWzEkmDlNXdaiK'
 			}
