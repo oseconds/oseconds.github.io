@@ -14,6 +14,12 @@
 
     $effect(() => {
         const pathname = page.url.pathname;
+        const tab = page.url.searchParams.get('tab');
+
+        if (tab === 'all' || tab === 'available' || tab === 'demo' || tab === 'sold') {
+            activeTab = tab;
+            return;
+        }
 
         if (pathname.startsWith('/canvas/demo/')) {
             activeTab = 'demo';
