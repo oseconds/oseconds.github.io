@@ -11,15 +11,27 @@
 	<section class="embed-block">
 		<h2>Seoul Community Radio × MASIO Vol.1</h2>
 		<p>Realtime audio-reactive visuals operated across all five DJ sets.</p>
-		<div class="embed">
-			<iframe
-				src="https://www.youtube-nocookie.com/embed/videoseries?list=PLI25u_4pitFivBkwCHr26s4DFhXTiX8k5"
-				title="Seoul Community Radio × MASIO Vol.1"
-				loading="lazy"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-				referrerpolicy="strict-origin-when-cross-origin"
-				allowfullscreen
-			></iframe>
+		<div class="embed-grid">
+			<figure>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/-aJbXg090HA" title="Weissen: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<figcaption>Weissen</figcaption>
+			</figure>
+			<figure>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/aPHlkdAOD7M" title="Loxxey: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<figcaption>Loxxey</figcaption>
+			</figure>
+			<figure>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/iKJOuc8cZf4" title="0Seconds: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<figcaption>0Seconds</figcaption>
+			</figure>
+			<figure>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/lxSCsNMtf8U" title="Kidmoon: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<figcaption>Kidmoon</figcaption>
+			</figure>
+			<figure>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/vLk7XERfFOE" title="Coziest: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<figcaption>Coziest</figcaption>
+			</figure>
 		</div>
 	</section>
 
@@ -106,6 +118,22 @@
 	.embed {
 		aspect-ratio: 16 / 9;
 		background: #111;
+	}
+
+	.embed-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 24px;
+	}
+
+	.embed-grid figure {
+		margin: 0;
+	}
+
+	.embed-grid figcaption {
+		margin-top: 8px;
+		font-size: 14px;
+		opacity: 0.75;
 	}
 
 	.embed iframe {
