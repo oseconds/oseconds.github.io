@@ -7,6 +7,21 @@
 		<h1>Archive</h1>
 		<p>Selected visual archive.</p>
 	</header>
+
+	<section class="embed-block">
+		<h2>yunè pinku — Heartbeat</h2>
+		<p>AI-generated music video.</p>
+		<div class="embed">
+			<iframe
+				src="https://www.youtube-nocookie.com/embed/XdIuk-2ph_k"
+				title="yunè pinku - Heartbeat (AI Generated Music Video)"
+				loading="lazy"
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				referrerpolicy="strict-origin-when-cross-origin"
+				allowfullscreen
+			></iframe>
+		</div>
+	</section>
 </main>
 
 <style>
@@ -37,6 +52,37 @@
 		margin: 0 0 4px;
 		font-size: clamp(17px, 1.65vw, 21px);
 		line-height: 1.5;
+	}
+
+	.embed-block {
+		margin-top: clamp(48px, 7vw, 96px);
+		max-width: 960px;
+	}
+
+	.embed-block h2 {
+		margin: 0 0 8px;
+		font-size: clamp(24px, 3vw, 40px);
+		font-weight: 400;
+		letter-spacing: -0.03em;
+	}
+
+	.embed-block p {
+		margin: 0 0 20px;
+		font-size: 16px;
+		line-height: 1.5;
+		opacity: 0.75;
+	}
+
+	.embed {
+		aspect-ratio: 16 / 9;
+		background: #111;
+	}
+
+	.embed iframe {
+		width: 100%;
+		height: 100%;
+		display: block;
+		border: 0;
 	}
 
 	@media (max-width: 700px) {
