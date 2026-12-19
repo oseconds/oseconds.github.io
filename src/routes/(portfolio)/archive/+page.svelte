@@ -13,7 +13,7 @@
 		<p>AI-generated music video.</p>
 		<div class="embed">
 			<iframe
-				src="https://www.youtube-nocookie.com/embed/XdIuk-2ph_k"
+				src="https://www.youtube-nocookie.com/embed/XdIuk-2ph_k?rel=0&iv_load_policy=3"
 				title="yunè pinku - Heartbeat (AI Generated Music Video)"
 				loading="lazy"
 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

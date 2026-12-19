@@ -13,25 +13,33 @@
 		<p>Realtime audio-reactive visuals operated across all five DJ sets.</p>
 		<div class="embed-grid">
 			<figure>
-				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/-aJbXg090HA" title="Weissen: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/-aJbXg090HA?rel=0&iv_load_policy=3" title="Weissen: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 				<figcaption>Weissen</figcaption>
 			</figure>
 			<figure>
-				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/aPHlkdAOD7M" title="Loxxey: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/aPHlkdAOD7M?rel=0&iv_load_policy=3" title="Loxxey: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 				<figcaption>Loxxey</figcaption>
 			</figure>
 			<figure>
-				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/iKJOuc8cZf4" title="0Seconds: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/iKJOuc8cZf4?rel=0&iv_load_policy=3" title="0Seconds: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 				<figcaption>0Seconds</figcaption>
 			</figure>
 			<figure>
-				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/lxSCsNMtf8U" title="Kidmoon: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/lxSCsNMtf8U?rel=0&iv_load_policy=3" title="Kidmoon: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 				<figcaption>Kidmoon</figcaption>
 			</figure>
 			<figure>
-				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/vLk7XERfFOE" title="Coziest: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/vLk7XERfFOE?rel=0&iv_load_policy=3" title="Coziest: MASIO | Seoul Community Radio" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 				<figcaption>Coziest</figcaption>
 			</figure>
+		</div>
+	</section>
+
+	<section class="embed-block">
+		<h2>Seoul Community Radio × MASIO Vol.2 — 0seconds</h2>
+		<p>Live DJ set (UK Bass).</p>
+		<div class="embed">
+			<iframe src="https://www.youtube-nocookie.com/embed/Tigz4sFXdMM?rel=0&iv_load_policy=3" title="UK Bass - Oseconds | [MASIOMASIOMASIO] VOL.2 | SCR" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 		</div>
 	</section>
 
@@ -40,7 +48,7 @@
 		<p>Live DJ set.</p>
 		<div class="embed">
 			<iframe
-				src="https://www.youtube-nocookie.com/embed/okoevlOXfNw"
+				src="https://www.youtube-nocookie.com/embed/okoevlOXfNw?rel=0&iv_load_policy=3"
 				title="[CKNS x MASIO] 0seconds UKG SET"
 				loading="lazy"
 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -55,7 +63,7 @@
 		<p>Live VJ visuals.</p>
 		<div class="embed">
 			<iframe
-				src="https://www.youtube-nocookie.com/embed/QIxCEkG9jg8"
+				src="https://www.youtube-nocookie.com/embed/QIxCEkG9jg8?rel=0&iv_load_policy=3"
 				title="[CKNS X MASIO] K1d_Mo0n 여름 섞음 SUMMER MIX"
 				loading="lazy"
 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
