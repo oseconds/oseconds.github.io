@@ -103,5 +103,41 @@ export const soldAlbums: SoldAlbum[] = [
 					'https://open.spotify.com/track/76fK60jvhkrGtrzHUVGBDF?si=39fce8ff031e493b'
 			}
 		]
+	},
+	{
+		slug: 'healthy-amount',
+		title: 'Healthy Amount',
+		artist: 'pedlar',
+		artwork: '/media/Healthy-Amount/healthy-amount.jpg',
+		tracks: [
+			{
+				id: 'Healthy-Amount_1',
+				slug: 'healthy-amount',
+				title: 'Healthy Amount',
+				artist: 'pedlar',
+				artwork: '/media/Healthy-Amount/healthy-amount.jpg',
+				video: '/media/Healthy-Amount/healthy-amount-canvas.mp4',
+				tags: ['pedlar', 'hander', 'Spotify Canvas'],
+				spotifyUrl: 'https://open.spotify.com/track/7nGOCdQiYlwnE4dH0wMZhE'
+			}
+		]
+	},
+	{
+		slug: 'blind-minotaur',
+		title: 'Blind Minotaur',
+		artist: '0seconds',
+		artwork: '/media/Blind-Minotaur/blind-minotaur.jpg',
+		tracks: [
+			{
+				id: 'Blind-Minotaur_1',
+				slug: 'blind-minotaur',
+				title: 'Blind Minotaur',
+				artist: '0seconds',
+				artwork: '/media/Blind-Minotaur/blind-minotaur.jpg',
+				video: '/media/Blind-Minotaur/blind-minotaur-canvas.mp4',
+				tags: ['0seconds', 'Spotify Canvas'],
+				spotifyUrl: 'https://open.spotify.com/track/7tIjZ2lNfWzEkmDlNXdaiK'
+			}
+		]
 	}
 ];

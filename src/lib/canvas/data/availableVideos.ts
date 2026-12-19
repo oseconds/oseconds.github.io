@@ -4,7 +4,8 @@ export const availableVideos: VideoSource[] = [
 	{
 		id: 'leftfield-bass_1',
 		slug: 'leftfield-bass_1',
-		title: 'video source test',
+		title: 'Leftfield Bass',
+		artist: '0seconds',
 		video: '/media/Leftfield-Bass.mp4',
 		bpm: 100,
 		recommendedBars: 3,
@@ -17,7 +18,8 @@ export const availableVideos: VideoSource[] = [
 	{
 		id: 'house_1',
 		slug: 'house_1',
-		title: 'video source test 2',
+		title: 'House Loop',
+		artist: '0seconds',
 		video: '/media/house_1.mp4',
 		bpm: 128,
 		recommendedBars: 4,

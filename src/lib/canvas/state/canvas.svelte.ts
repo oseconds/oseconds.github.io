@@ -25,17 +25,17 @@ export interface CanvasState {
 }
 
 export const canvas = $state<CanvasState>({
-	selectedVideo: null,
+	selectedVideo: 'Shake-It-Hot_2',
 
-	title: 'default title test',
-	artist: '',
-	spotifyUrl: '',
+	title: 'Shake It Hot',
+	artist: 'Loxxey',
+	spotifyUrl: 'https://open.spotify.com/track/0FegU3srBP2gi8SAsN9f6z',
 
 	audio: null,
 	audioUrl: null,
 	audioName: '',
 
-	bpm: 135,
+	bpm: 140,
 	playbackRate: 1,
 
 	currentTime: 0,
