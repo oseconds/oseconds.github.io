@@ -17,6 +17,30 @@
 		<p>AI-generated music video.</p>
 		<YouTubeFacade id="XdIuk-2ph_k" title="yunè pinku - Heartbeat (AI Generated Music Video)" />
 	</section>
+
+	<section class="embed-block">
+		<h2>Contemporary Dance — Realtime Sound Visual</h2>
+		<p>Realtime audio-reactive visuals for contemporary dance. TouchDesigner.</p>
+		<YouTubeFacade id="f4WljP495sk" title="Contemporary Dance — Realtime Sound Visual 1" />
+	</section>
+
+	<section class="embed-block">
+		<h2>Contemporary Dance — Realtime Sound Visual 2</h2>
+		<p>Realtime audio-reactive visuals for contemporary dance. TouchDesigner.</p>
+		<YouTubeFacade id="fe_-hHbl5C4" title="Contemporary Dance — Realtime Sound Visual 2" />
+	</section>
+
+	<section class="embed-block">
+		<h2>Blind Minotaur — Visualizer</h2>
+		<p>Music visualizer for the 0seconds single.</p>
+		<YouTubeFacade id="wvWQ3BdPs1A" title="Blind Minotaur Led by a Girl through the Night (1934)" />
+	</section>
+
+	<section class="embed-block">
+		<h2>Dub — Ableton Live &amp; Max/MSP</h2>
+		<p>Early audiovisual system study.</p>
+		<YouTubeFacade id="lDcl0BRnLYw" title="Dub.AbletonLive&MaxMSP" />
+	</section>
 </main>
 
 <style>
