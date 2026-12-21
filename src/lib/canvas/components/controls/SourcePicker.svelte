@@ -26,8 +26,6 @@
 		return 'all';
 	});
 
-	const isDemoRoute = $derived(activeTab === 'demo');
-
 	const visibleVideos = $derived.by(() => {
 		const base =
 			activeTab === 'available'
@@ -110,15 +108,13 @@
             Sold
         </button>
 
-        {#if isDemoRoute}
-            <button
-                type="button"
-                class:active={activeTab === 'demo'}
-                onclick={() => selectTab('demo')}
-            >
-                Demo
-            </button>
-        {/if}
+        <button
+            type="button"
+            class:active={activeTab === 'demo'}
+            onclick={() => selectTab('demo')}
+        >
+            Demo
+        </button>
 
         {#if activeTab === 'available'}
             <button
