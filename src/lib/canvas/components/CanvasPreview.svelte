@@ -16,10 +16,18 @@
 		videos.find((video) => video.id === canvas.selectedVideo)
 	);
 
+	const activeAudioSrc = $derived(
+		canvas.audioUrl || selectedVideo?.audio || null
+	);
+
 	function togglePlayback() {
 		if (!videoElement) return;
 
 		if (videoElement.paused) {
+			if (audioElement && Number.isFinite(videoElement.duration) && videoElement.duration > 0) {
+				videoElement.currentTime = audioElement.currentTime % videoElement.duration;
+			}
+
 			const videoPlay = videoElement.play();
 
 			videoPlay.catch(() => {
@@ -27,8 +35,6 @@
 			});
 
 			if (audioElement) {
-				audioElement.currentTime = videoElement.currentTime;
-
 				audioElement.play().catch(() => {
 					// Audio playback can fail independently.
 				});
@@ -46,16 +52,31 @@
 		}
 	});
 
-	// Source 변경 시 자동 재생
+	// Source 변경 시 자동 재생 (분리 오디오 포함 동기화)
 	$effect(() => {
 		const videoId = canvas.selectedVideo;
+		const audioSrc = activeAudioSrc;
 
 		if (!videoId || !videoElement) return;
 
 		tick().then(() => {
-			videoElement?.play().catch(() => {
+			if (!videoElement) return;
+
+			videoElement.currentTime = 0;
+
+			if (audioElement && audioSrc) {
+				audioElement.currentTime = 0;
+			}
+
+			videoElement.play().catch(() => {
 				canvas.isPlaying = false;
 			});
+
+			if (audioElement && audioSrc) {
+				audioElement.play().catch(() => {
+					// Audio playback can fail independently.
+				});
+			}
 		});
 	});
 </script>
@@ -70,7 +91,7 @@
                 src={selectedVideo?.video}
                 loop
                 playsinline
-                muted={canvas.videoMuted}
+                muted={canvas.videoMuted || Boolean(activeAudioSrc)}
                 onplay={() => (canvas.isPlaying = true)}
                 onpause={() => (canvas.isPlaying = false)}
             >
@@ -81,10 +102,12 @@
 				No video selected
 			</div>
 		{/if}
-		{#if canvas.audioUrl}
+		{#if activeAudioSrc}
 			<audio
 				bind:this={audioElement}
-				src={canvas.audioUrl}
+				src={activeAudioSrc}
+				loop
+				muted={canvas.videoMuted}
 				ontimeupdate={() => {
 					if (audioElement) {
 						canvas.currentTime = audioElement.currentTime;

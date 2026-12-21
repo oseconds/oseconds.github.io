@@ -13,6 +13,7 @@ export interface VideoSource {
 	artwork?: string;
 	poster?: string;
 	video: string;
+	audio?: string;
 
 	bpm?: number;
 	recommendedBars?: number;

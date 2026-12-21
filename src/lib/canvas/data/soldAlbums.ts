@@ -14,6 +14,7 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: 'Loxxey',
 				artwork: '/media/Shake-It-Hot/SHAKE-IT-HOT.jpg',
 				video: '/media/SHAKEITHOT/CRASH-UP_slp.mp4',
+				audio: '/media/SHAKEITHOT/audio/crash-up.m4a',
 				bpm: 140,
 				recommendedBars: 4,
 				tags: [
@@ -33,6 +34,7 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: 'Loxxey',
 				artwork: '/media/Shake-It-Hot/SHAKE-IT-HOT.jpg',
 				video: '/media/SHAKEITHOT/SIH_slp.mp4',
+				audio: '/media/SHAKEITHOT/audio/shake-it-hot.m4a',
 				bpm: 140,
 				recommendedBars: 4,
 				tags: [
@@ -52,6 +54,7 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: 'Loxxey',
 				artwork: '/media/Shake-It-Hot/SHAKE-IT-HOT.jpg',
 				video: '/media/SHAKEITHOT/NO_ACTION_prob4.mp4',
+				audio: '/media/SHAKEITHOT/audio/no-action.m4a',
 				bpm: 140,
 				recommendedBars: 4,
 				tags: [
@@ -71,6 +74,7 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: 'Loxxey',
 				artwork: '/media/Shake-It-Hot/SHAKE-IT-HOT.jpg',
 				video: '/media/SHAKEITHOT/HYPER_prob4.mp4',
+				audio: '/media/SHAKEITHOT/audio/hyper.m4a',
 				bpm: 142,
 				recommendedBars: 4,
 				tags: [
@@ -90,6 +94,7 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: 'Loxxey',
 				artwork: '/media/Shake-It-Hot/SHAKE-IT-HOT.jpg',
 				video: '/media/SHAKEITHOT/DPWM_slp.mp4',
+				audio: '/media/SHAKEITHOT/audio/dpwm.m4a',
 				bpm: 140,
 				recommendedBars: 4,
 				tags: [
