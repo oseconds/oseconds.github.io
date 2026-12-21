@@ -122,10 +122,32 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: 'pedlar',
 				artwork: '/media/Healthy-Amount/healthy-amount.jpg',
 				video: '/media/Healthy-Amount/healthy-amount-canvas.mp4',
+				audio: '/media/Healthy-Amount/healthy-amount.m4a',
 				bpm: 165,
 				recommendedBars: 4,
 				tags: ['pedlar', 'hander', 'Spotify Canvas'],
 				spotifyUrl: 'https://open.spotify.com/track/7nGOCdQiYlwnE4dH0wMZhE'
+			}
+		]
+	},
+	{
+		slug: 'i-can-make-it-easy-for-you',
+		title: 'I Can Make It Easy for You',
+		artist: 'pedlar',
+		artwork: '/media/I-Can-Make-It-Easy-for-You/i-can-make-it-easy-for-you.jpg',
+		tracks: [
+			{
+				id: 'I-Can-Make-It-Easy-for-You_1',
+				slug: 'i-can-make-it-easy-for-you',
+				title: 'I Can Make It Easy for You',
+				artist: 'pedlar',
+				artwork: '/media/I-Can-Make-It-Easy-for-You/i-can-make-it-easy-for-you.jpg',
+				video: '/media/I-Can-Make-It-Easy-for-You/i-can-make-it-easy-for-you-canvas.mp4',
+				audio: '/media/I-Can-Make-It-Easy-for-You/i-can-make-it-easy-for-you.m4a',
+				bpm: 88,
+				recommendedBars: 2,
+				tags: ['pedlar', 'Spotify Canvas'],
+				spotifyUrl: 'https://open.spotify.com/track/0peJkJAJBjfdGZCmWPIRqK'
 			}
 		]
 	},
@@ -142,6 +164,7 @@ export const soldAlbums: SoldAlbum[] = [
 				artist: '0seconds',
 				artwork: '/media/Blind-Minotaur/blind-minotaur.jpg',
 				video: '/media/Blind-Minotaur/blind-minotaur-canvas.mp4',
+				audio: '/media/Blind-Minotaur/blind-minotaur.m4a',
 				bpm: 140,
 				recommendedBars: 4,
 				tags: ['0seconds', 'Spotify Canvas'],
