@@ -5,6 +5,8 @@ export interface CanvasState {
 
 	title: string;
 	artist: string;
+	titleCustomized: boolean;
+	artistCustomized: boolean;
 	spotifyUrl: string;
 
 	audio: File | null;
@@ -29,6 +31,8 @@ export const canvas = $state<CanvasState>({
 
 	title: 'Shake It Hot',
 	artist: 'Loxxey',
+	titleCustomized: false,
+	artistCustomized: false,
 	spotifyUrl: 'https://open.spotify.com/track/0FegU3srBP2gi8SAsN9f6z',
 
 	audio: null,

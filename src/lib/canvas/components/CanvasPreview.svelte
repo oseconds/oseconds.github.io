@@ -126,7 +126,7 @@
 				{/if}
 
 				<div class="track-info">
-					<div class="title">{canvas.title}</div>
+					<div class="title">{canvas.title || 'Track title'}</div>
 					<div class="artist">
 						{canvas.artist || 'Artist name'}
 					</div>

@@ -71,6 +71,9 @@
             <input
                 type="text"
                 bind:value={canvas.title}
+                oninput={() => {
+                    canvas.titleCustomized = canvas.title.trim().length > 0;
+                }}
                 placeholder="Track title"
             />
         </label>
@@ -80,6 +83,9 @@
             <input
                 type="text"
                 bind:value={canvas.artist}
+                oninput={() => {
+                    canvas.artistCustomized = canvas.artist.trim().length > 0;
+                }}
                 placeholder="Artist name"
             />
         </label>

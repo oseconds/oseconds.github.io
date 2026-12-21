@@ -11,6 +11,7 @@
 	type LibraryTab = 'all' | 'available' | 'demo' | 'sold';
 
     let activeTab = $state<LibraryTab>('all');
+    let sortByBpm = $state(false);
 
     $effect(() => {
         const pathname = page.url.pathname;
@@ -32,15 +33,22 @@
         }
     });
 
-    const visibleVideos = $derived(
-        activeTab === 'available'
-            ? availableVideos
-            : activeTab === 'demo'
-                ? demoVideos
-                : activeTab === 'sold'
-                    ? soldAlbums.flatMap((album) => album.tracks)
-                    : videos
-    );
+    const visibleVideos = $derived.by(() => {
+        const base =
+            activeTab === 'available'
+                ? availableVideos
+                : activeTab === 'demo'
+                    ? demoVideos
+                    : activeTab === 'sold'
+                        ? soldAlbums.flatMap((album) => album.tracks)
+                        : videos;
+
+        if (activeTab === 'available' && sortByBpm) {
+            return [...base].sort((a, b) => (a.bpm ?? Infinity) - (b.bpm ?? Infinity));
+        }
+
+        return base;
+    });
 
     function selectTab(tab: LibraryTab) {
         activeTab = tab;
@@ -54,16 +62,23 @@
     }
 
 	function selectVideo(id: string) {
-	const video = videos.find((item) => item.id === id);
+		const video = videos.find((item) => item.id === id);
 
-	if (!video) return;
+		if (!video) return;
 
-	canvas.selectedVideo = video.id;
-	canvas.title = video.title;
-	canvas.artist = video.artist ?? '';
-	canvas.spotifyUrl = video.spotifyUrl ?? '';
-	canvas.bpm = video.bpm ?? 0;
-    }
+		canvas.selectedVideo = video.id;
+
+		if (!canvas.titleCustomized) {
+			canvas.title = video.title;
+		}
+
+		if (!canvas.artistCustomized) {
+			canvas.artist = video.artist ?? '';
+		}
+
+		canvas.spotifyUrl = video.spotifyUrl ?? '';
+		canvas.bpm = video.bpm ?? 0;
+	}
 </script>
 
 <div class="library">
@@ -99,6 +114,19 @@
         >
             Sold
         </button>
+
+        {#if activeTab === 'available'}
+            <button
+                type="button"
+                class="sort-toggle"
+                class:active={sortByBpm}
+                aria-pressed={sortByBpm}
+                title={sortByBpm ? 'Switch to curated visual order' : 'Sort by BPM ascending'}
+                onclick={() => (sortByBpm = !sortByBpm)}
+            >
+                BPM ↑
+            </button>
+        {/if}
 	</div>
 
 	<div class="grid">
@@ -261,8 +289,14 @@
 
     .tabs {
         display: flex;
+        flex-wrap: wrap;
+        align-items: center;
         gap: 6px;
         margin-bottom: 14px;
+    }
+
+    .tabs .sort-toggle {
+        margin-left: auto;
     }
 
     .tabs button {
