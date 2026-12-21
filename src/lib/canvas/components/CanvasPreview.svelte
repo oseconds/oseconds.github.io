@@ -183,27 +183,7 @@
 					<div class="volume-anchor" bind:this={volumeAnchor}>
 						{#if volumeOpen}
 							<div class="volume-popover" role="group" aria-label="Volume control">
-								<button
-									class="popover-mute"
-									type="button"
-									onclick={toggleCanvasMute}
-									aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
-									aria-pressed={canvas.videoMuted}
-								>
-									{#if canvas.videoMuted || canvas.volume === 0}
-										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-											<path d="M11 5 6 9H3v6h3l5 4V5Z" />
-											<path d="m17 9 4 4" />
-											<path d="m21 9-4 4" />
-										</svg>
-									{:else}
-										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-											<path d="M11 5 6 9H3v6h3l5 4V5Z" />
-											<path d="M15.5 8.5a5 5 0 0 1 0 7" />
-											<path d="M18 6a9 9 0 0 1 0 12" />
-										</svg>
-									{/if}
-								</button>
+								<span class="volume-pct">{canvas.videoMuted ? '0' : Math.round(canvas.volume * 100)}</span>
 
 								<input
 									class="volume-range"
@@ -220,7 +200,27 @@
 									aria-label="Volume"
 								/>
 
-								<span class="volume-pct">{canvas.videoMuted ? '0%' : `${Math.round(canvas.volume * 100)}%`}</span>
+								<button
+									class="popover-mute"
+									type="button"
+									onclick={toggleCanvasMute}
+									aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
+									aria-pressed={canvas.videoMuted}
+								>
+									{#if canvas.videoMuted || canvas.volume === 0}
+										<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+											<path d="m17 9 4 4" />
+											<path d="m21 9-4 4" />
+										</svg>
+									{:else}
+										<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+											<path d="M15.5 8.5a5 5 0 0 1 0 7" />
+											<path d="M18 6a9 9 0 0 1 0 12" />
+										</svg>
+									{/if}
+								</button>
 							</div>
 						{/if}
 
@@ -247,15 +247,6 @@
 							{/if}
 						</button>
 					</div>
-
-					<button
-						class="play-button"
-						type="button"
-						onclick={togglePlayback}
-						aria-label={canvas.isPlaying ? 'Pause' : 'Play'}
-					>
-						{canvas.isPlaying ? '❚❚' : '▶'}
-					</button>
 				</div>
 			</div>
 
@@ -338,35 +329,6 @@
 	.track-info {
 		min-width: 0;
 		flex: 1;
-	}
-
-	.play-button {
-		flex: 0 0 auto;
-
-		width: 40px;
-		height: 40px;
-
-		display: grid;
-		place-items: center;
-
-		padding: 0;
-		border: 0;
-		border-radius: 50%;
-
-		background: rgba(255, 255, 255, 0.96);
-		color: #111;
-
-		font-size: 13px;
-		font-weight: 700;
-
-		cursor: pointer;
-		pointer-events: auto;
-
-		transition: transform 120ms ease;
-	}
-
-	.play-button:hover {
-		transform: scale(1.05);
 	}
 
 	.bottom {
@@ -456,17 +418,18 @@
 
 	.volume-popover {
 		position: absolute;
-		right: -48px;
+		left: 50%;
 		bottom: calc(100% + 10px);
+		transform: translateX(-50%);
 		z-index: 4;
 
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		gap: 7px;
+		gap: 8px;
 
-		width: 158px;
-		height: 32px;
-		padding: 0 9px 0 6px;
+		width: 34px;
+		padding: 9px 0 6px;
 
 		border: 1px solid rgba(255, 255, 255, 0.16);
 		border-radius: 999px;
@@ -485,7 +448,7 @@
 		border: 0;
 		border-radius: 50%;
 		background: transparent;
-		color: rgba(255, 255, 255, 0.85);
+		color: rgba(255, 255, 255, 0.82);
 		cursor: pointer;
 	}
 
@@ -495,19 +458,19 @@
 	}
 
 	.volume-range {
-		flex: 1;
-		min-width: 0;
-		height: 14px;
+		width: 14px;
+		height: 80px;
 		margin: 0;
+		writing-mode: vertical-lr;
+		direction: rtl;
 		accent-color: white;
 		cursor: pointer;
 	}
 
 	.volume-pct {
-		flex: 0 0 26px;
-		text-align: right;
 		color: rgba(255, 255, 255, 0.72);
 		font-size: 9px;
+		line-height: 1;
 		font-variant-numeric: tabular-nums;
 	}
 
