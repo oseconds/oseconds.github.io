@@ -146,13 +146,21 @@
 				aria-label={`Select ${video.title}`}
 			>
 				<div class="thumbnail">
-					<video
-						src={video.video}
-						poster={video.poster}
-						muted
-						playsinline
-						preload={video.poster ? 'none' : 'metadata'}
-					></video>
+					{#if video.poster}
+						<img
+							src={video.poster}
+							alt=""
+							loading="lazy"
+							decoding="async"
+						/>
+					{:else}
+						<video
+							src={video.video}
+							muted
+							playsinline
+							preload="metadata"
+						></video>
+					{/if}
 
 					{#if activeTab === 'all' && soldIdSet.has(video.id)}
 						<span class="sold-badge">SOLD</span>
@@ -280,6 +288,7 @@
         background: #222;
     }
 
+    .thumbnail img,
     .thumbnail video {
         width: 100%;
         height: 100%;

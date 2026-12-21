@@ -126,6 +126,7 @@
 			<video
                 bind:this={videoElement}
                 src={selectedVideo?.video}
+                poster={selectedVideo?.poster}
                 loop
                 playsinline
                 muted={canvas.videoMuted || Boolean(activeAudioSrc)}
