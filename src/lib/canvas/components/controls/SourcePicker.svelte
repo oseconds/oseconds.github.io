@@ -10,8 +10,12 @@
 
 	type LibraryTab = 'all' | 'available' | 'demo' | 'sold';
 
+    const soldVideos = soldAlbums.flatMap((album) => album.tracks);
+    const soldIdSet = new Set(soldVideos.map((video) => video.id));
+
     let activeTab = $state<LibraryTab>('all');
     let sortByBpm = $state(false);
+    const isDemoRoute = $derived(page.url.pathname.startsWith('/canvas/demo/'));
 
     $effect(() => {
         const pathname = page.url.pathname;
@@ -40,8 +44,8 @@
                 : activeTab === 'demo'
                     ? demoVideos
                     : activeTab === 'sold'
-                        ? soldAlbums.flatMap((album) => album.tracks)
-                        : videos;
+                        ? soldVideos
+                        : [...soldVideos, ...availableVideos];
 
         if (activeTab === 'available' && sortByBpm) {
             return [...base].sort((a, b) => (a.bpm ?? Infinity) - (b.bpm ?? Infinity));
@@ -55,6 +59,15 @@
 
         if (tab === 'demo') {
             goto('/canvas/demo/crumble', {
+                noScroll: true,
+                keepFocus: true
+            });
+            return;
+        }
+
+        if (page.url.pathname.startsWith('/canvas/demo/')) {
+            const target = tab === 'all' ? '/canvas-preview' : `/canvas-preview?tab=${tab}`;
+            goto(target, {
                 noScroll: true,
                 keepFocus: true
             });
@@ -101,19 +114,21 @@
 
         <button
             type="button"
-            class:active={activeTab === 'demo'}
-            onclick={() => selectTab('demo')}
-        >
-            Demo
-        </button>
-
-        <button
-            type="button"
             class:active={activeTab === 'sold'}
             onclick={() => selectTab('sold')}
         >
             Sold
         </button>
+
+        {#if isDemoRoute}
+            <button
+                type="button"
+                class:active={activeTab === 'demo'}
+                onclick={() => selectTab('demo')}
+            >
+                Demo
+            </button>
+        {/if}
 
         {#if activeTab === 'available'}
             <button
@@ -144,10 +159,15 @@
                     <div class="thumbnail">
                         <video
                             src={video.video}
+                            poster={video.poster}
                             muted
                             playsinline
-                            preload="metadata"
+                            preload={video.poster ? 'none' : 'metadata'}
                         ></video>
+
+                        {#if activeTab === 'all' && soldIdSet.has(video.id)}
+                            <span class="sold-badge">SOLD</span>
+                        {/if}
 
                         <div class="overlay">
                             <div class="title">{video.title}</div>
@@ -252,6 +272,21 @@
         height: 100%;
         display: block;
         object-fit: cover;
+    }
+
+    .sold-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 2px 6px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        background: rgba(10, 10, 10, 0.72);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        backdrop-filter: blur(4px);
     }
 
     .overlay {

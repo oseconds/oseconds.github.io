@@ -11,6 +11,7 @@ export interface VideoSource {
 	title: string;
 	artist?: string;
 	artwork?: string;
+	poster?: string;
 	video: string;
 
 	bpm?: number;
