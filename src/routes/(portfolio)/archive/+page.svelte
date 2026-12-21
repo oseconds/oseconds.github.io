@@ -14,7 +14,7 @@
 
 	<section class="embed-block">
 		<h2>OUMTT — Human Exhibition: 空</h2>
-		<p>Immersive dance performance exhibition video.</p>
+		<p>Projection video for an immersive dance performance exhibition.</p>
 		<YouTubeFacade id="MY0nYj8Gc2Q" title="OUMTT — Human Exhibition: 空" />
 	</section>
 
