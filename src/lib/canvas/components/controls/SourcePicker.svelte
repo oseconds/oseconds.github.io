@@ -168,15 +168,14 @@
 						<div class="meta">
 							<span>{video.bpm ?? '—'} BPM</span>
 
-							{#if video.tags[0]}
+							{#if soldIdSet.has(video.id) && video.artist}
 								<span>·</span>
-								<span>{video.tags[0]}</span>
+								<span class="meta-label">{video.artist}</span>
+							{:else if video.tags[0]}
+								<span>·</span>
+								<span class="meta-label">{video.tags[0]}</span>
 							{/if}
 						</div>
-
-						{#if activeTab === 'sold' && video.artist}
-							<div class="artist">{video.artist}</div>
-						{/if}
 					</div>
 				</div>
 			</button>
@@ -328,16 +327,17 @@
 
     .meta {
         display: flex;
+        align-items: center;
         gap: 4px;
         margin-top: 4px;
         color: rgba(255, 255, 255, 0.7);
         font-size: 10px;
+        white-space: nowrap;
     }
 
-    .artist {
-	margin-top: 3px;
-	color: rgba(255, 255, 255, 0.65);
-	font-size: 10px;
+    .meta-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .tabs {
