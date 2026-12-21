@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { VideoSource } from '$lib/canvas/data/types';
 	import { canvas, selectCanvasVideo } from '$lib/canvas/state/canvas.svelte';
 	import { videos } from '$lib/canvas/data/videos';
 	import { availableVideos } from '$lib/canvas/data/availableVideos';
@@ -133,62 +134,78 @@
         {/if}
 	</div>
 
+	{#snippet videoCard(video: VideoSource)}
+		<div
+			class:selected={canvas.selectedVideo === video.id}
+			class="card"
+		>
+			<button
+				type="button"
+				class="card-main"
+				onclick={() => selectVideo(video.id)}
+				aria-label={`Select ${video.title}`}
+			>
+				<div class="thumbnail">
+					<video
+						src={video.video}
+						poster={video.poster}
+						muted
+						playsinline
+						preload={video.poster ? 'none' : 'metadata'}
+					></video>
+
+					{#if activeTab === 'all' && soldIdSet.has(video.id)}
+						<span class="sold-badge">SOLD</span>
+					{/if}
+
+					<div class="overlay">
+						<div class="title">{video.title}</div>
+
+						<div class="meta">
+							<span>{video.bpm ?? '—'} BPM</span>
+
+							{#if video.tags[0]}
+								<span>·</span>
+								<span>{video.tags[0]}</span>
+							{/if}
+						</div>
+
+						{#if activeTab === 'sold' && video.artist}
+							<div class="artist">{video.artist}</div>
+						{/if}
+					</div>
+				</div>
+			</button>
+
+			{#if activeTab === 'sold' && video.spotifyUrl}
+				<a
+					class="spotify"
+					href={video.spotifyUrl}
+					target="_blank"
+					rel="noreferrer"
+				>
+					View on Spotify ↗
+				</a>
+			{/if}
+		</div>
+	{/snippet}
+
 	<div class="grid">
-		{#each visibleVideos as video}
-            <div
-                class:selected={canvas.selectedVideo === video.id}
-                class="card"
-            >
-                <button
-                    type="button"
-                    class="card-main"
-                    onclick={() => selectVideo(video.id)}
-                    aria-label={`Select ${video.title}`}
-                >
-                    <div class="thumbnail">
-                        <video
-                            src={video.video}
-                            poster={video.poster}
-                            muted
-                            playsinline
-                            preload={video.poster ? 'none' : 'metadata'}
-                        ></video>
+		{#if activeTab === 'all'}
+			{#each soldVideos as video (video.id)}
+				{@render videoCard(video)}
+			{/each}
 
-                        {#if activeTab === 'all' && soldIdSet.has(video.id)}
-                            <span class="sold-badge">SOLD</span>
-                        {/if}
+			<div class="section-divider" aria-hidden="true"></div>
 
-                        <div class="overlay">
-                            <div class="title">{video.title}</div>
-
-                            <div class="meta">
-                                <span>{video.bpm ?? '—'} BPM</span>
-
-                                {#if video.tags[0]}
-                                    <span>·</span>
-                                    <span>{video.tags[0]}</span>
-                                {/if}
-                            </div>
-
-                            {#if activeTab === 'sold' && video.artist}
-                                <div class="artist">{video.artist}</div>
-                            {/if}
-                        </div>
-                    </div>
-                </button>
-
-                {#if activeTab === 'sold' && video.spotifyUrl}
-                    <a
-                        class="spotify"
-                        href={video.spotifyUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        View on Spotify ↗
-                    </a>
-                {/if}
-            </div>
-        {/each}
+			{#each availableVideos as video (video.id)}
+				{@render videoCard(video)}
+			{/each}
+		{:else}
+			{#each visibleVideos as video (video.id)}
+				{@render videoCard(video)}
+			{/each}
+		{/if}
 	</div>
 </div>
 
@@ -201,6 +218,13 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+    }
+
+    .section-divider {
+        grid-column: 1 / -1;
+        height: 1px;
+        margin: 4px 0;
+        background: #222;
     }
 
     .card {
