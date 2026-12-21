@@ -1,3 +1,5 @@
+import type { VideoSource } from '$lib/canvas/data/types';
+
 export type PreviewMode = 'expanded' | 'compact' | 'hidden';
 
 export interface CanvasState {
@@ -51,3 +53,18 @@ export const canvas = $state<CanvasState>({
 	isPlaying: false,
 	videoMuted: false,
 });
+
+export function selectCanvasVideo(video: VideoSource) {
+	canvas.selectedVideo = video.id;
+
+	if (!canvas.titleCustomized) {
+		canvas.title = video.title;
+	}
+
+	if (!canvas.artistCustomized) {
+		canvas.artist = video.artist ?? '';
+	}
+
+	canvas.spotifyUrl = video.spotifyUrl ?? '';
+	canvas.bpm = video.bpm ?? 0;
+}

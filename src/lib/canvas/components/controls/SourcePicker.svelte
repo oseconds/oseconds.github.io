@@ -1,96 +1,85 @@
 <script lang="ts">
-	import { canvas } from '$lib/canvas/state/canvas.svelte';
+	import { canvas, selectCanvasVideo } from '$lib/canvas/state/canvas.svelte';
 	import { videos } from '$lib/canvas/data/videos';
 	import { availableVideos } from '$lib/canvas/data/availableVideos';
 	import { soldAlbums } from '$lib/canvas/data/soldAlbums';
-    import { demoVideos } from '$lib/canvas/data/demoVideos';
+	import { demoVideos } from '$lib/canvas/data/demoVideos';
 
-    import { page } from '$app/state';
-    import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
 
 	type LibraryTab = 'all' | 'available' | 'demo' | 'sold';
 
-    const soldVideos = soldAlbums.flatMap((album) => album.tracks);
-    const soldIdSet = new Set(soldVideos.map((video) => video.id));
+	const soldVideos = soldAlbums.flatMap((album) => album.tracks);
+	const soldIdSet = new Set(soldVideos.map((video) => video.id));
+	const availableIdSet = new Set(availableVideos.map((video) => video.id));
 
-    let activeTab = $state<LibraryTab>('all');
-    let sortByBpm = $state(false);
-    const isDemoRoute = $derived(page.url.pathname.startsWith('/canvas/demo/'));
+	let sortByBpm = $state(false);
 
-    $effect(() => {
-        const pathname = page.url.pathname;
-        const tab = page.url.searchParams.get('tab');
+	const activeTab = $derived.by<LibraryTab>(() => {
+		const pathname = page.url.pathname;
 
-        if (tab === 'all' || tab === 'available' || tab === 'demo' || tab === 'sold') {
-            activeTab = tab;
-            return;
-        }
+		if (pathname.startsWith('/canvas/demo')) return 'demo';
+		if (pathname.startsWith('/canvas/available')) return 'available';
+		if (pathname.startsWith('/canvas/sold')) return 'sold';
+		return 'all';
+	});
 
-        if (pathname.startsWith('/canvas/demo/')) {
-            activeTab = 'demo';
-        } else if (pathname.startsWith('/canvas/available/')) {
-            activeTab = 'available';
-        } else if (pathname.startsWith('/canvas/sold/')) {
-            activeTab = 'sold';
-        } else {
-            activeTab = 'all';
-        }
-    });
+	const isDemoRoute = $derived(activeTab === 'demo');
 
-    const visibleVideos = $derived.by(() => {
-        const base =
-            activeTab === 'available'
-                ? availableVideos
-                : activeTab === 'demo'
-                    ? demoVideos
-                    : activeTab === 'sold'
-                        ? soldVideos
-                        : [...soldVideos, ...availableVideos];
+	const visibleVideos = $derived.by(() => {
+		const base =
+			activeTab === 'available'
+				? availableVideos
+				: activeTab === 'demo'
+					? demoVideos
+					: activeTab === 'sold'
+						? soldVideos
+						: [...soldVideos, ...availableVideos];
 
-        if (activeTab === 'available' && sortByBpm) {
-            return [...base].sort((a, b) => (a.bpm ?? Infinity) - (b.bpm ?? Infinity));
-        }
+		if (activeTab === 'available' && sortByBpm) {
+			return [...base].sort((a, b) => (a.bpm ?? Infinity) - (b.bpm ?? Infinity));
+		}
 
-        return base;
-    });
+		return base;
+	});
 
-    function selectTab(tab: LibraryTab) {
-        activeTab = tab;
+	function selectTab(tab: LibraryTab) {
+		const target =
+			tab === 'available'
+				? '/canvas/available'
+				: tab === 'sold'
+					? '/canvas/sold'
+					: tab === 'demo'
+						? '/canvas/demo/crumble'
+						: '/canvas';
 
-        if (tab === 'demo') {
-            goto('/canvas/demo/crumble', {
-                noScroll: true,
-                keepFocus: true
-            });
-            return;
-        }
-
-        if (page.url.pathname.startsWith('/canvas/demo/')) {
-            const target = tab === 'all' ? '/canvas-preview' : `/canvas-preview?tab=${tab}`;
-            goto(target, {
-                noScroll: true,
-                keepFocus: true
-            });
-        }
-    }
+		if (page.url.pathname !== target) {
+			goto(target, {
+				noScroll: true,
+				keepFocus: true
+			});
+		}
+	}
 
 	function selectVideo(id: string) {
 		const video = videos.find((item) => item.id === id);
 
 		if (!video) return;
 
-		canvas.selectedVideo = video.id;
+		selectCanvasVideo(video);
 
-		if (!canvas.titleCustomized) {
-			canvas.title = video.title;
+		if (activeTab === 'available' && availableIdSet.has(video.id)) {
+			const target = `/canvas/available/${video.slug}`;
+			if (page.url.pathname !== target) {
+				goto(target, { noScroll: true, keepFocus: true, replaceState: true });
+			}
+		} else if (activeTab === 'sold' && soldIdSet.has(video.id)) {
+			const target = `/canvas/sold/${video.slug}`;
+			if (page.url.pathname !== target) {
+				goto(target, { noScroll: true, keepFocus: true, replaceState: true });
+			}
 		}
-
-		if (!canvas.artistCustomized) {
-			canvas.artist = video.artist ?? '';
-		}
-
-		canvas.spotifyUrl = video.spotifyUrl ?? '';
-		canvas.bpm = video.bpm ?? 0;
 	}
 </script>
 

@@ -18,6 +18,7 @@ export function load({ params }) {
 	}
 
 	return {
-		videos
+		videos,
+		exactVideoId: videos[0]?.id
 	};
 }

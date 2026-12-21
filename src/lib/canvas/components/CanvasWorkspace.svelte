@@ -1,9 +1,43 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import CanvasPreview from '$lib/canvas/components/CanvasPreview.svelte';
 	import SourcePicker from '$lib/canvas/components/controls/SourcePicker.svelte';
 	import Controls from '$lib/canvas/components/controls/Controls.svelte';
+	import { videos } from '$lib/canvas/data/videos';
+	import { canvas, selectCanvasVideo } from '$lib/canvas/state/canvas.svelte';
+
+	let {
+		exactVideoId,
+		defaultVideoId,
+		tabVideoIds
+	}: {
+		exactVideoId?: string;
+		defaultVideoId?: string;
+		tabVideoIds?: string[];
+	} = $props();
 
 	let togglePreviewPlayback = $state<() => void>(() => {});
+
+	$effect(() => {
+		const targetExact = exactVideoId;
+		const targetDefault = defaultVideoId;
+		const allowedIds = tabVideoIds;
+
+		untrack(() => {
+			if (targetExact) {
+				if (canvas.selectedVideo !== targetExact) {
+					const video = videos.find((item) => item.id === targetExact);
+					if (video) selectCanvasVideo(video);
+				}
+				return;
+			}
+
+			if (targetDefault && allowedIds && (!canvas.selectedVideo || !allowedIds.includes(canvas.selectedVideo))) {
+				const video = videos.find((item) => item.id === targetDefault);
+				if (video) selectCanvasVideo(video);
+			}
+		});
+	});
 </script>
 
 <div class="page">
