@@ -13,9 +13,9 @@
 	</header>
 
 	<section class="embed-block">
-		<h2>OUMT</h2>
-		<p>Exhibition delivery video.</p>
-		<YouTubeFacade id="MY0nYj8Gc2Q" title="OUMT" />
+		<h2>OUMTT — Human Exhibition: Gong</h2>
+		<p>Immersive dance performance exhibition. Delivery video, Season 07-09.</p>
+		<YouTubeFacade id="MY0nYj8Gc2Q" title="OUMTT — Human Exhibition: Gong" />
 	</section>
 
 	<section class="embed-block">
