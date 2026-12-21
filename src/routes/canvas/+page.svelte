@@ -1,3 +1,1 @@
-<svelte:head>
-	<title>Canvas Preview — 0seconds</title>
-</svelte:head>
+<!-- Metadata and workspace are rendered by src/routes/canvas/+layout.svelte -->

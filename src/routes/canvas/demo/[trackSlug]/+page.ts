@@ -17,8 +17,18 @@ export function load({ params }) {
 		throw error(404, 'Demo not found');
 	}
 
+	const first = videos[0];
+	const trackTitle = first?.demoTrackTitle ?? 'Demo';
+
 	return {
 		videos,
-		exactVideoId: videos[0]?.id
+		exactVideoId: first?.id,
+		meta: {
+			title: `${trackTitle} — Canvas Preview`,
+			description: first?.artist
+				? `Spotify Canvas demo candidates for ${trackTitle} by ${first.artist}.`
+				: `Spotify Canvas demo candidates for ${trackTitle}.`,
+			image: first?.poster ?? '/media/posters/crumble_01.jpg'
+		}
 	};
 }

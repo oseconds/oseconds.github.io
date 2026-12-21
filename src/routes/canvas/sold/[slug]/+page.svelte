@@ -1,7 +1,1 @@
-<script lang="ts">
-	let { data } = $props();
-</script>
-
-<svelte:head>
-	<title>{data.video.title} — {data.video.artist ?? data.album.artist}</title>
-</svelte:head>
+<!-- Metadata and workspace are rendered by src/routes/canvas/+layout.svelte -->

@@ -18,20 +18,33 @@ export function load({ params }) {
 	for (const album of soldAlbums) {
 		const track = album.tracks.find((item) => item.slug === params.slug);
 		if (track) {
+			const artist = track.artist ?? album.artist;
 			return {
 				album,
 				video: track,
-				exactVideoId: track.id
+				exactVideoId: track.id,
+				meta: {
+					title: `${track.title} — ${artist}`,
+					description: `Released Spotify Canvas for ${track.title} by ${artist}.`,
+					image: track.poster ?? '/media/posters/shake-it-hot.jpg'
+				}
 			};
 		}
 	}
 
 	const album = soldAlbums.find((item) => item.slug === params.slug);
 	if (album && album.tracks[0]) {
+		const track = album.tracks[0];
+		const artist = track.artist ?? album.artist;
 		return {
 			album,
-			video: album.tracks[0],
-			exactVideoId: album.tracks[0].id
+			video: track,
+			exactVideoId: track.id,
+			meta: {
+				title: `${track.title} — ${artist}`,
+				description: `Released Spotify Canvas for ${track.title} by ${artist}.`,
+				image: track.poster ?? '/media/posters/shake-it-hot.jpg'
+			}
 		};
 	}
 

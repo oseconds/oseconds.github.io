@@ -31,7 +31,7 @@
 			activeTab === 'available'
 				? availableVideos
 				: activeTab === 'demo'
-					? demoVideos
+					? (page.data.videos ?? demoVideos)
 					: activeTab === 'sold'
 						? soldVideos
 						: [...soldVideos, ...availableVideos];
@@ -50,7 +50,7 @@
 				: tab === 'sold'
 					? '/canvas/sold'
 					: tab === 'demo'
-						? '/canvas/demo/crumble'
+						? '/canvas/demo'
 						: '/canvas';
 
 		if (page.url.pathname !== target) {
