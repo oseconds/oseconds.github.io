@@ -152,6 +152,27 @@ export const soldAlbums: SoldAlbum[] = [
 		]
 	},
 	{
+		slug: 'overstating',
+		title: 'Overstating',
+		artist: 'pedlar',
+		artwork: '/media/Overstating/overstating.jpg',
+		tracks: [
+			{
+				id: 'Overstating_1',
+				slug: 'overstating',
+				title: 'Overstating',
+				artist: 'pedlar',
+				artwork: '/media/Overstating/overstating.jpg',
+				video: '/media/Overstating/overstating-canvas.mp4',
+				audio: '/media/Overstating/overstating.m4a',
+				bpm: 117,
+				recommendedBars: 3,
+				tags: ['pedlar', 'Spotify Canvas'],
+				spotifyUrl: 'https://open.spotify.com/track/2jF6ntr2ha5xfubki1rV0f'
+			}
+		]
+	},
+	{
 		slug: 'blind-minotaur',
 		title: 'Blind Minotaur',
 		artist: '0seconds',
