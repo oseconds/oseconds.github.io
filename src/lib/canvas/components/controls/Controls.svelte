@@ -9,7 +9,12 @@
 
 
 	function toggleMute() {
-		canvas.videoMuted = !canvas.videoMuted;
+		if (canvas.videoMuted) {
+			if (canvas.volume === 0) canvas.volume = 0.8;
+			canvas.videoMuted = false;
+		} else {
+			canvas.videoMuted = true;
+		}
 	}
 
     let audioFiles = $state<FileList | null>(null);
@@ -50,6 +55,26 @@
                 {canvas.videoMuted ? 'Unmute' : 'Mute'}
             </button>
         </div>
+
+        <label class="volume-control">
+            <span class="volume-header">
+                <span>Volume</span>
+                <span class="volume-value">{canvas.videoMuted ? '0%' : `${Math.round(canvas.volume * 100)}%`}</span>
+            </span>
+            <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value={canvas.videoMuted ? 0 : canvas.volume}
+                oninput={(event) => {
+                    const next = Number(event.currentTarget.value);
+                    canvas.volume = next;
+                    canvas.videoMuted = next === 0;
+                }}
+                aria-label="Volume"
+            />
+        </label>
 
         <!-- {#if canvas.spotifyUrl}
             <a
@@ -321,6 +346,30 @@
         border-color: #444;
         background: #191919;
         color: white;
+    }
+
+    .volume-control {
+        gap: 6px;
+        margin-top: 2px;
+    }
+
+    .volume-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .volume-value {
+        color: #999;
+        font-variant-numeric: tabular-nums;
+    }
+
+    input[type='range'] {
+        width: 100%;
+        height: 16px;
+        margin: 0;
+        accent-color: white;
+        cursor: pointer;
     }
 
 </style>

@@ -26,6 +26,7 @@ export interface CanvasState {
 	safeZone: boolean;
 	isPlaying: boolean;
 	videoMuted: boolean;
+	volume: number;
 }
 
 export const canvas = $state<CanvasState>({
@@ -52,6 +53,7 @@ export const canvas = $state<CanvasState>({
 	safeZone: false,
 	isPlaying: false,
 	videoMuted: false,
+	volume: 1,
 });
 
 export function selectCanvasVideo(video: VideoSource) {

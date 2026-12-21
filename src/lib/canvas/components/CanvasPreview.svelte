@@ -52,6 +52,17 @@
 		}
 	});
 
+	// 볼륨 동기화 (내장 오디오 + 분리 오디오)
+	$effect(() => {
+		const vol = canvas.volume;
+		if (videoElement) {
+			videoElement.volume = vol;
+		}
+		if (audioElement) {
+			audioElement.volume = vol;
+		}
+	});
+
 	// Source 변경 시 자동 재생 (분리 오디오 포함 동기화)
 	$effect(() => {
 		const videoId = canvas.selectedVideo;
