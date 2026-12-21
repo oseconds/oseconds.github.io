@@ -13,6 +13,12 @@
 	</header>
 
 	<section class="embed-block">
+		<h2>adidas Originals EQUIPMENT — WYXX × 0seconds</h2>
+		<p>Realtime audiovisual performance. Layer 41, 2024.</p>
+		<YouTubeFacade id="CswT53ibRaw" title="adidas Originals EQUIPMENT — WYXX × 0seconds Live" />
+	</section>
+
+	<section class="embed-block">
 		<h2>Seoul Community Radio × MASIO Vol.1</h2>
 		<p>Realtime audio-reactive visuals operated across all five DJ sets.</p>
 		<div class="embed-grid">

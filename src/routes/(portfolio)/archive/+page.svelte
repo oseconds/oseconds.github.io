@@ -37,6 +37,24 @@
 	</section>
 
 	<section class="embed-block">
+		<h2>능지: 기록 사진의 전율 — Audio by 0seconds</h2>
+		<p>CHEN Chieh-Jen, Lingchi – Echoes of a Historical Photograph (2002). Audio reinterpretation.</p>
+		<YouTubeFacade id="fTWsoZmrpQs" title="능지: 기록 사진의 전율 — Audio by 0seconds" />
+	</section>
+
+	<section class="embed-block">
+		<h2>공장 (Factory) — Audio by 0seconds</h2>
+		<p>CHEN Chieh-Jen, Factory (2003). Audio reinterpretation.</p>
+		<YouTubeFacade id="2uw4sORf6NU" title="공장 (Factory) — Audio by 0seconds" />
+	</section>
+
+	<section class="embed-block">
+		<h2>12연기(緣起)에 대한 노트 — Audio by 0seconds</h2>
+		<p>CHEN Chieh-Jen, Notes on the Twelve Karmas (1999-2000, re-edited 2018). Audio reinterpretation.</p>
+		<YouTubeFacade id="kfEp-Rboyt0" title="12연기(緣起)에 대한 노트 — Audio by 0seconds" />
+	</section>
+
+	<section class="embed-block">
 		<h2>Dub — Ableton Live &amp; Max/MSP</h2>
 		<p>Early audiovisual system study.</p>
 		<YouTubeFacade id="lDcl0BRnLYw" title="Dub.AbletonLive&MaxMSP" />
