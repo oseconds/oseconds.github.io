@@ -70,3 +70,12 @@ export function selectCanvasVideo(video: VideoSource) {
 	canvas.spotifyUrl = video.spotifyUrl ?? '';
 	canvas.bpm = video.bpm ?? 0;
 }
+
+export function toggleCanvasMute() {
+	if (canvas.videoMuted) {
+		if (canvas.volume === 0) canvas.volume = 0.8;
+		canvas.videoMuted = false;
+	} else {
+		canvas.videoMuted = true;
+	}
+}

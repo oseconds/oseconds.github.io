@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { videos } from '$lib/canvas/data/videos';
-	import { canvas } from '$lib/canvas/state/canvas.svelte';
+	import { canvas, toggleCanvasMute } from '$lib/canvas/state/canvas.svelte';
 	import { tick } from 'svelte';
 
 	let {
@@ -134,18 +134,47 @@
 	</div>
 
 	<div class="overlay">
-		<div class="mute-button desktop-hidden">
-			<button
-				class="mute-button"
-				type="button"
-				onclick={() => {
-					canvas.videoMuted = !canvas.videoMuted;
-				}}
-				aria-label={canvas.videoMuted ? 'Unmute video' : 'Mute video'}
-			>
-				<!-- 현재 SVG 아이콘 그대로 -->
-			</button>
-		</div>
+		<button
+			class="mute-button"
+			type="button"
+			onclick={toggleCanvasMute}
+			aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
+			aria-pressed={canvas.videoMuted}
+		>
+			{#if canvas.videoMuted || canvas.volume === 0}
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+					<path d="m17 9 4 4" />
+					<path d="m21 9-4 4" />
+				</svg>
+			{:else}
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+					<path d="M15.5 8.5a5 5 0 0 1 0 7" />
+					<path d="M18 6a9 9 0 0 1 0 12" />
+				</svg>
+			{/if}
+		</button>
 
 		<div class="bottom">
 			<div class="track">
@@ -166,16 +195,14 @@
 					</div>
 				</div>
 
-				<div class="play-button desktop-hidden">
-					<button
-						class="play-button"
-						type="button"
-						onclick={togglePlayback}
-						aria-label={canvas.isPlaying ? 'Pause' : 'Play'}
-					>
-						{canvas.isPlaying ? '❚❚' : '▶'}
-					</button>
-				</div>
+				<button
+					class="play-button"
+					type="button"
+					onclick={togglePlayback}
+					aria-label={canvas.isPlaying ? 'Pause' : 'Play'}
+				>
+					{canvas.isPlaying ? '❚❚' : '▶'}
+				</button>
 			</div>
 
 			<div class="progress">
@@ -241,29 +268,6 @@
 			rgba(0, 0, 0, 0.55) 58%,
 			rgba(0, 0, 0, 0.88) 100%
 		);
-	}
-
-	.mute-button {
-		position: relative;
-		z-index: 2;
-
-		align-self: flex-end;
-
-		width: 32px;
-		height: 32px;
-
-		display: grid;
-		place-items: center;
-
-		padding: 0;
-		border: 0;
-		border-radius: 50%;
-
-		background: transparent;
-		color: white;
-
-		cursor: pointer;
-		pointer-events: auto;
 	}
 
 	.track {
@@ -386,34 +390,39 @@
 		position: relative;
 		z-index: 2;
 
-		width: 32px;
-		height: 32px;
+		align-self: flex-end;
+
+		width: 34px;
+		height: 34px;
 
 		display: grid;
 		place-items: center;
 
 		padding: 0;
-		border: 0;
-		background: transparent;
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		border-radius: 50%;
 
+		background: rgba(10, 10, 10, 0.45);
+		backdrop-filter: blur(6px);
 		color: white;
+
 		cursor: pointer;
 		pointer-events: auto;
-
-		opacity: 0.9;
+		opacity: 0.85;
+		transition:
+			opacity 120ms ease,
+			background 120ms ease,
+			border-color 120ms ease;
 	}
 
 	.mute-button:hover {
 		opacity: 1;
+		background: rgba(10, 10, 10, 0.68);
+		border-color: rgba(255, 255, 255, 0.28);
 	}
 
-	/* .mute-button svg {
+	.mute-button svg {
 		display: block;
-	} */
-
-	.desktop-hidden {
-	visibility: hidden;
-	pointer-events: none;
 	}
 
 </style>

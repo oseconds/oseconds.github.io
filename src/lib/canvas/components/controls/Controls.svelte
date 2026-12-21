@@ -1,21 +1,11 @@
 <script lang="ts">
-    import { canvas } from '$lib/canvas/state/canvas.svelte';
+    import { canvas, toggleCanvasMute } from '$lib/canvas/state/canvas.svelte';
 
 	let {
 		onTogglePlayback
 	}: {
 		onTogglePlayback: () => void;
 	} = $props();
-
-
-	function toggleMute() {
-		if (canvas.videoMuted) {
-			if (canvas.volume === 0) canvas.volume = 0.8;
-			canvas.videoMuted = false;
-		} else {
-			canvas.videoMuted = true;
-		}
-	}
 
     let audioFiles = $state<FileList | null>(null);
 
@@ -50,31 +40,74 @@
             <button
                 type="button"
                 class="secondary-button"
-                onclick={toggleMute}
+                onclick={toggleCanvasMute}
             >
                 {canvas.videoMuted ? 'Unmute' : 'Mute'}
             </button>
         </div>
 
-        <label class="volume-control">
-            <span class="volume-header">
+        <div class="volume-control">
+            <div class="volume-header">
                 <span>Volume</span>
                 <span class="volume-value">{canvas.videoMuted ? '0%' : `${Math.round(canvas.volume * 100)}%`}</span>
-            </span>
-            <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.01"
-                value={canvas.videoMuted ? 0 : canvas.volume}
-                oninput={(event) => {
-                    const next = Number(event.currentTarget.value);
-                    canvas.volume = next;
-                    canvas.videoMuted = next === 0;
-                }}
-                aria-label="Volume"
-            />
-        </label>
+            </div>
+            <div class="volume-slider-row">
+                <button
+                    type="button"
+                    class="volume-icon-button"
+                    onclick={toggleCanvasMute}
+                    aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
+                    aria-pressed={canvas.videoMuted}
+                >
+                    {#if canvas.videoMuted || canvas.volume === 0}
+                        <svg
+                            width="15"
+                            height="15"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                            <path d="m17 9 4 4" />
+                            <path d="m21 9-4 4" />
+                        </svg>
+                    {:else}
+                        <svg
+                            width="15"
+                            height="15"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                            <path d="M18 6a9 9 0 0 1 0 12" />
+                        </svg>
+                    {/if}
+                </button>
+                <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={canvas.videoMuted ? 0 : canvas.volume}
+                    oninput={(event) => {
+                        const next = Number(event.currentTarget.value);
+                        canvas.volume = next;
+                        canvas.videoMuted = next === 0;
+                    }}
+                    aria-label="Volume"
+                />
+            </div>
+        </div>
 
         <!-- {#if canvas.spotifyUrl}
             <a
@@ -349,6 +382,8 @@
     }
 
     .volume-control {
+        display: flex;
+        flex-direction: column;
         gap: 6px;
         margin-top: 2px;
     }
@@ -357,6 +392,8 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        color: #777;
+        font-size: 9px;
     }
 
     .volume-value {
@@ -364,8 +401,37 @@
         font-variant-numeric: tabular-nums;
     }
 
+    .volume-slider-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .volume-icon-button {
+        flex: 0 0 auto;
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 1px solid #282828;
+        border-radius: 6px;
+        background: #151515;
+        color: #ccc;
+    }
+
+    .volume-icon-button:hover {
+        border-color: #444;
+        color: white;
+    }
+
+    .volume-icon-button svg {
+        display: block;
+    }
+
     input[type='range'] {
-        width: 100%;
+        flex: 1;
+        min-width: 0;
         height: 16px;
         margin: 0;
         accent-color: white;
