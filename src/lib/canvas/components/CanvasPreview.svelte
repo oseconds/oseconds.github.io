@@ -11,6 +11,32 @@
 
 	let videoElement = $state<HTMLVideoElement>();
 	let audioElement = $state<HTMLAudioElement>();
+	let volumeAnchor = $state<HTMLDivElement>();
+	let volumeOpen = $state(false);
+
+	$effect(() => {
+		if (!volumeOpen) return;
+
+		function handlePointerDown(event: PointerEvent) {
+			if (volumeAnchor && !volumeAnchor.contains(event.target as Node)) {
+				volumeOpen = false;
+			}
+		}
+
+		function handleKeyDown(event: KeyboardEvent) {
+			if (event.key === 'Escape') {
+				volumeOpen = false;
+			}
+		}
+
+		window.addEventListener('pointerdown', handlePointerDown);
+		window.addEventListener('keydown', handleKeyDown);
+
+		return () => {
+			window.removeEventListener('pointerdown', handlePointerDown);
+			window.removeEventListener('keydown', handleKeyDown);
+		};
+	});
 
 	const selectedVideo = $derived(
 		videos.find((video) => video.id === canvas.selectedVideo)
@@ -134,48 +160,6 @@
 	</div>
 
 	<div class="overlay">
-		<button
-			class="mute-button"
-			type="button"
-			onclick={toggleCanvasMute}
-			aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
-			aria-pressed={canvas.videoMuted}
-		>
-			{#if canvas.videoMuted || canvas.volume === 0}
-				<svg
-					width="18"
-					height="18"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M11 5 6 9H3v6h3l5 4V5Z" />
-					<path d="m17 9 4 4" />
-					<path d="m21 9-4 4" />
-				</svg>
-			{:else}
-				<svg
-					width="18"
-					height="18"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M11 5 6 9H3v6h3l5 4V5Z" />
-					<path d="M15.5 8.5a5 5 0 0 1 0 7" />
-					<path d="M18 6a9 9 0 0 1 0 12" />
-				</svg>
-			{/if}
-		</button>
-
 		<div class="bottom">
 			<div class="track">
 				{#if selectedVideo?.artwork}
@@ -195,14 +179,84 @@
 					</div>
 				</div>
 
-				<button
-					class="play-button"
-					type="button"
-					onclick={togglePlayback}
-					aria-label={canvas.isPlaying ? 'Pause' : 'Play'}
-				>
-					{canvas.isPlaying ? '❚❚' : '▶'}
-				</button>
+				<div class="track-actions">
+					<div class="volume-anchor" bind:this={volumeAnchor}>
+						{#if volumeOpen}
+							<div class="volume-popover" role="group" aria-label="Volume control">
+								<button
+									class="popover-mute"
+									type="button"
+									onclick={toggleCanvasMute}
+									aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
+									aria-pressed={canvas.videoMuted}
+								>
+									{#if canvas.videoMuted || canvas.volume === 0}
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+											<path d="m17 9 4 4" />
+											<path d="m21 9-4 4" />
+										</svg>
+									{:else}
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+											<path d="M15.5 8.5a5 5 0 0 1 0 7" />
+											<path d="M18 6a9 9 0 0 1 0 12" />
+										</svg>
+									{/if}
+								</button>
+
+								<input
+									class="volume-range"
+									type="range"
+									min="0"
+									max="1"
+									step="0.01"
+									value={canvas.videoMuted ? 0 : canvas.volume}
+									oninput={(event) => {
+										const next = Number(event.currentTarget.value);
+										canvas.volume = next;
+										canvas.videoMuted = next === 0;
+									}}
+									aria-label="Volume"
+								/>
+
+								<span class="volume-pct">{canvas.videoMuted ? '0%' : `${Math.round(canvas.volume * 100)}%`}</span>
+							</div>
+						{/if}
+
+						<button
+							class="mute-button"
+							class:open={volumeOpen}
+							type="button"
+							onclick={() => (volumeOpen = !volumeOpen)}
+							aria-label="Toggle volume slider"
+							aria-expanded={volumeOpen}
+						>
+							{#if canvas.videoMuted || canvas.volume === 0}
+								<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+									<path d="m17 9 4 4" />
+									<path d="m21 9-4 4" />
+								</svg>
+							{:else}
+								<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+									<path d="M15.5 8.5a5 5 0 0 1 0 7" />
+									<path d="M18 6a9 9 0 0 1 0 12" />
+								</svg>
+							{/if}
+						</button>
+					</div>
+
+					<button
+						class="play-button"
+						type="button"
+						onclick={togglePlayback}
+						aria-label={canvas.isPlaying ? 'Pause' : 'Play'}
+					>
+						{canvas.isPlaying ? '❚❚' : '▶'}
+					</button>
+				</div>
 			</div>
 
 			<div class="progress">
@@ -250,7 +304,7 @@
 		padding: 16px;
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
+		justify-content: flex-end;
 		pointer-events: none;
 	}
 
@@ -386,11 +440,80 @@
 		background: white;
 	}
 
+	.track-actions {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		pointer-events: auto;
+	}
+
+	.volume-anchor {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	.volume-popover {
+		position: absolute;
+		right: -48px;
+		bottom: calc(100% + 10px);
+		z-index: 4;
+
+		display: flex;
+		align-items: center;
+		gap: 7px;
+
+		width: 158px;
+		height: 32px;
+		padding: 0 9px 0 6px;
+
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		border-radius: 999px;
+		background: rgba(12, 12, 12, 0.82);
+		backdrop-filter: blur(10px);
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+	}
+
+	.popover-mute {
+		flex: 0 0 auto;
+		width: 22px;
+		height: 22px;
+		display: grid;
+		place-items: center;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: rgba(255, 255, 255, 0.85);
+		cursor: pointer;
+	}
+
+	.popover-mute:hover {
+		color: white;
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.volume-range {
+		flex: 1;
+		min-width: 0;
+		height: 14px;
+		margin: 0;
+		accent-color: white;
+		cursor: pointer;
+	}
+
+	.volume-pct {
+		flex: 0 0 26px;
+		text-align: right;
+		color: rgba(255, 255, 255, 0.72);
+		font-size: 9px;
+		font-variant-numeric: tabular-nums;
+	}
+
 	.mute-button {
 		position: relative;
 		z-index: 2;
-
-		align-self: flex-end;
 
 		width: 34px;
 		height: 34px;
@@ -415,13 +538,15 @@
 			border-color 120ms ease;
 	}
 
-	.mute-button:hover {
+	.mute-button:hover,
+	.mute-button.open {
 		opacity: 1;
-		background: rgba(10, 10, 10, 0.68);
-		border-color: rgba(255, 255, 255, 0.28);
+		background: rgba(10, 10, 10, 0.72);
+		border-color: rgba(255, 255, 255, 0.32);
 	}
 
-	.mute-button svg {
+	.mute-button svg,
+	.popover-mute svg {
 		display: block;
 	}
 
