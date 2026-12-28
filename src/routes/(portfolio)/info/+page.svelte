@@ -21,6 +21,15 @@
         content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="0seconds — Artist & Developer" />
+    <meta
+        name="twitter:description"
+        content="0seconds — artist and developer across sound, image, AI, and interactive systems."
+    />
+    <meta
+        name="twitter:image"
+        content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg"
+    />
 </svelte:head>
 
 <main class="info-page">

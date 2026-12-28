@@ -9,6 +9,9 @@
 	<meta property="og:url" content="https://oseconds.github.io/work" />
 	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Work — 0seconds" />
+	<meta name="twitter:description" content="Selected work by 0seconds across installation, video, and robotic painting." />
+	<meta name="twitter:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
 </svelte:head>
 
 <main class="work-page">

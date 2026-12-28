@@ -13,14 +13,21 @@
 	<meta property="og:url" content="https://oseconds.github.io/archive" />
 	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Archive — 0seconds" />
+	<meta name="twitter:description" content="Selected visual archive by 0seconds: projection video, AI-generated music video, realtime sound visuals, and audiovisual studies." />
+	<meta name="twitter:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
 </svelte:head>
 
 <main class="section-page">
 	<header class="section-intro">
-		<h1>Archive</h1>
+		<div>
+			<p class="eyebrow">Selected visual archive</p>
+			<h1>Archive</h1>
+		</div>
 		<p>Selected visual archive.</p>
 	</header>
 
+	<div class="embed-list">
 	<section class="embed-block">
 		<h2>OUMTT — Human Exhibition: 空</h2>
 		<p>Projection video for an immersive dance performance exhibition.</p>
@@ -74,10 +81,12 @@
 		<p>Early audiovisual system study.</p>
 		<YouTubeFacade id="lDcl0BRnLYw" title="Dub.AbletonLive&MaxMSP" />
 	</section>
+	</div>
 </main>
 
 <style>
 	.section-page {
+		--page-muted: #686761;
 		width: min(100% - 48px, 1440px);
 		margin-inline: auto;
 		padding: clamp(40px, 7vw, 100px) 0 120px;
@@ -89,6 +98,15 @@
 		grid-template-columns: minmax(0, 1fr) minmax(260px, 450px);
 		gap: 32px;
 		align-items: end;
+		margin-bottom: clamp(64px, 10vw, 136px);
+	}
+
+	.eyebrow {
+		margin: 0 0 18px;
+		color: var(--page-muted);
+		font-size: 13px;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
 	}
 
 	.section-intro h1 {
@@ -99,15 +117,23 @@
 		line-height: 0.85;
 	}
 
-	.section-intro p {
+	.section-intro > p {
 		max-width: 32ch;
 		margin: 0 0 4px;
 		font-size: clamp(17px, 1.65vw, 21px);
 		line-height: 1.5;
 	}
 
+	.embed-list {
+		border-top: 1px solid #c9c8c2;
+	}
+
 	.embed-block {
-		margin-top: clamp(48px, 7vw, 96px);
+		padding: clamp(44px, 6.5vw, 84px) 0;
+		border-bottom: 1px solid #c9c8c2;
+	}
+
+	.embed-block > :global(*) {
 		max-width: 960px;
 	}
 
@@ -122,7 +148,7 @@
 		margin: 0 0 20px;
 		font-size: 16px;
 		line-height: 1.5;
-		opacity: 0.75;
+		color: var(--page-muted);
 	}
 
 	@media (max-width: 700px) {
@@ -135,6 +161,11 @@
 			grid-template-columns: minmax(0, 1fr);
 			gap: 24px;
 			align-items: start;
+			margin-bottom: 56px;
+		}
+
+		.embed-block {
+			padding-block: 40px;
 		}
 	}
 </style>

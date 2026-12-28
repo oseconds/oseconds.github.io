@@ -13,14 +13,21 @@
 	<meta property="og:url" content="https://oseconds.github.io/live" />
 	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Live — 0seconds" />
+	<meta name="twitter:description" content="VJ, realtime audiovisual, and live performance work by 0seconds." />
+	<meta name="twitter:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
 </svelte:head>
 
 <main class="section-page">
 	<header class="section-intro">
-		<h1>Live</h1>
+		<div>
+			<p class="eyebrow">Performance &amp; VJ</p>
+			<h1>Live</h1>
+		</div>
 		<p>VJ, realtime audiovisual, and performance work.</p>
 	</header>
 
+	<div class="embed-list">
 	<section class="embed-block">
 		<h2>adidas Originals EQUIPMENT — WYXX × 0seconds</h2>
 		<p>Realtime audiovisual performance. Layer 41, 2024.</p>
@@ -41,7 +48,7 @@
 			</figure>
 			<figure>
 				<YouTubeFacade id="iKJOuc8cZf4" title="0Seconds: MASIO | Seoul Community Radio" />
-				<figcaption>0Seconds</figcaption>
+				<figcaption>0seconds</figcaption>
 			</figure>
 			<figure>
 				<YouTubeFacade id="lxSCsNMtf8U" title="Kidmoon: MASIO | Seoul Community Radio" />
@@ -71,10 +78,12 @@
 		<p>Live VJ visuals.</p>
 		<YouTubeFacade id="QIxCEkG9jg8" title="[CKNS X MASIO] K1d_Mo0n 여름 섞음 SUMMER MIX" />
 	</section>
+	</div>
 </main>
 
 <style>
 	.section-page {
+		--page-muted: #686761;
 		width: min(100% - 48px, 1440px);
 		margin-inline: auto;
 		padding: clamp(40px, 7vw, 100px) 0 120px;
@@ -86,6 +95,15 @@
 		grid-template-columns: minmax(0, 1fr) minmax(260px, 450px);
 		gap: 32px;
 		align-items: end;
+		margin-bottom: clamp(64px, 10vw, 136px);
+	}
+
+	.eyebrow {
+		margin: 0 0 18px;
+		color: var(--page-muted);
+		font-size: 13px;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
 	}
 
 	.section-intro h1 {
@@ -96,15 +114,23 @@
 		line-height: 0.85;
 	}
 
-	.section-intro p {
+	.section-intro > p {
 		max-width: 32ch;
 		margin: 0 0 4px;
 		font-size: clamp(17px, 1.65vw, 21px);
 		line-height: 1.5;
 	}
 
+	.embed-list {
+		border-top: 1px solid #c9c8c2;
+	}
+
 	.embed-block {
-		margin-top: clamp(48px, 7vw, 96px);
+		padding: clamp(44px, 6.5vw, 84px) 0;
+		border-bottom: 1px solid #c9c8c2;
+	}
+
+	.embed-block > :global(*) {
 		max-width: 960px;
 	}
 
@@ -119,7 +145,7 @@
 		margin: 0 0 20px;
 		font-size: 16px;
 		line-height: 1.5;
-		opacity: 0.75;
+		color: var(--page-muted);
 	}
 
 	.embed-grid {
@@ -135,7 +161,7 @@
 	.embed-grid figcaption {
 		margin-top: 8px;
 		font-size: 14px;
-		opacity: 0.75;
+		color: var(--page-muted);
 	}
 
 	@media (max-width: 700px) {
@@ -148,6 +174,11 @@
 			grid-template-columns: minmax(0, 1fr);
 			gap: 24px;
 			align-items: start;
+			margin-bottom: 56px;
+		}
+
+		.embed-block {
+			padding-block: 40px;
 		}
 	}
 </style>

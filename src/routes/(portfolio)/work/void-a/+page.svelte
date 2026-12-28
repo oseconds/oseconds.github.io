@@ -26,22 +26,52 @@
 	};
 
 	onMount(() => {
-		const videos = document.querySelectorAll<HTMLVideoElement>('[data-ambient-video]');
+		const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-ambient-video]'));
 		const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const applyMotionPreference = () => {
-			for (const video of videos) {
-				if (motionPreference.matches) {
-					video.pause();
-					video.autoplay = false;
-				} else {
-					video.autoplay = true;
-					void video.play().catch(() => undefined);
-				}
+		const visibleVideos = new Set<HTMLVideoElement>();
+
+		const syncPlayback = (video: HTMLVideoElement) => {
+			if (!motionPreference.matches && visibleVideos.has(video)) {
+				void video.play().catch(() => undefined);
+			} else {
+				video.pause();
 			}
 		};
-		applyMotionPreference();
-		motionPreference.addEventListener('change', applyMotionPreference);
-		return () => motionPreference.removeEventListener('change', applyMotionPreference);
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					const video = entry.target as HTMLVideoElement;
+					if (entry.isIntersecting) {
+						visibleVideos.add(video);
+					} else {
+						visibleVideos.delete(video);
+					}
+					syncPlayback(video);
+				}
+			},
+			{ rootMargin: '200px 0px', threshold: 0.05 }
+		);
+
+		for (const video of videos) {
+			observer.observe(video);
+		}
+
+		const handleMotionChange = () => {
+			for (const video of videos) {
+				syncPlayback(video);
+			}
+		};
+
+		motionPreference.addEventListener('change', handleMotionChange);
+
+		return () => {
+			observer.disconnect();
+			motionPreference.removeEventListener('change', handleMotionChange);
+			for (const video of videos) {
+				video.pause();
+			}
+		};
 	});
 </script>
 
@@ -145,7 +175,6 @@
 						src="/media/portfolio/void-a/void-a-servo-aiming.mp4"
 						aria-label="TouchDesigner viewpoint changes and physical servo aiming movement"
 						muted
-						autoplay
 						loop
 						playsinline
 						controls
@@ -156,7 +185,7 @@
 				<figure class="auditory-media body-media">
 					<div class="media-pair auditory-media-parts">
 						<img src="/media/portfolio/void-a/void-a-directional-audio-circuit.png" alt="Circuit schematic study for the directional-audio system" width="1770" height="1310" loading="lazy" />
-						<img src="/media/portfolio/void-a/void-a-speaker-mounted.jpg" alt="Directional speaker assembly installed on its mount" width="4032" height="3024" loading="lazy" />
+						<img src="/media/portfolio/void-a/void-a-speaker-mounted.jpg" alt="Directional speaker assembly installed on its mount" width="1600" height="1200" loading="lazy" />
 					</div>
 					<figcaption>{copy.audioSystem}</figcaption>
 				</figure>
@@ -174,7 +203,6 @@
 						src="/media/portfolio/void-a/void-a-realtime-texture.mp4"
 						aria-label="Real-time texture applied to moving 3D geometry inside TouchDesigner"
 						muted
-						autoplay
 						loop
 						playsinline
 						controls
@@ -193,7 +221,6 @@
 							src="/media/portfolio/void-a/void-a-viewer-experience.mp4"
 							aria-label="Third-person view of a viewer entering and moving through the VOID-a installation"
 							muted
-							autoplay
 							loop
 							playsinline
 							controls
@@ -220,6 +247,11 @@
 				<p class="project-systems">TouchDesigner · Kinect / viewer tracking<br />Dual-display real-time visual system<br />Custom parametric ultrasonic speaker<br />Servo directional control · Ableton Live</p>
 			</div>
 		</section>
+
+		<nav class="project-nav" aria-label="Project navigation">
+			<a href="/work"><span aria-hidden="true">←</span> All work</a>
+			<a href="/work/if-you-gaze">Next: If you gaze <span aria-hidden="true">→</span></a>
+		</nav>
 	</article>
 </main>
 
@@ -360,6 +392,30 @@
 	}
 	.project-facts p { margin: 0; }
 	.project-facts .project-systems { margin-top: 0; }
+	.project-nav {
+		width: min(100%, 960px);
+		margin-top: clamp(56px, 6.5vw, 88px);
+		padding-top: 24px;
+		border-top: 1px solid var(--page-rule);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 12px 24px;
+		font-size: 14px;
+	}
+	.project-nav a {
+		color: inherit;
+		text-decoration: none;
+		text-underline-offset: 4px;
+	}
+	.project-nav a:hover {
+		text-decoration: underline;
+	}
+	.project-nav a:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
+	}
 
 	@media (max-width: 700px) {
 		.project-page { width: min(100% - 32px, 1440px); padding-top: 24px; }

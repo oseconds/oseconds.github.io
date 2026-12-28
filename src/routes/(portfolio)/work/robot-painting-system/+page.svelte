@@ -21,7 +21,6 @@
 			<p class="eyebrow">2022 <span>·</span> Robotic Painting / Physical Computing</p>
 			<h1>Robot Painting System</h1>
 			<p class="dek">A hand sets the arm’s path; the robot repeats it in paint.</p>
-			<p class="title-note">Portfolio working title</p>
 		</header>
 
 		<figure class="operation">
@@ -54,6 +53,20 @@
 				<figcaption>The painting made by the robot and its maker</figcaption>
 			</figure>
 		</section>
+
+		<section class="project-information" aria-labelledby="information-title">
+			<h2 id="information-title">Project information</h2>
+			<div class="project-facts">
+				<p>2022<br />Robotic Painting / Physical Computing</p>
+				<p>Arduino · Servo motors · Potentiometer dummy arm</p>
+				<p class="project-note">Note: Portfolio working title</p>
+			</div>
+		</section>
+
+		<nav class="project-nav" aria-label="Project navigation">
+			<a href="/work"><span aria-hidden="true">←</span> All work</a>
+			<a href="/work/void-a">Next: VOID-a <span aria-hidden="true">→</span></a>
+		</nav>
 	</article>
 </main>
 
@@ -67,7 +80,6 @@
 	.eyebrow span { padding: 0 5px; }
 	h1 { margin: 22px 0 18px; font-size: clamp(42px, 6.4vw, 80px); line-height: 1; font-weight: 500; letter-spacing: -.065em; text-wrap: balance; }
 	.dek { max-width: 620px; margin: 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.35; letter-spacing: -.025em; }
-	.title-note { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
 	.operation { width: min(100%, 880px); margin-inline: auto; }
 	.operation figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
 	a { color: inherit; text-underline-offset: 4px; }
@@ -80,6 +92,14 @@
 	.result { margin-top: 88px; border-top: 1px solid #c9c8c1; padding-top: 30px; }
 	.result-copy { max-width: 620px; margin-bottom: 32px; }
 	.result figure { width: min(100%, 720px); margin-inline: auto; }
+	.project-information { margin-top: 84px; border-top: 1px solid #c9c8c1; padding-top: 28px; }
+	.project-information h2 { margin: 0 0 20px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.035em; line-height: 1.15; }
+	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(200px, 300px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
+	.project-facts p { margin: 0; }
+	.project-note { color: var(--muted); }
+	.project-nav { margin-top: clamp(56px, 6.5vw, 84px); padding-top: 24px; border-top: 1px solid #c9c8c1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; font-size: 14px; }
+	.project-nav a { text-decoration: none; }
+	.project-nav a:hover { text-decoration: underline; }
 	@media (max-width: 760px) {
 		.project { width: min(100% - 36px, 620px); padding: 30px 0 76px; }
 		.intro { padding-bottom: 28px; }
@@ -87,5 +107,7 @@
 		.movement { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 56px; }
 		.result { margin-top: 56px; padding-top: 26px; }
 		.result-copy { margin-bottom: 26px; }
+		.project-information { margin-top: 56px; padding-top: 24px; }
+		.project-facts { grid-template-columns: 1fr; gap: 14px; }
 	}
 </style>

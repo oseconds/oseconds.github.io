@@ -135,7 +135,7 @@
                     </div>
                     <p class="entry-type">Video / Generative Imagery / Sound</p>
                     <a class="project-link" href="/work/if-you-gaze"
-                        >Explore the work <span aria-hidden="true">↗</span></a
+                        >Explore If you gaze <span aria-hidden="true">↗</span></a
                     >
                 </div>
             </article>
@@ -169,11 +169,56 @@
                         physical painting.
                     </p>
                     <a class="project-link" href="/work/robot-painting-system"
-                        >Explore the work <span aria-hidden="true">↗</span></a
+                        >Explore Robot Painting System <span aria-hidden="true">↗</span></a
                     >
                 </div>
             </article>
         </div>
+    </section>
+
+    <section class="selected-index" aria-labelledby="selected-index-title">
+        <div class="section-heading">
+            <h2 id="selected-index-title">Selected Live &amp; Archive</h2>
+            <div class="section-heading-links">
+                <a href="/live">Live <span aria-hidden="true">↗</span></a>
+                <a href="/archive">Archive <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+
+        <ul class="index-list">
+            <li>
+                <a class="index-row" href="/live">
+                    <span class="index-section">Live</span>
+                    <span class="index-title">adidas Originals EQUIPMENT — WYXX × 0seconds</span>
+                    <span class="index-summary">Realtime audiovisual performance · Layer 41, 2024</span>
+                    <span class="index-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="index-row" href="/live">
+                    <span class="index-section">Live</span>
+                    <span class="index-title">Seoul Community Radio × MASIO Vol.1</span>
+                    <span class="index-summary">Realtime audio-reactive visuals across five DJ sets</span>
+                    <span class="index-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="index-row" href="/archive">
+                    <span class="index-section">Archive</span>
+                    <span class="index-title">OUMTT — Human Exhibition: 空</span>
+                    <span class="index-summary">Projection video for an immersive dance performance exhibition</span>
+                    <span class="index-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li>
+                <a class="index-row" href="/archive">
+                    <span class="index-section">Archive</span>
+                    <span class="index-title">yunè pinku — Heartbeat</span>
+                    <span class="index-summary">AI-generated music video</span>
+                    <span class="index-arrow" aria-hidden="true">↗</span>
+                </a>
+            </li>
+        </ul>
     </section>
 </main>
 
@@ -371,6 +416,79 @@
         font-size: clamp(42px, 6.3vw, 92px);
     }
 
+    .selected-index {
+        margin-top: clamp(96px, 13vw, 176px);
+    }
+
+    .section-heading-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+    }
+
+    .index-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid #d9d8d2;
+    }
+
+    .index-list li {
+        border-bottom: 1px solid #d9d8d2;
+    }
+
+    .index-row {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1.15fr) minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 10px clamp(16px, 3vw, 40px);
+        padding-block: clamp(18px, 2.2vw, 24px);
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .index-row:hover .index-title {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
+    }
+
+    .index-row:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
+    .index-section {
+        color: var(--page-muted);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .index-title {
+        min-width: 0;
+        font-size: clamp(17px, 1.65vw, 22px);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.3;
+    }
+
+    .index-summary {
+        min-width: 0;
+        color: var(--page-muted);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .index-arrow {
+        color: var(--page-muted);
+        font-size: 14px;
+    }
+
+    .index-row:hover .index-arrow {
+        color: inherit;
+    }
+
     @media (max-width: 800px) {
         .home-page {
             width: min(100% - 32px, 1440px);
@@ -432,6 +550,30 @@
 
         .entry-index {
             margin-bottom: 15px;
+        }
+
+        .selected-index {
+            margin-top: 88px;
+        }
+
+        .index-row {
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 6px 16px;
+        }
+
+        .index-section {
+            grid-column: 1;
+        }
+
+        .index-arrow {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-self: center;
+        }
+
+        .index-title,
+        .index-summary {
+            grid-column: 1;
         }
     }
 

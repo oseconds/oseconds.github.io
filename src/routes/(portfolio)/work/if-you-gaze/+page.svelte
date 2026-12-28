@@ -22,7 +22,7 @@
 			</div>
 			<figure class="cover">
 				<img src="/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg" alt="Instagram Reel cover showing a horned bull-like form framing a raised arm against a pale background" width="480" height="384" fetchpriority="high" />
-				<figcaption>Archived Instagram Reel cover</figcaption>
+				<figcaption>Reel cover</figcaption>
 			</figure>
 		</header>
 
@@ -41,10 +41,9 @@
 					playsinline
 					preload="metadata"
 				></video>
-				<figcaption>Facebook video copy · 21.5 seconds · 426 × 340</figcaption>
+				<figcaption>21.5 seconds</figcaption>
 			</figure>
 			<div class="film-note">
-				<p>Source note: This Facebook platform copy has not been verified as the same exact export as the YouTube result.</p>
 				<a href="https://youtu.be/1QaB-1zvylU" target="_blank" rel="noreferrer">Watch the YouTube result <span aria-hidden="true">↗</span></a>
 			</div>
 		</section>
@@ -78,11 +77,28 @@
 			</div>
 			<p class="process-source">Archived process screenshots from the 2022 workflow.</p>
 		</section>
+
+		<section class="project-information" aria-labelledby="information-title">
+			<h2 id="information-title">Project information</h2>
+			<div class="project-facts">
+				<p>2022<br />Video / Generative Imagery / Sound</p>
+				<p>Runway · Midjourney · Stable Diffusion</p>
+				<p class="archive-notes">
+					Archived Instagram Reel cover<br />
+					Facebook platform copy · 426 × 340 — not verified as the same exact export as the YouTube result
+				</p>
+			</div>
+		</section>
+
+		<nav class="project-nav" aria-label="Project navigation">
+			<a href="/work"><span aria-hidden="true">←</span> All work</a>
+			<a href="/work/robot-painting-system">Next: Robot Painting System <span aria-hidden="true">→</span></a>
+		</nav>
 	</article>
 </main>
 
 <style>
-	.project { --ink: #191916; --muted: #77766f; color: var(--ink); width: min(100% - 64px, 1320px); margin: 0 auto; padding: 28px 0 116px; font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+	.project { --ink: #191916; --muted: #686761; color: var(--ink); width: min(100% - 64px, 1320px); margin: 0 auto; padding: 28px 0 116px; font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 	figure { margin: 0; }
 	img, video { display: block; width: 100%; height: auto; }
 	figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; letter-spacing: .015em; }
@@ -99,10 +115,9 @@
 	.player video { aspect-ratio: 426 / 340; background: #e4e2db; }
 	.player figcaption { font-variant-numeric: tabular-nums; }
 	.film-note { padding-bottom: 4px; color: var(--muted); font-size: 13px; }
-	.film-note p { margin: 0 0 20px; }
 	.project a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 	.project a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-	.process { border-top: 1px solid #c9c8c1; padding: 29px 0 126px; }
+	.process { border-top: 1px solid #c9c8c1; padding: 29px 0 96px; }
 	.process-intro { display: grid; grid-template-columns: .8fr 2.1fr; gap: 36px; align-items: start; margin-bottom: 48px; }
 	.process-intro h2 { margin: 0; }
 	.process-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: clamp(14px, 1.6vw, 24px); }
@@ -111,6 +126,14 @@
 	.process-grid figcaption { display: flex; gap: 8px; line-height: 1.45; }
 	.process-grid figcaption span { flex: none; color: var(--ink); font-variant-numeric: tabular-nums; }
 	.process-source { margin: 34px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+	.project-information { border-top: 1px solid #c9c8c1; padding: 29px 0 0; }
+	.project-information h2 { margin: 0 0 22px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.035em; line-height: 1.15; }
+	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(200px, 280px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
+	.project-facts p { margin: 0; }
+	.archive-notes { color: var(--muted); }
+	.project-nav { margin-top: clamp(56px, 6.5vw, 84px); padding-top: 24px; border-top: 1px solid #c9c8c1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; font-size: 14px; }
+	.project-nav a { text-decoration: none; }
+	.project-nav a:hover { text-decoration: underline; }
 	@media (max-width: 850px) {
 		.project { width: min(100% - 36px, 660px); padding-top: 12px; }
 		.opening { grid-template-columns: 1fr; gap: 42px; padding: 36px 0 88px; }
@@ -123,6 +146,7 @@
 		.process-intro { grid-template-columns: 1fr 1fr; gap: 18px 26px; margin-bottom: 38px; }
 		.process-intro .section-index { grid-column: 1 / -1; }
 		.process-grid { grid-template-columns: 1fr 1fr; align-items: start; gap: 34px 24px; }
+		.project-facts { grid-template-columns: 1fr; gap: 14px; }
 	}
 	@media (max-width: 520px) {
 		.film { grid-template-columns: 1fr; gap: 20px; }
