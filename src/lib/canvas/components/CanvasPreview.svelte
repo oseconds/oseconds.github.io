@@ -269,9 +269,26 @@
 	<div
 		class="overlay"
 		class:compact={canvas.previewMode === 'compact'}
+		class:expanded={canvas.previewMode === 'expanded'}
 		class:hidden-mode={canvas.previewMode === 'hidden'}
 	>
-		{#if canvas.selectedVideo && !canvas.isPlaying}
+		{#if canvas.previewMode !== 'hidden'}
+			<div class="spotify-top" aria-hidden="true">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="m6 9 6 6 6-6" />
+				</svg>
+
+				<span class="spotify-context">{canvas.artist.trim() || '0seconds'}</span>
+
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+					<circle cx="12" cy="5" r="1.7" />
+					<circle cx="12" cy="12" r="1.7" />
+					<circle cx="12" cy="19" r="1.7" />
+				</svg>
+			</div>
+		{/if}
+
+		{#if canvas.selectedVideo && !canvas.isPlaying && canvas.previewMode !== 'expanded'}
 			<div class="pause-indicator" aria-hidden="true">
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 					<polygon points="8,5 20,12 8,19" />
@@ -279,13 +296,12 @@
 			</div>
 		{/if}
 
-		<div class="bottom">
+		<div class="bottom" class:expanded-bottom={canvas.previewMode === 'expanded'}>
 			<div
 				class="track"
-				class:compact={canvas.previewMode === 'compact'}
 				class:minimal={canvas.previewMode === 'hidden'}
 			>
-				{#if canvas.previewMode === 'expanded'}
+				{#if canvas.previewMode !== 'hidden'}
 					{#if selectedVideo?.artwork}
 						<img
 							class="artwork"
@@ -301,10 +317,6 @@
 						<div class="artist">
 							{canvas.artist || 'Artist name'}
 						</div>
-					</div>
-				{:else if canvas.previewMode === 'compact'}
-					<div class="track-info compact-line">
-						<span class="compact-title">{canvas.title || 'Track title'}</span>{#if canvas.artist.trim()}<span class="compact-artist"> · {canvas.artist.trim()}</span>{/if}
 					</div>
 				{/if}
 
@@ -379,7 +391,7 @@
 				</div>
 			</div>
 
-			{#if canvas.previewMode === 'expanded'}
+			{#if canvas.previewMode !== 'hidden'}
 				<div class="progress">
 					<div class="progress-track" aria-hidden="true">
 						<div class="progress-bar" style:width={`${progressPercent}%`}></div>
@@ -401,6 +413,94 @@
 						onblur={() => (isScrubbing = false)}
 						oninput={handleSeek}
 					/>
+				</div>
+			{/if}
+
+			{#if canvas.previewMode === 'expanded'}
+				<div class="spotify-timestamps" aria-hidden="true">
+					<span>{formatTime(canvas.currentTime)}</span>
+					<span>-{formatTime(Math.max(0, (canvas.duration || 0) - canvas.currentTime))}</span>
+				</div>
+
+				<div class="spotify-transport">
+					<span class="transport-icon active-dot" aria-hidden="true">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M16 3h5v5" />
+							<path d="M4 20 21 3" />
+							<path d="M21 16v5h-5" />
+							<path d="m15 15 6 6" />
+							<path d="m4 4 5 5" />
+						</svg>
+					</span>
+
+					<span class="transport-icon" aria-hidden="true">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+							<rect x="4" y="5" width="2.4" height="14" rx="1" />
+							<polygon points="19,5 8.5,12 19,19" />
+						</svg>
+					</span>
+
+					<button
+						type="button"
+						class="spotify-play-btn"
+						onclick={(event) => {
+							event.stopPropagation();
+							togglePlayback();
+						}}
+						aria-label={canvas.isPlaying ? 'Pause' : 'Play'}
+					>
+						{#if canvas.isPlaying}
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<rect x="6" y="4" width="4" height="16" rx="1" />
+								<rect x="14" y="4" width="4" height="16" rx="1" />
+							</svg>
+						{:else}
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<polygon points="7,4 20,12 7,20" />
+							</svg>
+						{/if}
+					</button>
+
+					<span class="transport-icon" aria-hidden="true">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+							<polygon points="5,5 15.5,12 5,19" />
+							<rect x="17.6" y="5" width="2.4" height="14" rx="1" />
+						</svg>
+					</span>
+
+					<span class="transport-icon" aria-hidden="true">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+							<path d="m17 2 4 4-4 4" />
+							<path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+							<path d="m7 22-4-4 4-4" />
+							<path d="M21 13v1a4 4 0 0 1-4 4H3" />
+						</svg>
+					</span>
+				</div>
+
+				<div class="spotify-utility" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<rect x="2" y="4" width="12" height="16" rx="2" />
+						<circle cx="8" cy="14" r="2.2" />
+						<path d="M18 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2" />
+					</svg>
+
+					<div class="spotify-utility-right">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+							<polyline points="16 6 12 2 8 6" />
+							<line x1="12" y1="2" x2="12" y2="15" />
+						</svg>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<line x1="3" y1="6" x2="21" y2="6" />
+							<line x1="3" y1="12" x2="21" y2="12" />
+							<line x1="3" y1="18" x2="15" y2="18" />
+						</svg>
+					</div>
+				</div>
+
+				<div class="spotify-card-peek" aria-hidden="true">
+					<span>About the artist</span>
 				</div>
 			{/if}
 		</div>
@@ -461,41 +561,87 @@
 		position: absolute;
 		inset: 0;
 		z-index: 2;
-		padding: 16px;
+		padding: 14px 16px 16px;
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-end;
 		pointer-events: none;
 	}
 
-	/* 하단 전체를 덮는 부드러운 검정 그라데이션 */
+	.overlay.expanded {
+		padding-bottom: 0;
+	}
+
+	/* 상단 스포티파이 미니멀 헤더 그라데이션 */
+	.overlay::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 14%;
+		z-index: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			to bottom,
+			rgba(0, 0, 0, 0.5) 0%,
+			rgba(0, 0, 0, 0) 100%
+		);
+	}
+
+	.overlay.hidden-mode::before {
+		display: none;
+	}
+
+	/* Compact 하단 그라데이션 (실제 스포티파이 축소 상태) */
 	.overlay::after {
 		content: '';
 		position: absolute;
-		inset: 42% -16px -16px;
+		inset: 68% 0 0;
 		z-index: 0;
 		pointer-events: none;
 		background: linear-gradient(
 			to bottom,
 			rgba(0, 0, 0, 0),
-			rgba(0, 0, 0, 0.18) 18%,
-			rgba(0, 0, 0, 0.55) 58%,
-			rgba(0, 0, 0, 0.88) 100%
+			rgba(0, 0, 0, 0.35) 38%,
+			rgba(0, 0, 0, 0.82) 100%
 		);
 	}
 
-	.overlay.compact::after {
-		inset: 74% -16px -16px;
+	/* Expanded 하단 그라데이션 (실제 스포티파이 전체 플레이어 UI 올라온 상태) */
+	.overlay.expanded::after {
+		inset: 44% 0 0;
 		background: linear-gradient(
 			to bottom,
 			rgba(0, 0, 0, 0),
-			rgba(0, 0, 0, 0.28) 45%,
-			rgba(0, 0, 0, 0.62) 100%
+			rgba(0, 0, 0, 0.28) 22%,
+			rgba(0, 0, 0, 0.72) 56%,
+			rgba(0, 0, 0, 0.94) 100%
 		);
 	}
 
 	.overlay.hidden-mode::after {
 		display: none;
+	}
+
+	.spotify-top {
+		position: relative;
+		z-index: 2;
+		margin-bottom: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		color: rgba(255, 255, 255, 0.92);
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+	}
+
+	.spotify-context {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.01em;
 	}
 
 	.pause-indicator {
@@ -533,12 +679,8 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		margin-bottom: 14px;
+		margin-bottom: 10px;
 		padding: 0 2px;
-	}
-
-	.track.compact {
-		margin-bottom: 0;
 	}
 
 	.track.minimal {
@@ -552,23 +694,93 @@
 		flex: 1;
 	}
 
-	.compact-line {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-size: 13px;
-		line-height: 1.25;
-		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-	}
-
-	.compact-title {
-		color: white;
-		font-weight: 600;
-	}
-
-	.compact-artist {
+	.spotify-timestamps {
+		display: flex;
+		justify-content: space-between;
+		margin-top: -2px;
+		padding: 0 2px;
 		color: rgba(255, 255, 255, 0.68);
-		font-weight: 400;
+		font-size: 10px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.spotify-transport {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 8px 2px 10px;
+		color: rgba(255, 255, 255, 0.9);
+	}
+
+	.transport-icon {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		color: rgba(255, 255, 255, 0.78);
+	}
+
+	.transport-icon.active-dot {
+		position: relative;
+		color: #1ed760;
+	}
+
+	.transport-icon.active-dot::after {
+		content: '';
+		position: absolute;
+		bottom: -1px;
+		width: 3px;
+		height: 3px;
+		border-radius: 50%;
+		background: #1ed760;
+	}
+
+	.spotify-play-btn {
+		width: 48px;
+		height: 48px;
+		display: grid;
+		place-items: center;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: white;
+		color: black;
+		cursor: pointer;
+		pointer-events: auto;
+		transition: transform 100ms ease;
+	}
+
+	.spotify-play-btn:hover {
+		transform: scale(1.04);
+	}
+
+	.spotify-play-btn:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 3px;
+	}
+
+	.spotify-utility {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0 2px 10px;
+		color: rgba(255, 255, 255, 0.78);
+	}
+
+	.spotify-utility-right {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.spotify-card-peek {
+		padding: 9px 12px 10px;
+		border-radius: 10px 10px 0 0;
+		background: rgba(34, 34, 38, 0.88);
+		border-top: 1px solid rgba(255, 255, 255, 0.08);
+		color: rgba(255, 255, 255, 0.88);
+		font-size: 11px;
+		font-weight: 600;
 	}
 
 	.artwork {

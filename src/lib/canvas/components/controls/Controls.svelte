@@ -299,18 +299,18 @@
 		<div class="mode-row">
 			<button
 				type="button"
-				class:active={canvas.previewMode === 'expanded'}
-				onclick={() => (canvas.previewMode = 'expanded')}
-			>
-				Expanded
-			</button>
-
-			<button
-				type="button"
 				class:active={canvas.previewMode === 'compact'}
 				onclick={() => (canvas.previewMode = 'compact')}
 			>
 				Compact
+			</button>
+
+			<button
+				type="button"
+				class:active={canvas.previewMode === 'expanded'}
+				onclick={() => (canvas.previewMode = 'expanded')}
+			>
+				Expanded
 			</button>
 
 			<button

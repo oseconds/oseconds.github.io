@@ -48,7 +48,7 @@ export const canvas = $state<CanvasState>({
 	currentTime: 0,
 	duration: 0,
 
-	previewMode: 'expanded',
+	previewMode: 'compact',
 
 	safeZone: false,
 	isPlaying: false,
