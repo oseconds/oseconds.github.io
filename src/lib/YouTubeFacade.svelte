@@ -3,16 +3,19 @@
 		id,
 		title,
 		aspectRatio = '16 / 9',
-		eager = false
+		eager = false,
+		autoPlay = false
 	}: {
 		id: string;
 		title: string;
 		aspectRatio?: string;
 		eager?: boolean;
+		autoPlay?: boolean;
 	} = $props();
 
-	let playing = $state(false);
+	let started = $state(false);
 	let fallbackToHq = $state(false);
+	const playing = $derived(autoPlay || started);
 
 	const thumbSrc = $derived.by(() => {
 		if (fallbackToHq) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -39,7 +42,7 @@
 			allowfullscreen
 		></iframe>
 	{:else}
-		<button type="button" onclick={() => (playing = true)} aria-label={`Play ${title}`}>
+		<button type="button" onclick={() => (started = true)} aria-label={`Play ${title}`}>
 			<img
 				src={thumbSrc}
 				alt=""

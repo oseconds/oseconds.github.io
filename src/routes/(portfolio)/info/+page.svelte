@@ -37,129 +37,150 @@
         <h1 id="identity-title">0seconds</h1>
 
         <div class="identity-statements">
-            <p class="artist-statement">
-                Artist working across
-                <span>sound, image, and moving media.</span>
-            </p>
+            <div class="statement-block artist-block">
+                <p class="artist-statement">
+                    Artist working across
+                    <span>sound, image, and moving media.</span>
+                </p>
+                <p class="statement-links">
+                    <a href="#releases">Listen</a>
+                    <span class="link-sep" aria-hidden="true">·</span>
+                    <a href="/live">Watch <span aria-hidden="true">→</span></a>
+                </p>
+            </div>
 
-            <p class="developer-statement">
-                Developer working with
-                <span>AI and interactive systems.</span>
-            </p>
+            <div class="statement-block developer-block">
+                <p class="developer-statement">
+                    Developer working with
+                    <span>AI and interactive systems.</span>
+                </p>
+                <p class="statement-links">
+                    <span class="statement-links-label">See the systems:</span>
+                    <a href="/work/void-a">VOID-a <span aria-hidden="true">→</span></a>
+                    <span class="link-sep" aria-hidden="true">·</span>
+                    <a href="/work/robot-painting-system">Robot Painting System <span aria-hidden="true">→</span></a>
+                </p>
+            </div>
         </div>
     </section>
+
     <div class="info-sections">
-    <section class="info-section" aria-labelledby="releases-title">
-        <h2 id="releases-title">Releases</h2>
-    
-        <ul class="records">
-            <li>
-                <time class="year" datetime="2021">2021</time>
-    
-                <div class="record-content">
-                    <p class="record-title">
-                        <a
-                            href="https://0seconds.bandcamp.com/track/traumatized-body-and-transformed-self"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            천제런: 상신유신 傷身與流身
-                        </a>
-                    </p>
-    
-                    <p class="record-detail">
-                        Traumatized Body and Transformed Self
-                    </p>
-                </div>
-            </li>
-    
-            <li>
-                <time class="year" datetime="2021">2021</time>
-    
-                <div class="record-content">
-                    <p class="record-title">
-                        <a
-                            href="https://www.beatport.com/artist/0seconds/1024905"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Deepin (Original Mix)
-                        </a>
-                    </p>
-    
-                    <p class="record-detail">Datagroove Music</p>
-                    <p class="record-detail">
-                        Groove Animals 22 · Flashbacks 12
-                    </p>
-                </div>
-            </li>
-    
-            <li>
-                <time class="year" datetime="2022">2022</time>
-    
-                <div class="record-content">
-                    <p class="record-title">
-                        <a
-                            href="https://open.spotify.com/artist/1tuZ43yYTkIx40R6s9NMxU"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Blind Minotaur
-                        </a>
-                    </p>
-    
-                    <p class="record-detail">Single</p>
-                </div>
-            </li>
-        </ul>
-    </section>
-    
-    <section class="info-section" aria-labelledby="dj-title">
-        <h2 id="dj-title">Selected DJ Sets</h2>
-    
-        <ul class="records">
-            <li>
-                <time class="year" datetime="2022">2022</time>
-    
-                <div class="record-content">
-                    <p class="record-title">
-                        <a
-                            href="https://www.mixcloud.com/0seconds/220601_dub_5920/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="BUNIGI — set playlist matching the LAD performance"
-                        >
-                            BUNIGI
-                        </a>
-                    </p>
-    
-                    <p class="record-detail">
-                        LAD, Seoul · Set playlist
-                    </p>
-                </div>
-            </li>
-    
-            <li>
-                <time class="year" datetime="2023">2023</time>
-    
-                <div class="record-content">
-                    <p class="record-title">
-                        <a
-                            href="https://www.youtube.com/watch?v=iKJOuc8cZf4"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Seoul Community Radio x MASIO vol.1
-                        </a>
-                    </p>
-    
-                    <p class="record-detail">
-                        Seoul Community Radio
-                    </p>
-                </div>
-            </li>
-        </ul>
-    </section>
+        <section class="info-section" id="releases" aria-labelledby="releases-title">
+            <h2 id="releases-title">Releases</h2>
+
+            <ul class="records">
+                <li>
+                    <time class="year" datetime="2021">2021</time>
+
+                    <div class="record-content">
+                        <p class="record-title">
+                            <a
+                                href="https://0seconds.bandcamp.com/track/traumatized-body-and-transformed-self"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span class="record-link-text" lang="ko">천제런: 상신유신 傷身與流身</span>
+                                <span class="external-cue" aria-hidden="true">↗</span>
+                            </a>
+                        </p>
+
+                        <p class="record-detail">
+                            Traumatized Body and Transformed Self
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <time class="year" datetime="2021">2021</time>
+
+                    <div class="record-content">
+                        <p class="record-title">
+                            <a
+                                href="https://www.beatport.com/artist/0seconds/1024905"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span class="record-link-text">Deepin (Original Mix)</span>
+                                <span class="external-cue">Beatport artist <span aria-hidden="true">↗</span></span>
+                            </a>
+                        </p>
+
+                        <p class="record-detail">Datagroove Music</p>
+                        <p class="record-detail">
+                            Groove Animals 22 · Flashbacks 12
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <time class="year" datetime="2022">2022</time>
+
+                    <div class="record-content">
+                        <p class="record-title">
+                            <a
+                                href="https://open.spotify.com/artist/1tuZ43yYTkIx40R6s9NMxU"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span class="record-link-text">Blind Minotaur</span>
+                                <span class="external-cue">Spotify artist <span aria-hidden="true">↗</span></span>
+                            </a>
+                        </p>
+
+                        <p class="record-detail">Single</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="info-section" id="dj-sets" aria-labelledby="dj-title">
+            <h2 id="dj-title">Selected DJ Sets</h2>
+
+            <ul class="records">
+                <li>
+                    <time class="year" datetime="2022">2022</time>
+
+                    <div class="record-content">
+                        <p class="record-title">
+                            <a
+                                href="https://www.mixcloud.com/0seconds/220601_dub_5920/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="BUNIGI — set playlist matching the LAD performance"
+                            >
+                                <span class="record-link-text">BUNIGI</span>
+                                <span class="external-cue" aria-hidden="true">↗</span>
+                            </a>
+                        </p>
+
+                        <p class="record-detail">
+                            LAD, Seoul · Set playlist
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <time class="year" datetime="2023">2023</time>
+
+                    <div class="record-content">
+                        <p class="record-title">
+                            <a
+                                href="https://www.youtube.com/watch?v=iKJOuc8cZf4"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span class="record-link-text">Seoul Community Radio x MASIO vol.1</span>
+                                <span class="external-cue" aria-hidden="true">↗</span>
+                            </a>
+                        </p>
+
+                        <p class="record-detail">
+                            Seoul Community Radio
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
         <section class="info-section" aria-labelledby="background-title">
             <h2 id="background-title">Background</h2>
@@ -230,7 +251,8 @@
                     target="_blank"
                     rel="me noopener noreferrer"
                 >
-                    Bandcamp
+                    <span class="record-link-text">Bandcamp</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a
@@ -238,7 +260,8 @@
                     target="_blank"
                     rel="me noopener noreferrer"
                 >
-                    Spotify
+                    <span class="record-link-text">Spotify</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a
@@ -246,7 +269,8 @@
                     target="_blank"
                     rel="me noopener noreferrer"
                 >
-                    Beatport
+                    <span class="record-link-text">Beatport</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a
@@ -254,7 +278,8 @@
                     target="_blank"
                     rel="me noopener noreferrer"
                 >
-                    Mixcloud
+                    <span class="record-link-text">Mixcloud</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a
@@ -262,7 +287,8 @@
                     target="_blank"
                     rel="me noopener noreferrer"
                 >
-                    Apple Music
+                    <span class="record-link-text">Apple Music</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a
@@ -270,7 +296,8 @@
                     target="_blank"
                     rel="me noopener noreferrer"
                 >
-                    GitHub
+                    <span class="record-link-text">GitHub</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
                 </a>
             </nav>
         </section>
@@ -310,29 +337,80 @@
         display: contents;
     }
 
-    .identity-statements p {
-        margin: 0;
-        color: #171715;
-        font-size: clamp(18px, 1.9vw, 24px);
-        line-height: 1.45;
-        letter-spacing: -0.015em;
+    .statement-block {
+        min-width: 0;
     }
 
-    .identity-statements span {
-        display: block;
-        padding-left: 1em;
-    }
-
-    .identity-statements .artist-statement {
+    .artist-block {
         grid-area: artist;
         align-self: end;
         padding-bottom: 0.14em;
     }
 
-    .identity-statements .developer-statement {
+    .developer-block {
         grid-area: developer;
-        max-width: 440px;
         margin-left: 16px;
+    }
+
+    .artist-statement,
+    .developer-statement {
+        margin: 0;
+        color: #171715;
+        font-size: clamp(18px, 1.9vw, 24px);
+        font-weight: 400;
+        line-height: 1.45;
+        letter-spacing: -0.015em;
+    }
+
+    .developer-statement {
+        max-width: 440px;
+    }
+
+    .artist-statement span,
+    .developer-statement span {
+        display: block;
+        padding-left: 1em;
+    }
+
+    .statement-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 8px;
+        margin: 8px 0 0;
+        padding-left: clamp(18px, 1.9vw, 24px);
+        color: var(--page-muted);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .statement-links-label {
+        color: var(--page-muted);
+    }
+
+    .link-sep {
+        color: #9e9d95;
+    }
+
+    .statement-links a {
+        color: #3f3f3b;
+        white-space: nowrap;
+        text-decoration-line: underline;
+        text-decoration-thickness: 1px;
+        text-decoration-color: rgb(23 23 21 / 22%);
+        text-underline-offset: 4px;
+        transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+
+    .statement-links a:hover,
+    .statement-links a:focus-visible {
+        color: #171715;
+        text-decoration-color: currentColor;
+    }
+
+    .statement-links a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
     }
 
     .info-sections {
@@ -346,6 +424,7 @@
         grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
         column-gap: clamp(28px, 6vw, 88px);
         align-items: start;
+        scroll-margin-top: 28px;
     }
 
     .info-section h2 {
@@ -396,7 +475,15 @@
 
     .record-title a,
     .external-links a {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 7px;
         color: inherit;
+        text-decoration: none;
+    }
+
+    .record-link-text {
         text-decoration-line: underline;
         text-decoration-thickness: 1px;
         text-decoration-color: rgb(23 23 21 / 22%);
@@ -404,11 +491,26 @@
         transition: text-decoration-color 140ms ease;
     }
 
-    .record-title a:hover,
-    .record-title a:focus-visible,
-    .external-links a:hover,
-    .external-links a:focus-visible {
+    .external-cue,
+    .external-arrow {
+        color: var(--page-muted);
+        font-size: 12.5px;
+        white-space: nowrap;
+        transition: color 140ms ease;
+    }
+
+    .record-title a:hover .record-link-text,
+    .record-title a:focus-visible .record-link-text,
+    .external-links a:hover .record-link-text,
+    .external-links a:focus-visible .record-link-text {
         text-decoration-color: currentColor;
+    }
+
+    .record-title a:hover .external-cue,
+    .record-title a:focus-visible .external-cue,
+    .external-links a:hover .external-arrow,
+    .external-links a:focus-visible .external-arrow {
+        color: #171715;
     }
 
     .record-title a:focus-visible,
@@ -421,6 +523,10 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px 24px;
+    }
+
+    .external-links a {
+        column-gap: 4px;
     }
 
     @media (max-width: 800px) {
@@ -443,22 +549,29 @@
             margin-bottom: 6px;
         }
 
-        .identity-statements p {
-            max-width: 360px;
-            font-size: clamp(17px, 4.6vw, 21px);
-        }
-
-        .identity-statements .artist-statement {
+        .artist-block {
             align-self: start;
             padding-bottom: 0;
         }
 
-        .identity-statements .developer-statement {
+        .developer-block {
             margin-left: 0;
         }
 
-        .identity-statements span {
+        .artist-statement,
+        .developer-statement {
+            max-width: 360px;
+            font-size: clamp(17px, 4.6vw, 21px);
+        }
+
+        .artist-statement span,
+        .developer-statement span {
             padding-left: 0.9em;
+        }
+
+        .statement-links {
+            padding-left: calc(clamp(17px, 4.6vw, 21px) * 0.9);
+            font-size: 13px;
         }
 
         .info-sections {
@@ -482,6 +595,15 @@
 
         .external-links {
             gap: 10px 20px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .statement-links a,
+        .record-link-text,
+        .external-cue,
+        .external-arrow {
+            transition: none;
         }
     }
 </style>
