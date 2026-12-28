@@ -1,5 +1,20 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
+
+	let recording: HTMLVideoElement;
+	let position = $state(0);
+	const offset = $derived(prefersReducedMotion.current ? Math.round(position / 100) * 100 : position);
+	// Illustrative coordinates only. The passerby crosses halfway along the sound path.
+	const viewerX = $derived(180 + offset * 1.32);
+	const midpoint = $derived((180 + viewerX) / 2);
+	const blocked = $derived(Math.abs(midpoint - 180) <= 10);
+	const pathLabel = $derived(blocked ? 'A passerby interrupts the sound path.' : 'The speaker has a clear path to the viewer.');
+
+	function playCrossing() {
+		recording.currentTime = 3;
+		void recording.play().catch(() => recording.focus());
+	}
 
 	const copy = {
 		about: [
@@ -109,9 +124,62 @@
 				<p class="format">Interactive audiovisual installation</p>
 				<p class="opening-details">Dual-display real-time visuals · Viewer tracking<br />{' '}Custom parametric directional speaker · 2023</p>
 				<p class="play-note">Play with sound.<br />Around 4–6 seconds, a passerby crosses the speaker’s path and the sound briefly drops.</p>
+				<div class="listening">
+					<button type="button" onclick={playCrossing}>Play from 00:03</button>
+					<details>
+						<summary>Operating principle</summary>
+						<figure class="schematic">
+							<figcaption>Schematic diagram · Not to scale<br />Move the viewer to shift both perspectives and aim the speaker.</figcaption>
+							<div class="plan">
+								<svg viewBox="0 0 360 240" role="img" aria-labelledby="diagram-title diagram-desc">
+									<title id="diagram-title">Two displays and a directional speaker</title>
+									<desc id="diagram-desc">Both perspectives shift with the viewer. Below, a plan view shows the speaker aiming at the viewer. {pathLabel}</desc>
+									<text x="180" y="14" text-anchor="middle">Display views</text>
+									{#each [34, 184] as x}
+										{@const vanishingX = x + 71 + offset * 0.42}
+										<g stroke="currentColor" fill="none">
+											<rect {x} y="24" width="142" height="62" />
+											{#each [x, x + 47, x + 95, x + 142] as edge}
+												<path d="M{edge} 24 L{vanishingX} 55 L{edge} 86" opacity=".36" />
+											{/each}
+											<circle cx={vanishingX} cy="55" r="3" fill="currentColor" />
+										</g>
+									{/each}
+									<text x="164" y="116" text-anchor="end">Speaker</text>
+									<path d="M174 108 H186 L190 117 H170 Z" transform="rotate({-Math.atan2(viewerX - 180, 104) * 180 / Math.PI} 180 112)" />
+									<g stroke="currentColor" fill="none">
+										<path d="M180 112 L{midpoint} 164" stroke-width="2" />
+										<path d="M{midpoint} 164 L{viewerX} 216" stroke-width="2" stroke-dasharray={blocked ? '3 5' : undefined} opacity={blocked ? 0.45 : 1} />
+										<path d="M70 164 H290 M283 160 L290 164 L283 168" stroke-dasharray="4 3" opacity=".6" />
+										<circle cx="180" cy="164" r="10" fill={blocked ? 'currentColor' : 'white'} />
+										<path d="M48 216 H312" opacity=".35" />
+										<circle cx={viewerX} cy="216" r="10" fill="white" stroke-width="2" />
+										<circle cx={viewerX} cy="216" r="4" fill="currentColor" />
+									</g>
+									<text x="351" y="155" text-anchor="end">Passerby</text>
+									<text x={viewerX + (offset > 0 ? -18 : 18)} y="206" text-anchor={offset > 0 ? 'end' : 'start'} class="viewer-label">Viewer</text>
+								</svg>
+								<input
+									type="range" min="-100" max="100" step={prefersReducedMotion.current ? 100 : 2}
+									aria-label="Viewer position" aria-valuetext={offset === 0 ? 'Centre' : Math.abs(offset) + '% ' + (offset < 0 ? 'left' : 'right')}
+									aria-describedby="sound-path" value={offset}
+									oninput={(event) => (position = event.currentTarget.valueAsNumber)}
+								/>
+							</div>
+							<div class="positions" role="group" aria-label="Move the viewer">
+								{#each ['Left', 'Centre', 'Right'] as label, index}
+									{@const value = (index - 1) * 100}
+									<button type="button" aria-pressed={offset === value} onclick={() => (position = value)}>{label}</button>
+								{/each}
+							</div>
+							<p id="sound-path" aria-live="polite">{pathLabel}</p>
+						</figure>
+					</details>
+				</div>
 			</div>
 			<figure class="primary-media">
 				<video
+					bind:this={recording}
 					src="/media/portfolio/void-a/void-a-primary-result.mp4"
 					poster="/media/portfolio/void-a/void-a-primary-poster.jpg"
 					aria-label="VOID-a installation and directional sound documentation"
@@ -303,6 +371,33 @@
 	.format { margin-bottom: 4px; font-size: clamp(16px, 1.5vw, 20px); }
 	.opening-details { margin-bottom: 0; color: var(--page-muted); font-size: 16px; line-height: 1.55; }
 	.play-note { margin: 18px 0 0; color: var(--page-muted); font-size: 13px; line-height: 1.55; }
+	.listening { margin-top: 8px; font-size: 14px; }
+	.listening button, summary { cursor: pointer; color: inherit; font: inherit; }
+	.listening button { padding: 0; border: 0; background: none; min-height: 44px; }
+	.listening > button { text-decoration: underline; text-underline-offset: 4px; }
+	details { border-top: 1px solid var(--page-rule); }
+	summary { line-height: 44px; }
+	.listening button:focus-visible, summary:focus-visible { outline: 2px solid; outline-offset: 3px; }
+	.schematic figcaption { margin: 0 0 14px; }
+	.plan { position: relative; }
+	.plan svg { width: 100%; display: block; fill: currentColor; font-size: 13px; }
+	.viewer-label { stroke: white; stroke-width: 4px; paint-order: stroke; }
+	/* Overlay the native range on the drawn rail, including the thumb's half-width at each end. */
+	.plan input {
+		position: absolute;
+		width: calc(73.333% + 20px);
+		left: calc(13.333% - 10px);
+		top: calc(90% - 22px);
+		height: 44px;
+		margin: 0;
+		cursor: ew-resize;
+		opacity: 0;
+	}
+	.plan:has(input:focus-visible) { outline: 2px solid; outline-offset: 2px; }
+	.positions { display: grid; grid-template-columns: repeat(3, 1fr); }
+	.positions button { border-bottom: 1px solid var(--page-rule); color: var(--page-muted); }
+	.positions button[aria-pressed="true"], .positions button:hover { border-color: currentColor; color: var(--page-ink); font-weight: 500; }
+	#sound-path { margin: 10px 0 0; font-size: 13px; }
 	.primary-media { width: 100%; justify-self: end; }
 	.primary-media video { background: #111; }
 	.primary-media video { width: auto; max-width: 100%; max-height: 74vh; margin-left: auto; }

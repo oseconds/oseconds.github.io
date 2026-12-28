@@ -1,3 +1,15 @@
+<script lang="ts">
+	const stages = [
+		{ id: '02', label: 'Midjourney · image integration', size: 1530, alt: 'Raised arms integrated with generated horns and a pale background' },
+		{ id: '03', label: 'Stable Diffusion · img2img', size: 1024, alt: 'Generated grey figure with red details and transformed facial features' },
+		{ id: '04', label: 'Composite / color stage', size: 1530, alt: 'Figure with a red heart over the head and outlined dark clothing' },
+		{ id: '05', label: 'Later transformation', size: 1024, alt: 'Later red creature-like transformation of the figure' }
+	];
+
+	let selected = $state(0);
+	const stage = $derived(stages[selected]);
+</script>
+
 <svelte:head>
 	<title>If you gaze — 0seconds</title>
 	<meta name="description" content="If you gaze, a 2022 video work combining filmed movement, generated imagery, animation, and sound." />
@@ -20,20 +32,6 @@
 				<p class="intro">A figure changes shape between filmed movement and generated imagery, held together through animation and sound.</p>
 				<p class="inspiration">The 2022 process post names Picasso’s Minotaur series as an inspiration.</p>
 			</div>
-			<figure class="cover">
-				<img src="/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg" alt="Instagram Reel cover showing a horned bull-like form framing a raised arm against a pale background" width="480" height="384" fetchpriority="high" />
-				<figcaption>Reel cover</figcaption>
-			</figure>
-		</header>
-
-		<section class="film" aria-labelledby="film-title">
-			<div class="film-heading">
-				<p class="section-index">01 / VIDEO</p>
-				<h2 id="film-title">A shifting figure, in motion.</h2>
-				<div class="film-note">
-					<a href="https://youtu.be/1QaB-1zvylU" target="_blank" rel="noreferrer">Watch the YouTube result <span aria-hidden="true">↗</span></a>
-				</div>
-			</div>
 			<figure class="player">
 				<!-- svelte-ignore a11y_media_has_caption: this archived copy has audio, but no verified caption source -->
 				<video
@@ -44,38 +42,43 @@
 					playsinline
 					preload="metadata"
 				></video>
-				<figcaption>21.5 seconds</figcaption>
+				<figcaption>
+					<div class="film-meta">
+						<span>21.5 seconds · Facebook copy · 426 × 340</span>
+						<a href="https://youtu.be/1QaB-1zvylU" target="_blank" rel="noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
+					</div>
+					The local copy has not been verified as the same export as the YouTube video.
+				</figcaption>
 			</figure>
-		</section>
+		</header>
 
 		<section class="process" aria-labelledby="process-title">
-			<div class="process-intro">
-				<p class="section-index">02 / PROCESS FRAGMENTS</p>
-				<h2 id="process-title">Images from different stages</h2>
+			<p class="section-index">Process fragments · 2022</p>
+			<h2 id="process-title">A gesture takes shape</h2>
+			<div class="comparison">
+				<div>
+					<figure>
+						<img src="/media/portfolio/if-you-gaze/process-01.jpg" alt="Filmed figure raising an arm against a green background" width="2040" height="1148" loading="lazy" />
+						<figcaption>01　Runway · background removal</figcaption>
+					</figure>
+					<fieldset>
+						<legend>Choose a stage to compare</legend>
+						<div class="choices">
+							{#each stages as item, i (item.id)}
+								<label>
+									<input type="radio" name="process-stage" value={i} bind:group={selected} aria-label={item.id + ' · ' + item.label} />
+									<img src="/media/portfolio/if-you-gaze/process-{item.id}.jpg" width={item.size} height={item.size} alt="" loading="lazy" />
+									<span>{item.id}</span>
+								</label>
+							{/each}
+						</div>
+					</fieldset>
+				</div>
+				<figure>
+					<img src="/media/portfolio/if-you-gaze/process-{stage.id}.jpg" alt={stage.alt} width={stage.size} height={stage.size} loading="lazy" />
+					<figcaption aria-live="polite">{stage.id}　{stage.label}</figcaption>
+				</figure>
 			</div>
-			<div class="process-grid">
-				<figure>
-					<img src="/media/portfolio/if-you-gaze/process-01.jpg" alt="Filmed figure raising an arm against a green background" width="2040" height="1148" loading="lazy" />
-					<figcaption><span>01</span> Runway · background removal</figcaption>
-				</figure>
-				<figure>
-					<img src="/media/portfolio/if-you-gaze/process-02.jpg" alt="Raised arms integrated with generated horns and a pale background" width="1530" height="1530" loading="lazy" />
-					<figcaption><span>02</span> Midjourney · image integration</figcaption>
-				</figure>
-				<figure>
-					<img src="/media/portfolio/if-you-gaze/process-03.jpg" alt="Generated gray figure with red details and transformed facial features" width="1024" height="1024" loading="lazy" />
-					<figcaption><span>03</span> Stable Diffusion · img2img</figcaption>
-				</figure>
-				<figure>
-					<img src="/media/portfolio/if-you-gaze/process-04.jpg" alt="Figure with a red heart over the head and outlined dark clothing" width="1530" height="1530" loading="lazy" />
-					<figcaption><span>04</span> Composite / color stage</figcaption>
-				</figure>
-				<figure>
-					<img src="/media/portfolio/if-you-gaze/process-05.jpg" alt="Later red creature-like transformation of the figure" width="1024" height="1024" loading="lazy" />
-					<figcaption><span>05</span> Later transformation</figcaption>
-				</figure>
-			</div>
-			<p class="process-source">Archived process screenshots from the 2022 workflow.</p>
 		</section>
 
 		<section class="project-information" aria-labelledby="information-title">
@@ -84,8 +87,8 @@
 				<p>2022<br />Video / Generative Imagery / Sound</p>
 				<p>Runway · Midjourney · Stable Diffusion</p>
 				<p class="archive-notes">
-					Archived Instagram Reel cover<br />
-					Facebook platform copy · 426 × 340 — not verified as the same exact export as the YouTube result
+					Poster · Archived Instagram Reel cover<br />
+					Process · Archived screenshots from 2022
 				</p>
 			</div>
 		</section>
@@ -109,22 +112,22 @@
 	h1 em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.03em; }
 	.intro { max-width: 38ch; margin: 0; font-size: clamp(18px, 2vw, 24px); line-height: 1.38; letter-spacing: -.02em; text-wrap: pretty; }
 	.inspiration { max-width: 44ch; margin: 20px 0 0; color: var(--muted); font-size: 13px; text-wrap: pretty; }
-	.cover img { aspect-ratio: 5 / 4; object-fit: cover; }
-	.film { display: grid; grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr); gap: clamp(28px, 5vw, 72px); align-items: start; border-top: 1px solid #c9c8c1; padding: clamp(36px, 5vw, 56px) 0 clamp(72px, 9vw, 120px); }
-	.film-heading h2, .process-intro h2 { margin: 16px 0 0; font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+	.film-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; margin-bottom: 4px; color: var(--ink); }
 	.player video { aspect-ratio: 426 / 340; background: #e4e2db; }
 	.player figcaption { font-variant-numeric: tabular-nums; }
-	.film-note { margin-top: 24px; color: var(--muted); font-size: 14px; }
 	.project a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 	.project a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 	.process { border-top: 1px solid #c9c8c1; padding: clamp(36px, 5vw, 56px) 0 96px; }
-	.process-intro { margin-bottom: 44px; }
-	.process-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: clamp(14px, 1.6vw, 24px); }
-	.process-grid figure { min-width: 0; }
-	.process-grid img { width: 100%; height: auto; }
-	.process-grid figcaption { display: flex; gap: 8px; line-height: 1.45; }
-	.process-grid figcaption span { flex: none; color: var(--ink); font-variant-numeric: tabular-nums; }
-	.process-source { margin: 34px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+	.process h2 { margin: 12px 0 36px; font-size: clamp(32px, 4vw, 52px); font-weight: 400; letter-spacing: -.04em; line-height: 1.08; }
+	.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
+	fieldset { margin: clamp(20px, 3vw, 44px) 0 0; padding: 0; border: 0; min-width: 0; }
+	legend { padding: 0; margin-bottom: 12px; font-size: 14px; }
+	.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.3vw, 20px); }
+	label { position: relative; cursor: pointer; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+	label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+	label span { display: block; margin-top: 6px; padding-top: 4px; border-top: 1px solid #c9c8c1; }
+	input:checked ~ span { color: var(--ink); font-weight: 600; border-color: currentColor; box-shadow: 0 -1px currentColor; }
+	input:focus-visible + img { outline: 2px solid var(--ink); outline-offset: 4px; }
 	.project-information { border-top: 1px solid #c9c8c1; padding: 29px 0 0; }
 	.project-information h2 { margin: 0 0 22px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.03em; line-height: 1.15; }
 	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(200px, 280px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
@@ -137,14 +140,9 @@
 		.project { width: min(100% - 32px, 680px); padding-top: 24px; }
 		.opening { grid-template-columns: 1fr; gap: 36px; padding: 0 0 72px; }
 		h1 { font-size: clamp(56px, 16vw, 96px); }
-		.cover { width: 100%; }
-		.film { grid-template-columns: 1fr; gap: 28px; padding-bottom: 72px; }
-		.process-grid { grid-template-columns: 1fr 1fr; align-items: start; gap: 32px 20px; }
-		.project-facts { grid-template-columns: 1fr; gap: 14px; }
-	}
-	@media (max-width: 520px) {
-		.process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-		.process-grid figure:first-child { grid-column: 1 / -1; }
+		.comparison { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 		.process { padding-bottom: 72px; }
+		.process h2 { margin-bottom: 24px; }
+		.project-facts { grid-template-columns: 1fr; gap: 14px; }
 	}
 </style>

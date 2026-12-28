@@ -18,40 +18,38 @@
 <main class="project robot-page">
 	<article>
 		<header class="intro">
-			<p class="eyebrow">2022 <span>·</span> Robotic Painting / Physical Computing</p>
-			<h1>Robot Painting System</h1>
-			<p class="dek">A hand sets the arm’s path; the robot repeats it in paint.</p>
-		</header>
-
-		<figure class="operation">
-			<YouTubeFacade id="s1nOQkkjCUI" title="Robot Painting System — operation documentation" aspectRatio="4 / 3" eager />
-			<figcaption>
-				<span>Operation documentation · 24 seconds</span>
-				<a href="https://youtu.be/s1nOQkkjCUI" target="_blank" rel="noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
-			</figcaption>
-		</figure>
-
-		<section class="movement" aria-labelledby="movement-title">
-			<figure>
-				<img src="/media/portfolio/robot-painting-system/image22.jpg" alt="A hand holding the wooden potentiometer dummy arm beside the wired robotic arm" width="2048" height="1536" loading="lazy" />
-				<figcaption>A wooden dummy arm alongside the wired robot</figcaption>
-			</figure>
-			<div class="movement-copy">
-				<h2 id="movement-title">Shaping the movement</h2>
-				<p>Inspired by Sisyphus, the project began with the idea of a robot repeatedly lifting a ball uphill. It developed into a painting system, using a paint-covered ball and a rotating canvas to turn repetition into a physical trace.</p>
-				<p>The wooden robot was built around Arduino and servo motors. A separate dummy arm fitted with potentiometers let its movement be shaped by hand. The work note records how those angle values were captured and used to reproduce movement on the actual arm.</p>
-			</div>
-		</section>
-
-		<section class="result" aria-labelledby="result-title">
-			<div class="result-copy">
-				<h2 id="result-title">A record of movement, made visible</h2>
-				<p>Paint carried by the ball leaves overlapping marks on the surface. The resulting painting holds the traces of the system and its maker.</p>
+			<div>
+				<p class="eyebrow">2022 <span>·</span> Robotic Painting / Physical Computing</p>
+				<h1>Robot Painting System</h1>
+				<p class="dek">A hand sets the arm’s path. The robot repeats it in paint.</p>
 			</div>
 			<figure>
-				<img src="/media/portfolio/robot-painting-system/image4.jpg" alt="Resulting painting with a paint-covered ball and overlapping trails of red, blue, yellow, white, and dark paint" width="1416" height="1374" loading="lazy" />
+				<img src="/media/portfolio/robot-painting-system/image4.jpg" alt="A ball resting on the finished painting, with a trail of white paint running through blue, green and red" width="1416" height="1374" fetchpriority="high" />
 				<figcaption>The painting made by the robot and its maker</figcaption>
 			</figure>
+		</header>
+
+		<section class="movement" aria-labelledby="movement-title">
+			<h2 id="movement-title">Who drew this line?</h2>
+			<p class="origin">Inspired by Sisyphus, the project began with the idea of a robot lifting a ball uphill, over and over. It evolved into a painting system with a paint-covered ball and a rotating canvas.</p>
+			<ol>
+				<li>
+					<h3><span>01</span> The hand</h3>
+					<img src="/media/portfolio/robot-painting-system/image22.jpg" alt="A hand holding the wooden dummy arm beside the wired robotic arm" width="2048" height="1536" loading="lazy" />
+					<p>A hand guides a wooden dummy arm. Potentiometers at its joints measure the changing angles.</p>
+				</li>
+				<li>
+					<h3><span>02</span> The arm</h3>
+					<YouTubeFacade id="s1nOQkkjCUI" title="Robot Painting System — operation documentation" aspectRatio="4 / 3" />
+					<p>Servo motors on the Arduino-controlled arm repeat the recorded movement.</p>
+					<a href="https://youtu.be/s1nOQkkjCUI" target="_blank" rel="noreferrer">Watch on YouTube · 24 seconds <span aria-hidden="true">↗</span></a>
+				</li>
+				<li>
+					<h3><span>03</span> The trace</h3>
+					<img src="/media/portfolio/robot-painting-system/image4.jpg" alt="Overlapping trails of paint around the ball in the opening painting" width="1416" height="1374" loading="lazy" />
+					<p>As the canvas turns, the ball lays one trail of paint across another.</p>
+				</li>
+			</ol>
 		</section>
 
 		<section class="project-information" aria-labelledby="information-title">
@@ -75,23 +73,21 @@
 	figure { margin: 0; min-width: 0; }
 	img { display: block; width: 100%; height: auto; }
 	figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; letter-spacing: .015em; }
-	.intro { padding-bottom: 36px; }
+	.intro { display: grid; grid-template-columns: 0.8fr 1.2fr; align-items: center; gap: clamp(32px, 5vw, 72px); }
 	.eyebrow { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 	.eyebrow span { padding: 0 5px; }
-	h1 { margin: 22px 0 18px; font-size: clamp(42px, 6.4vw, 80px); line-height: 1.02; font-weight: 500; letter-spacing: -.038em; text-wrap: balance; }
-	.dek { max-width: 56ch; margin: 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
-	.operation { width: min(100%, 920px); }
-	.operation figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+	h1 { margin: 22px 0 24px; font-size: clamp(48px, 6.4vw, 84px); line-height: .98; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
+	.dek { max-width: 27ch; margin: 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
 	a { color: inherit; text-underline-offset: 4px; }
 	a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-	h2 { margin: 0 0 20px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; font-weight: 400; letter-spacing: -.03em; text-wrap: balance; }
-	.movement { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); margin-top: 88px; }
-	.movement-copy { min-width: 0; }
-	.movement-copy p, .result-copy p { max-width: 52ch; color: #4d4d47; text-wrap: pretty; }
-	.movement-copy p:last-child { margin-bottom: 0; }
-	.result { margin-top: 88px; border-top: 1px solid #c9c8c1; padding-top: 32px; }
-	.result-copy { max-width: 56ch; margin-bottom: 32px; }
-	.result figure { width: min(100%, 720px); }
+	.movement { margin-top: clamp(80px, 10vw, 128px); padding-top: 36px; border-top: 1px solid #c9c8c1; }
+	h2 { margin: 0; font-size: clamp(34px, 5vw, 64px); line-height: 1.08; font-weight: 400; letter-spacing: -.04em; }
+	.movement p { margin: 16px 0 0; color: #4d4d47; text-wrap: pretty; }
+	.origin { max-width: 58ch; }
+	ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); padding: 0; margin: 52px 0 0; list-style: none; }
+	h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: 22px; font-weight: 400; letter-spacing: -.025em; }
+	h3 span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+	li a { display: inline-block; font-size: 14px; margin-top: 12px; }
 	.project-information { margin-top: 84px; border-top: 1px solid #c9c8c1; padding-top: 28px; }
 	.project-information h2 { margin: 0 0 20px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.035em; line-height: 1.15; }
 	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(240px, 340px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
@@ -102,11 +98,11 @@
 	.project-nav a:hover { text-decoration: underline; }
 	@media (max-width: 760px) {
 		.project { width: min(100% - 32px, 680px); padding: 24px 0 76px; }
-		.intro { padding-bottom: 28px; }
-		h1 { margin-top: 20px; font-size: clamp(40px, 10vw, 62px); }
-		.movement { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 56px; }
-		.result { margin-top: 56px; padding-top: 26px; }
-		.result-copy { margin-bottom: 26px; }
+		.intro { grid-template-columns: 1fr; gap: 26px; }
+		h1 { margin: 14px 0; font-size: clamp(40px, 11vw, 64px); }
+		.dek { max-width: 38ch; }
+		.movement { margin-top: 64px; padding-top: 28px; }
+		ol { grid-template-columns: 1fr; gap: 40px; margin-top: 36px; }
 		.project-information { margin-top: 56px; padding-top: 24px; }
 		.project-facts { grid-template-columns: 1fr; gap: 14px; }
 	}
