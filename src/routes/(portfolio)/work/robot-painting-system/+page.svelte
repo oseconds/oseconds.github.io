@@ -71,7 +71,7 @@
 </main>
 
 <style>
-	.project { --ink: #181815; --muted: #74736d; color: var(--ink); width: min(100% - 64px, 1080px); margin: 0 auto; padding: 48px 0 112px; font: 16px/1.55 var(--font-sans); }
+	.project { --ink: #171715; --muted: #686761; color: var(--ink); width: min(100% - 48px, 1080px); margin: 0 auto; padding: clamp(32px, 5vw, 64px) 0 112px; font: 16px/1.55 var(--font-sans); }
 	figure { margin: 0; min-width: 0; }
 	img { display: block; width: 100%; height: auto; }
 	figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; letter-spacing: .015em; }
@@ -79,19 +79,19 @@
 	.eyebrow { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 	.eyebrow span { padding: 0 5px; }
 	h1 { margin: 22px 0 18px; font-size: clamp(42px, 6.4vw, 80px); line-height: 1.02; font-weight: 500; letter-spacing: -.038em; text-wrap: balance; }
-	.dek { max-width: 620px; margin: 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.35; letter-spacing: -.025em; }
-	.operation { width: min(100%, 880px); margin-inline: auto; }
+	.dek { max-width: 56ch; margin: 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
+	.operation { width: min(100%, 920px); }
 	.operation figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
 	a { color: inherit; text-underline-offset: 4px; }
 	a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-	h2 { margin: 0 0 22px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; font-weight: 400; letter-spacing: -.03em; }
-	.movement { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); margin-top: 88px; }
+	h2 { margin: 0 0 20px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; font-weight: 400; letter-spacing: -.03em; text-wrap: balance; }
+	.movement { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); margin-top: 88px; }
 	.movement-copy { min-width: 0; }
-	.movement-copy p, .result-copy p { color: #4d4d47; }
+	.movement-copy p, .result-copy p { max-width: 52ch; color: #4d4d47; text-wrap: pretty; }
 	.movement-copy p:last-child { margin-bottom: 0; }
-	.result { margin-top: 88px; border-top: 1px solid #c9c8c1; padding-top: 30px; }
-	.result-copy { max-width: 620px; margin-bottom: 32px; }
-	.result figure { width: min(100%, 720px); margin-inline: auto; }
+	.result { margin-top: 88px; border-top: 1px solid #c9c8c1; padding-top: 32px; }
+	.result-copy { max-width: 56ch; margin-bottom: 32px; }
+	.result figure { width: min(100%, 720px); }
 	.project-information { margin-top: 84px; border-top: 1px solid #c9c8c1; padding-top: 28px; }
 	.project-information h2 { margin: 0 0 20px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.035em; line-height: 1.15; }
 	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(200px, 300px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
@@ -101,7 +101,7 @@
 	.project-nav a { text-decoration: none; }
 	.project-nav a:hover { text-decoration: underline; }
 	@media (max-width: 760px) {
-		.project { width: min(100% - 36px, 620px); padding: 30px 0 76px; }
+		.project { width: min(100% - 32px, 680px); padding: 24px 0 76px; }
 		.intro { padding-bottom: 28px; }
 		h1 { margin-top: 20px; font-size: clamp(40px, 10vw, 62px); }
 		.movement { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 56px; }

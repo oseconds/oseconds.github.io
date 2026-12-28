@@ -130,9 +130,9 @@
 		display: grid;
 		grid-template-columns: 64px minmax(0, 1fr) minmax(0, 0.95fr);
 		gap: clamp(20px, 4.2vw, 64px);
-		align-items: end;
+		align-items: center;
 		min-width: 0;
-		padding: clamp(56px, 8vw, 116px) 0;
+		padding: clamp(56px, 7.5vw, 104px) 0;
 		border-bottom: 1px solid #c9c8c2;
 	}
 
@@ -167,10 +167,11 @@
 
 	.work-copy h2 {
 		margin: 0;
-		font-size: clamp(36px, 5.2vw, 76px);
+		font-size: clamp(34px, 4.8vw, 68px);
 		font-weight: 400;
 		letter-spacing: -0.035em;
-		line-height: 1.02;
+		line-height: 1.04;
+		text-wrap: balance;
 	}
 
 	.work-copy h2 a {
@@ -197,6 +198,7 @@
 		margin-top: 14px;
 		color: #3f3f3b;
 		font-size: 16px;
+		text-wrap: pretty;
 	}
 
 	.work-link {
@@ -303,16 +305,10 @@
 			font-size: clamp(42px, 11vw, 64px);
 		}
 
-		.work-item--void .work-visual {
-			width: 78%;
-		}
-
-		.work-item--robot .work-visual {
-			width: 100%;
-		}
-
+		.work-item--void .work-visual,
+		.work-item--robot .work-visual,
 		.work-item--gaze .work-visual {
-			width: 90%;
+			width: 100%;
 		}
 	}
 </style>

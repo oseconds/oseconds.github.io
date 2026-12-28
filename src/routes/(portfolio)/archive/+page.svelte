@@ -24,7 +24,7 @@
 			<p class="eyebrow">Selected visual archive</p>
 			<h1>Archive</h1>
 		</div>
-		<p>Selected visual archive.</p>
+		<p>Projection video, AI-generated visuals, realtime sound visuals, and audiovisual studies.</p>
 	</header>
 
 	<div class="embed-list">
@@ -118,10 +118,11 @@
 	}
 
 	.section-intro > p {
-		max-width: 32ch;
+		max-width: 38ch;
 		margin: 0 0 4px;
-		font-size: clamp(17px, 1.65vw, 21px);
-		line-height: 1.5;
+		font-size: clamp(17px, 1.55vw, 20px);
+		line-height: 1.55;
+		text-wrap: pretty;
 	}
 
 	.embed-list {
@@ -139,16 +140,22 @@
 
 	.embed-block h2 {
 		margin: 0 0 8px;
-		font-size: clamp(24px, 3vw, 40px);
+		font-size: clamp(22px, 2.8vw, 36px);
 		font-weight: 400;
 		letter-spacing: -0.02em;
+		line-height: 1.25;
+		text-wrap: balance;
+		word-break: keep-all;
 	}
 
 	.embed-block p {
-		margin: 0 0 20px;
-		font-size: 16px;
-		line-height: 1.5;
+		max-width: 62ch;
+		margin: 0 0 22px;
+		font-size: 15px;
+		line-height: 1.55;
 		color: var(--page-muted);
+		text-wrap: pretty;
+		word-break: keep-all;
 	}
 
 	@media (max-width: 700px) {

@@ -98,14 +98,17 @@
                     />
                 </a>
                 <div class="entry-details">
-                    <p class="entry-index">01 / Installation</p>
+                    <p class="entry-index">01 / Installation · <time datetime="2023">2023</time></p>
                     <div class="entry-heading">
                         <h3>VOID-a</h3>
-                        <time datetime="2023">2023</time>
                     </div>
                     <p class="entry-type">
                         Interactive Installation / Realtime Visuals /
                         Directional Sound
+                    </p>
+                    <p class="entry-context">
+                        Viewer tracking shifts the realtime visual viewpoint while a
+                        directional speaker shapes how sound is heard.
                     </p>
                     <a class="project-link" href="/work/void-a"
                         >Explore VOID-a <span aria-hidden="true">→</span></a
@@ -128,12 +131,15 @@
                     />
                 </a>
                 <div class="entry-details">
-                    <p class="entry-index">02 / Video</p>
+                    <p class="entry-index">02 / Video · <time datetime="2022">2022</time></p>
                     <div class="entry-heading">
                         <h3>If you gaze</h3>
-                        <time datetime="2022">2022</time>
                     </div>
                     <p class="entry-type">Video / Generative Imagery / Sound</p>
+                    <p class="entry-context">
+                        Filmed movement and generated imagery are composited into a
+                        shifting audiovisual portrait.
+                    </p>
                     <a class="project-link" href="/work/if-you-gaze"
                         >Explore If you gaze <span aria-hidden="true">→</span></a
                     >
@@ -154,11 +160,10 @@
                         loading="lazy"
                     />
                 </a>
-                <div class="entry-details robot-details">
-                    <p class="entry-index">03 / Physical computing</p>
+                <div class="entry-details">
+                    <p class="entry-index">03 / Physical computing · <time datetime="2022">2022</time></p>
                     <div class="entry-heading">
                         <h3>Robot Painting System</h3>
-                        <time datetime="2022">2022</time>
                     </div>
                     <p class="entry-type">
                         Robotic Painting / Physical Computing
@@ -189,7 +194,7 @@
             <li>
                 <a class="index-row" href="/live">
                     <span class="index-section">Live</span>
-                    <span class="index-title">adidas Originals EQUIPMENT — WYXX × 0seconds</span>
+                    <span class="index-title">adidas Originals EQUIPMENT — <span class="nowrap">WYXX × 0seconds</span></span>
                     <span class="index-summary">Realtime audiovisual performance · Layer 41, 2024</span>
                     <span class="index-arrow" aria-hidden="true">→</span>
                 </a>
@@ -253,10 +258,11 @@
     }
 
     .introduction-copy {
-        max-width: 48ch;
+        max-width: 44ch;
         margin: 0 0 2px;
-        font-size: clamp(16px, 1.5vw, 19px);
-        line-height: 1.65;
+        font-size: clamp(16px, 1.45vw, 19px);
+        line-height: 1.6;
+        text-wrap: pretty;
     }
 
     .selected-work {
@@ -294,14 +300,14 @@
 
     .work-sequence {
         display: grid;
-        gap: clamp(112px, 16vw, 232px);
+        gap: clamp(88px, 12vw, 168px);
     }
 
     .work-entry {
         display: grid;
         align-items: center;
         min-width: 0;
-        gap: clamp(24px, 7vw, 104px);
+        gap: clamp(28px, 6vw, 88px);
     }
 
     .entry-media,
@@ -322,7 +328,7 @@
     }
 
     .entry-index {
-        margin: 0 0 clamp(24px, 3vw, 44px);
+        margin: 0 0 18px;
         color: var(--page-muted);
         font-size: 12px;
         font-variant-numeric: tabular-nums;
@@ -330,92 +336,69 @@
         text-transform: uppercase;
     }
 
-    .entry-heading {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-
     .entry-heading h3 {
         min-width: 0;
         margin: 0;
-        font-size: clamp(32px, 4.5vw, 68px);
+        font-size: clamp(36px, 4.8vw, 72px);
         font-weight: 400;
         letter-spacing: -0.035em;
         line-height: 1.03;
-    }
-
-    .entry-heading time {
-        flex-shrink: 0;
-        color: var(--page-muted);
-        font-size: 13px;
-        font-variant-numeric: tabular-nums;
+        text-wrap: balance;
     }
 
     .entry-type {
-        margin: 18px 0 0;
+        margin: 14px 0 0;
         color: var(--page-muted);
         font-size: 15px;
         line-height: 1.55;
+        text-wrap: pretty;
     }
 
     .entry-context {
-        max-width: 39ch;
+        max-width: 40ch;
         margin: 14px 0 0;
+        color: #3f3f3b;
         font-size: 16px;
-        line-height: 1.5;
+        line-height: 1.55;
+        text-wrap: pretty;
     }
 
     .project-link {
         display: inline-block;
-        margin-top: 26px;
+        margin-top: 24px;
     }
 
     .work-entry--void {
-        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.8fr);
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
     }
 
     .void-media {
-        width: min(100%, 680px);
+        width: min(100%, 620px);
     }
 
     .work-entry--robot {
-        grid-template-columns: minmax(0, 1.22fr) minmax(250px, 0.78fr);
+        grid-template-columns: minmax(0, 1.12fr) minmax(260px, 0.88fr);
     }
 
     .robot-media {
-        width: min(100%, 720px);
+        width: min(100%, 680px);
         justify-self: start;
     }
 
-    .robot-details {
-        padding-bottom: clamp(0px, 4vw, 60px);
-    }
-
-    .robot-details h3 {
-        max-width: 12ch;
-        font-size: clamp(42px, 5.7vw, 88px);
-    }
-
     .work-entry--gaze {
-        grid-template-columns: minmax(250px, 0.95fr) minmax(0, 1.05fr);
+        grid-template-columns: minmax(260px, 0.88fr) minmax(0, 1.12fr);
     }
 
     .gaze-media {
         grid-column: 2;
         grid-row: 1;
-        width: min(100%, 560px);
+        width: min(100%, 580px);
         justify-self: end;
     }
 
     .work-entry--gaze .entry-details {
         grid-column: 1;
         grid-row: 1;
-    }
-
-    .work-entry--gaze h3 {
-        font-size: clamp(42px, 6.3vw, 92px);
     }
 
     .selected-index {
@@ -473,6 +456,11 @@
         font-weight: 400;
         letter-spacing: -0.025em;
         line-height: 1.3;
+        text-wrap: balance;
+    }
+
+    .nowrap {
+        white-space: nowrap;
     }
 
     .index-summary {
@@ -480,6 +468,7 @@
         color: var(--page-muted);
         font-size: 14px;
         line-height: 1.5;
+        text-wrap: pretty;
     }
 
     .index-arrow {
@@ -532,26 +521,15 @@
             grid-row: auto;
         }
 
+        .void-media,
+        .gaze-media,
         .robot-media {
-            justify-self: start;
-            width: min(86%, 580px);
-        }
-
-        .robot-details {
-            padding-bottom: 0;
-        }
-
-        .void-media {
-            width: min(80%, 500px);
-        }
-
-        .gaze-media {
-            width: min(92%, 560px);
-            justify-self: end;
+            width: 100%;
+            justify-self: stretch;
         }
 
         .entry-index {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .selected-index {
@@ -581,35 +559,15 @@
 
     @media (max-width: 480px) {
         .identity h1 {
-            font-size: clamp(60px, 18vw, 82px);
+            font-size: clamp(56px, 17vw, 80px);
         }
 
         .section-heading {
-            align-items: center;
+            align-items: baseline;
         }
 
-        .work-entry--void .entry-heading h3 {
-            font-size: 43px;
-        }
-
-        .robot-details h3 {
-            font-size: clamp(42px, 12vw, 62px);
-        }
-
-        .work-entry--gaze h3 {
-            font-size: clamp(42px, 12vw, 62px);
-        }
-
-        .void-media {
-            width: 86%;
-        }
-
-        .robot-media {
-            width: 86%;
-        }
-
-        .gaze-media {
-            width: 92%;
+        .entry-heading h3 {
+            font-size: clamp(36px, 10vw, 52px);
         }
     }
 </style>
