@@ -68,7 +68,12 @@
 
 		selectCanvasVideo(video);
 
-		if (activeTab === 'available' && availableIdSet.has(video.id)) {
+		if (activeTab === 'all') {
+			const target = `/canvas?v=${video.slug}`;
+			if (page.url.pathname !== '/canvas' || page.url.searchParams.get('v') !== video.slug) {
+				goto(target, { noScroll: true, keepFocus: true, replaceState: true });
+			}
+		} else if (activeTab === 'available' && availableIdSet.has(video.id)) {
 			const target = `/canvas/available/${video.slug}`;
 			if (page.url.pathname !== target) {
 				goto(target, { noScroll: true, keepFocus: true, replaceState: true });
@@ -261,6 +266,12 @@
         cursor: pointer;
     }
 
+    .card-main:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: -2px;
+        border-radius: 9px;
+    }
+
     .spotify {
         display: block;
         padding: 8px 10px;
@@ -273,6 +284,12 @@
     .spotify:hover {
         color: white;
         text-decoration: underline;
+    }
+
+    .spotify:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.75);
+        outline-offset: -2px;
+        border-radius: 0 0 9px 9px;
     }
 
     .thumbnail {
@@ -365,6 +382,11 @@
     .tabs button:hover {
         color: white;
         border-color: #444;
+    }
+
+    .tabs button:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.75);
+        outline-offset: 2px;
     }
 
     .tabs button.active {

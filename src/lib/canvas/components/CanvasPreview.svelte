@@ -14,6 +14,7 @@
 	let volumeAnchor = $state<HTMLDivElement>();
 	let volumeOpen = $state(false);
 	let suppressNextSurfaceClick = false;
+	let isScrubbing = false;
 	let audioAutoplayBlocked = $state(false);
 
 	$effect(() => {
@@ -58,12 +59,45 @@
 		return Math.min(100, Math.max(0, pct));
 	});
 
+	function formatTime(seconds: number) {
+		if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+		const whole = Math.floor(seconds);
+		const mins = Math.floor(whole / 60);
+		const secs = whole % 60;
+		return `${mins}:${secs.toString().padStart(2, '0')}`;
+	}
+
 	function syncProgressFrom(element: HTMLMediaElement | undefined) {
 		if (!element) return;
 		if (Number.isFinite(element.duration) && element.duration > 0) {
 			canvas.duration = element.duration;
 		}
-		canvas.currentTime = element.currentTime;
+		if (!isScrubbing) {
+			canvas.currentTime = element.currentTime;
+		}
+	}
+
+	function handleSeek(event: Event) {
+		const target = event.currentTarget as HTMLInputElement;
+		const next = Number(target.value);
+		if (!Number.isFinite(next) || canvas.duration <= 0) return;
+
+		canvas.currentTime = next;
+
+		if (audioElement && activeAudioSrc) {
+			const maxAudio =
+				Number.isFinite(audioElement.duration) && audioElement.duration > 0
+					? audioElement.duration
+					: next;
+			audioElement.currentTime = Math.min(Math.max(0, next), maxAudio);
+		}
+
+		if (videoElement && Number.isFinite(videoElement.duration) && videoElement.duration > 0) {
+			videoElement.currentTime =
+				audioElement && activeAudioSrc
+					? next % videoElement.duration
+					: Math.min(Math.max(0, next), videoElement.duration);
+		}
 	}
 
 	function togglePlayback() {
@@ -237,6 +271,14 @@
 		class:compact={canvas.previewMode === 'compact'}
 		class:hidden-mode={canvas.previewMode === 'hidden'}
 	>
+		{#if canvas.selectedVideo && !canvas.isPlaying}
+			<div class="pause-indicator" aria-hidden="true">
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<polygon points="8,5 20,12 8,19" />
+				</svg>
+			</div>
+		{/if}
+
 		<div class="bottom">
 			<div
 				class="track"
@@ -338,15 +380,27 @@
 			</div>
 
 			{#if canvas.previewMode === 'expanded'}
-				<div
-					class="progress"
-					role="progressbar"
-					aria-label="Playback progress"
-					aria-valuemin={0}
-					aria-valuemax={100}
-					aria-valuenow={Math.round(progressPercent)}
-				>
-					<div class="progress-bar" style:width={`${progressPercent}%`}></div>
+				<div class="progress">
+					<div class="progress-track" aria-hidden="true">
+						<div class="progress-bar" style:width={`${progressPercent}%`}></div>
+					</div>
+					<input
+						type="range"
+						class="progress-scrubber"
+						min="0"
+						max={canvas.duration || 0}
+						step="0.01"
+						value={canvas.currentTime}
+						aria-label="Seek playback position"
+						aria-valuetext={`${formatTime(canvas.currentTime)} of ${formatTime(canvas.duration)}`}
+						onclick={(event) => event.stopPropagation()}
+						onpointerdown={() => (isScrubbing = true)}
+						onpointerup={() => (isScrubbing = false)}
+						onpointercancel={() => (isScrubbing = false)}
+						onchange={() => (isScrubbing = false)}
+						onblur={() => (isScrubbing = false)}
+						oninput={handleSeek}
+					/>
 				</div>
 			{/if}
 		</div>
@@ -442,6 +496,29 @@
 
 	.overlay.hidden-mode::after {
 		display: none;
+	}
+
+	.pause-indicator {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 1;
+		width: 56px;
+		height: 56px;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 50%;
+		background: rgba(10, 10, 10, 0.56);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+		color: white;
+		pointer-events: none;
+	}
+
+	.pause-indicator svg {
+		display: block;
 	}
 
 	.bottom {
@@ -540,14 +617,110 @@
 	}
 
 	.progress {
+		position: relative;
+		height: 24px;
+		margin: -11px 0;
+		display: flex;
+		align-items: center;
+		pointer-events: auto;
+	}
+
+	.progress-track {
+		position: relative;
+		width: 100%;
 		height: 2px;
+		border-radius: 999px;
 		background: rgba(255, 255, 255, 0.3);
+		overflow: hidden;
+		transition: height 120ms ease;
+	}
+
+	.progress:hover .progress-track,
+	.progress:focus-within .progress-track {
+		height: 4px;
 	}
 
 	.progress-bar {
 		width: 0%;
 		height: 100%;
 		background: white;
+	}
+
+	.progress-scrubber {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		appearance: none;
+		-webkit-appearance: none;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.progress-scrubber:focus-visible {
+		outline: 2px solid rgba(255, 255, 255, 0.85);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	.progress-scrubber::-webkit-slider-runnable-track {
+		height: 4px;
+		border: 0;
+		background: transparent;
+	}
+
+	.progress-scrubber::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 10px;
+		height: 10px;
+		margin-top: -3px;
+		border: 0;
+		border-radius: 50%;
+		background: white;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+		opacity: 0;
+		transform: scale(0.75);
+		transition:
+			opacity 120ms ease,
+			transform 120ms ease;
+	}
+
+	.progress:hover .progress-scrubber::-webkit-slider-thumb,
+	.progress:focus-within .progress-scrubber::-webkit-slider-thumb,
+	.progress-scrubber:active::-webkit-slider-thumb {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	.progress-scrubber::-moz-range-track {
+		height: 4px;
+		border: 0;
+		background: transparent;
+	}
+
+	.progress-scrubber::-moz-range-thumb {
+		width: 10px;
+		height: 10px;
+		border: 0;
+		border-radius: 50%;
+		background: white;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+		opacity: 0;
+		transform: scale(0.75);
+		transition:
+			opacity 120ms ease,
+			transform 120ms ease;
+	}
+
+	.progress:hover .progress-scrubber::-moz-range-thumb,
+	.progress:focus-within .progress-scrubber::-moz-range-thumb,
+	.progress-scrubber:active::-moz-range-thumb {
+		opacity: 1;
+		transform: scale(1);
 	}
 
 	.track-actions {

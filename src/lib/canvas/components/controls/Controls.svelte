@@ -1,5 +1,15 @@
 <script lang="ts">
+    import { availableVideos } from '$lib/canvas/data/availableVideos';
+    import { demoVideos } from '$lib/canvas/data/demoVideos';
+    import { soldAlbums } from '$lib/canvas/data/soldAlbums';
+    import { videos } from '$lib/canvas/data/videos';
     import { canvas, toggleCanvasMute } from '$lib/canvas/state/canvas.svelte';
+
+    const SITE_ORIGIN = 'https://oseconds.github.io';
+    const soldVideos = soldAlbums.flatMap((album) => album.tracks);
+    const availableIdSet = new Set(availableVideos.map((video) => video.id));
+    const soldIdSet = new Set(soldVideos.map((video) => video.id));
+    const demoById = new Map(demoVideos.map((video) => [video.id, video]));
 
 	let {
 		onTogglePlayback
@@ -8,6 +18,76 @@
 	} = $props();
 
     let audioFiles = $state<FileList | null>(null);
+    let audioInput = $state<HTMLInputElement>();
+    let copied = $state(false);
+    let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const selectedVideo = $derived(
+        videos.find((video) => video.id === canvas.selectedVideo) ?? null
+    );
+
+    const selectedStatus = $derived.by(() => {
+        if (!selectedVideo) return null;
+        if (availableIdSet.has(selectedVideo.id)) return 'Available';
+        if (soldIdSet.has(selectedVideo.id)) return 'Sold';
+        if (demoById.has(selectedVideo.id)) return 'Demo';
+        return null;
+    });
+
+    const selectedMeta = $derived.by(() => {
+        if (!selectedVideo) return '';
+        const parts: string[] = [];
+        if (selectedStatus) parts.push(selectedStatus);
+        if (selectedVideo.bpm) parts.push(`${selectedVideo.bpm} BPM`);
+        return parts.join(' · ');
+    });
+
+    const canonicalUrl = $derived.by(() => {
+        if (!selectedVideo) return `${SITE_ORIGIN}/canvas`;
+        if (availableIdSet.has(selectedVideo.id)) {
+            return `${SITE_ORIGIN}/canvas/available/${selectedVideo.slug}`;
+        }
+        if (soldIdSet.has(selectedVideo.id)) {
+            return `${SITE_ORIGIN}/canvas/sold/${selectedVideo.slug}`;
+        }
+        const demo = demoById.get(selectedVideo.id);
+        if (demo) {
+            return `${SITE_ORIGIN}/canvas/demo/${demo.demoTrackSlug}`;
+        }
+        return `${SITE_ORIGIN}/canvas`;
+    });
+
+    $effect(() => {
+        void canvas.selectedVideo;
+        copied = false;
+        if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+            copyResetTimer = null;
+        }
+    });
+
+    $effect(() => {
+        return () => {
+            if (copyResetTimer) {
+                clearTimeout(copyResetTimer);
+                copyResetTimer = null;
+            }
+        };
+    });
+
+    async function copyLink() {
+        try {
+            await navigator.clipboard.writeText(canonicalUrl);
+            copied = true;
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+                copied = false;
+                copyResetTimer = null;
+            }, 1800);
+        } catch {
+            // Clipboard API unavailable or blocked.
+        }
+    }
 
 	function handleAudioChange() {
 		const file = audioFiles?.[0];
@@ -22,11 +102,31 @@
 		canvas.audioUrl = URL.createObjectURL(file);
 		canvas.audioName = file.name;
 	}
+
+    function clearUploadedAudio() {
+        if (canvas.audioUrl) {
+            URL.revokeObjectURL(canvas.audioUrl);
+        }
+
+        canvas.audio = null;
+        canvas.audioUrl = null;
+        canvas.audioName = '';
+        audioFiles = null;
+
+        if (audioInput) {
+            audioInput.value = '';
+        }
+    }
 </script>
 
 <div class="controls">
 	<section class="section">
-        <div class="section-title">Playback</div>
+        <div class="section-header">
+            <div class="section-title">Playback</div>
+            {#if selectedMeta}
+                <span class="video-meta">{selectedMeta}</span>
+            {/if}
+        </div>
 
         <div class="button-row">
             <button
@@ -40,9 +140,9 @@
             <button
                 type="button"
                 class="secondary-button"
-                onclick={toggleCanvasMute}
+                onclick={copyLink}
             >
-                {canvas.videoMuted ? 'Unmute' : 'Mute'}
+                {copied ? 'Copied ✓' : 'Copy link'}
             </button>
         </div>
 
@@ -164,18 +264,33 @@
             </a>
         {/if}
 
-        <label class="upload">
-            <input
-                type="file"
-                accept="audio/*"
-                bind:files={audioFiles}
-                onchange={handleAudioChange}
-            />
+        <div class="upload-row">
+            <label class="upload">
+                <input
+                    bind:this={audioInput}
+                    type="file"
+                    accept="audio/*"
+                    bind:files={audioFiles}
+                    onchange={handleAudioChange}
+                />
 
-            <span class="upload-button">
-                {canvas.audioName || 'Upload audio'}
-            </span>
-        </label>
+                <span class="upload-button">
+                    <span class="upload-label">{canvas.audioName || 'Upload audio'}</span>
+                </span>
+            </label>
+
+            {#if canvas.audioUrl}
+                <button
+                    type="button"
+                    class="clear-audio-button"
+                    onclick={clearUploadedAudio}
+                    aria-label="Remove uploaded audio"
+                    title="Remove uploaded audio"
+                >
+                    ×
+                </button>
+            {/if}
+        </div>
     </section>
 
 	<section class="section">
@@ -222,12 +337,26 @@
 		gap: 9px;
 	}
 
+	.section-header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
 	.section-title {
-		color: #888;
-		font-size: 10px;
+		color: #9a9a9a;
+		font-size: 11px;
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
+	}
+
+	.video-meta {
+		color: #9a9a9a;
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
 	}
 
 	.button-row,
@@ -240,9 +369,9 @@
 		border: 1px solid #2a2a2a;
 		border-radius: 7px;
 		background: #151515;
-		color: #ccc;
+		color: #d4d4d4;
 		cursor: pointer;
-		font-size: 10px;
+		font-size: 12px;
 		transition:
 			border-color 120ms ease,
 			color 120ms ease,
@@ -251,36 +380,53 @@
 
     button:hover {
         border-color: #444;
+        color: white;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    .spotify-link:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.75);
+        outline-offset: 2px;
     }
 
 	.primary-button {
-        width: 72px;
-        height: 32px;
+        flex: 1;
+        min-width: 0;
+        height: 34px;
 
         display: inline-flex;
         align-items: center;
         justify-content: center;
 
-        padding: 0;
+        padding: 0 12px;
         border: 1px solid white;
         border-radius: 7px;
 
         background: white;
         color: black;
 
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 600;
     }
 
+    .primary-button:hover {
+        border-color: #e5e5e5;
+        background: #f0f0f0;
+        color: black;
+    }
+
 	.secondary-button {
-        width: 72px;
-        height: 32px;
+        flex: 1;
+        min-width: 0;
+        height: 34px;
 
         display: inline-flex;
         align-items: center;
         justify-content: center;
 
-        padding: 0;
+        padding: 0 12px;
+        font-size: 12px;
     }
 
 	label {
@@ -289,15 +435,15 @@
 		gap: 5px;
 	}
 
-	label span {
-		color: #777;
-		font-size: 9px;
+	label:not(.upload) > span {
+		color: #9a9a9a;
+		font-size: 11px;
 	}
 
 	input[type='text'] {
 		width: 100%;
-		height: 30px;
-		padding: 0 8px;
+		height: 34px;
+		padding: 0 10px;
 
 		border: 1px solid #282828;
 		border-radius: 6px;
@@ -307,15 +453,40 @@
 		color: white;
 
 		font: inherit;
-		font-size: 10px;
+		font-size: 13px;
 	}
 
 	input[type='text']:focus {
 		border-color: #555;
 	}
 
+	.upload-row {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.upload {
+		position: relative;
+		flex: 1;
+		min-width: 0;
+	}
+
 	input[type='file'] {
-		display: none;
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.upload:has(input[type='file']:focus-visible) .upload-button {
+		outline: 2px solid rgba(255, 255, 255, 0.75);
+		outline-offset: 2px;
 	}
 
 	.upload-button {
@@ -324,16 +495,26 @@
 		justify-content: center;
 
 		width: 100%;
-		height: 30px;
+		height: 34px;
+		padding: 0 10px;
 
 		border: 1px solid #282828;
 		border-radius: 6px;
 
 		background: #151515;
-		color: #ccc;
+		color: #d4d4d4;
 
-		font-size: 10px;
+		font-size: 12px;
 		cursor: pointer;
+		transition:
+			border-color 120ms ease,
+			color 120ms ease;
+	}
+
+	.upload-label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.upload-button:hover {
@@ -341,9 +522,22 @@
 		color: white;
 	}
 
+	.clear-audio-button {
+		flex: 0 0 34px;
+		width: 34px;
+		height: 34px;
+		display: grid;
+		place-items: center;
+		padding: 0;
+		border-radius: 6px;
+		font-size: 16px;
+		line-height: 1;
+	}
+
 	.mode-row button {
 		flex: 1;
-		height: 30px;
+		height: 34px;
+		font-size: 12px;
 	}
 
 	.mode-row button.active {
@@ -358,15 +552,16 @@
         justify-content: center;
 
         width: 100%;
-        height: 30px;
+        height: 34px;
+        padding: 0 10px;
 
         border: 1px solid #282828;
         border-radius: 6px;
 
         background: #151515;
-        color: #ccc;
+        color: #d4d4d4;
 
-        font-size: 10px;
+        font-size: 12px;
         text-decoration: none;
 
         transition:
@@ -392,12 +587,12 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        color: #777;
-        font-size: 9px;
+        color: #9a9a9a;
+        font-size: 11px;
     }
 
     .volume-value {
-        color: #999;
+        color: #b5b5b5;
         font-variant-numeric: tabular-nums;
     }
 
@@ -409,15 +604,15 @@
 
     .volume-icon-button {
         flex: 0 0 auto;
-        width: 24px;
-        height: 24px;
+        width: 28px;
+        height: 28px;
         display: grid;
         place-items: center;
         padding: 0;
         border: 1px solid #282828;
         border-radius: 6px;
         background: #151515;
-        color: #ccc;
+        color: #d4d4d4;
     }
 
     .volume-icon-button:hover {
@@ -432,10 +627,16 @@
     input[type='range'] {
         flex: 1;
         min-width: 0;
-        height: 16px;
+        height: 18px;
         margin: 0;
         accent-color: white;
         cursor: pointer;
+    }
+
+    @media (max-width: 800px) {
+        input[type='text'] {
+            font-size: 16px;
+        }
     }
 
 </style>

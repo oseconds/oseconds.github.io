@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
+	import { page } from '$app/state';
 	import CanvasPreview from '$lib/canvas/components/CanvasPreview.svelte';
 	import SourcePicker from '$lib/canvas/components/controls/SourcePicker.svelte';
 	import Controls from '$lib/canvas/components/controls/Controls.svelte';
@@ -17,11 +18,32 @@
 	} = $props();
 
 	let togglePreviewPlayback = $state<() => void>(() => {});
+	let mobilePanel = $state<'library' | 'controls'>('library');
+
+	onMount(() => {
+		const prevHtmlBg = document.documentElement.style.backgroundColor;
+		const prevBodyBg = document.body.style.backgroundColor;
+		const prevColorScheme = document.documentElement.style.colorScheme;
+
+		document.documentElement.style.backgroundColor = '#0a0a0a';
+		document.body.style.backgroundColor = '#0a0a0a';
+		document.documentElement.style.colorScheme = 'dark';
+
+		return () => {
+			document.documentElement.style.backgroundColor = prevHtmlBg;
+			document.body.style.backgroundColor = prevBodyBg;
+			document.documentElement.style.colorScheme = prevColorScheme;
+		};
+	});
 
 	$effect(() => {
 		const targetExact = exactVideoId;
 		const targetDefault = defaultVideoId;
 		const allowedIds = tabVideoIds;
+		const querySlug =
+			!targetExact && page.url.pathname.replace(/\/$/, '') === '/canvas'
+				? page.url.searchParams.get('v')
+				: null;
 
 		untrack(() => {
 			if (targetExact) {
@@ -30,6 +52,16 @@
 					if (video) selectCanvasVideo(video);
 				}
 				return;
+			}
+
+			if (querySlug) {
+				const matched = videos.find((item) => item.slug === querySlug);
+				if (matched) {
+					if (canvas.selectedVideo !== matched.id) {
+						selectCanvasVideo(matched);
+					}
+					return;
+				}
 			}
 
 			if (targetDefault && allowedIds && (!canvas.selectedVideo || !allowedIds.includes(canvas.selectedVideo))) {
@@ -46,7 +78,28 @@
 	</header>
 
 	<main class="workspace">
-		<aside class="library-panel">
+		<div class="mobile-panel-tabs" role="tablist" aria-label="Workspace panels">
+			<button
+				type="button"
+				role="tab"
+				aria-selected={mobilePanel === 'library'}
+				class:active={mobilePanel === 'library'}
+				onclick={() => (mobilePanel = 'library')}
+			>
+				Video Library
+			</button>
+			<button
+				type="button"
+				role="tab"
+				aria-selected={mobilePanel === 'controls'}
+				class:active={mobilePanel === 'controls'}
+				onclick={() => (mobilePanel = 'controls')}
+			>
+				Controls
+			</button>
+		</div>
+
+		<aside class="library-panel" class:mobile-hidden={mobilePanel !== 'library'}>
 			<div class="panel-header">
 				<h2>Video Library</h2>
 			</div>
@@ -64,7 +117,7 @@
             />
         </section>
 
-		<aside class="controls-panel">
+		<aside class="controls-panel" class:mobile-hidden={mobilePanel !== 'controls'}>
             <div class="panel-header">
                 <h2>Controls</h2>
             </div>
@@ -84,6 +137,11 @@
         box-sizing: border-box;
     }
 
+    .page :global(button),
+    .page :global(input) {
+        font-family: inherit;
+    }
+
     .page {
         position: fixed;
         inset: 0;
@@ -93,6 +151,7 @@
         display: grid;
         grid-template-rows: 48px minmax(0, 1fr);
 
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         background: #0a0a0a;
         color: white;
         overflow: hidden;
@@ -202,6 +261,10 @@
         padding: 12px;
     }
 
+    .mobile-panel-tabs {
+        display: none;
+    }
+
     @media (max-width: 800px) {
         .page {
             position: static;
@@ -216,27 +279,71 @@
         }
 
         .preview-panel {
-            order: -1;
-            min-height: 70vh;
+            order: -2;
+            padding: 12px 14px 16px;
             border-right: 0;
             border-bottom: 1px solid #222;
         }
 
         .preview-panel :global(.preview) {
-            width: min(100%, 380px);
+            width: min(100%, 360px);
             height: auto;
-            max-height: 76dvh;
+            max-height: 68dvh;
+        }
+
+        .mobile-panel-tabs {
+            order: -1;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #0d0d0d;
+            border-bottom: 1px solid #222;
+        }
+
+        .mobile-panel-tabs button {
+            height: 44px;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            background: transparent;
+            color: #888;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                color 120ms ease,
+                border-color 120ms ease;
+        }
+
+        .mobile-panel-tabs button.active {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        .mobile-panel-tabs button:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.75);
+            outline-offset: -2px;
+        }
+
+        .panel-header {
+            display: none;
         }
 
         .library-panel {
             min-height: 320px;
             border-right: 0;
-            border-bottom: 1px solid #222;
+            border-bottom: 0;
         }
 
         .controls-panel {
             min-height: 240px;
             border-left: 0;
+        }
+
+        .library-panel.mobile-hidden,
+        .controls-panel.mobile-hidden {
+            display: none;
         }
     }
 </style>

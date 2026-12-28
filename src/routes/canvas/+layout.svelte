@@ -25,7 +25,9 @@
 
 <svelte:head>
 	<title>{meta.title}</title>
+	<meta name="theme-color" content="#0a0a0a" />
 	<meta name="description" content={meta.description} />
+	<link rel="canonical" href={ogUrl} />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="0seconds" />
 	<meta property="og:title" content={meta.title} />
