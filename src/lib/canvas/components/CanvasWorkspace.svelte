@@ -79,30 +79,22 @@
 </div>
 
 <style>
-    :global(*) {
+    .page,
+    .page :global(*) {
         box-sizing: border-box;
     }
 
-    :global(html),
-    :global(body) {
-        margin: 0;
-        width: 100%;
-        height: 100%;
-    }
-
-    :global(body) {
-        overflow: hidden;
-        background: #0a0a0a;
-        color: white;
-    }
-
     .page {
+        position: fixed;
+        inset: 0;
         width: 100%;
         height: 100dvh;
 
         display: grid;
         grid-template-rows: 48px minmax(0, 1fr);
 
+        background: #0a0a0a;
+        color: white;
         overflow: hidden;
     }
 
@@ -170,6 +162,8 @@
 
     .preview-panel :global(.preview) {
         width: auto;
+        max-width: 100%;
+        max-height: calc(100dvh - 48px - 32px);
         height: min(100%, calc(100dvh - 48px - 32px));
         aspect-ratio: 9 / 16;
     }
@@ -210,7 +204,10 @@
 
     @media (max-width: 800px) {
         .page {
-            overflow: auto;
+            position: static;
+            height: auto;
+            min-height: 100dvh;
+            overflow: visible;
         }
 
         .workspace {
@@ -219,17 +216,27 @@
         }
 
         .preview-panel {
+            order: -1;
             min-height: 70vh;
             border-right: 0;
             border-bottom: 1px solid #222;
         }
 
+        .preview-panel :global(.preview) {
+            width: min(100%, 380px);
+            height: auto;
+            max-height: 76dvh;
+        }
+
         .library-panel {
             min-height: 320px;
+            border-right: 0;
+            border-bottom: 1px solid #222;
         }
 
         .controls-panel {
             min-height: 240px;
+            border-left: 0;
         }
     }
 </style>

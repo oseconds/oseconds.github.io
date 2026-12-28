@@ -12,7 +12,7 @@
 				: tab === 'sold'
 					? '/canvas/sold'
 					: tab === 'demo'
-						? '/canvas/demo/crumble'
+						? '/canvas/demo'
 						: '/canvas';
 
 		goto(target, { replaceState: true, noScroll: true });

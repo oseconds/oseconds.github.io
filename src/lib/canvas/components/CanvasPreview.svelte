@@ -13,6 +13,8 @@
 	let audioElement = $state<HTMLAudioElement>();
 	let volumeAnchor = $state<HTMLDivElement>();
 	let volumeOpen = $state(false);
+	let suppressNextSurfaceClick = false;
+	let audioAutoplayBlocked = $state(false);
 
 	$effect(() => {
 		if (!volumeOpen) return;
@@ -20,6 +22,10 @@
 		function handlePointerDown(event: PointerEvent) {
 			if (volumeAnchor && !volumeAnchor.contains(event.target as Node)) {
 				volumeOpen = false;
+				suppressNextSurfaceClick = true;
+				setTimeout(() => {
+					suppressNextSurfaceClick = false;
+				}, 0);
 			}
 		}
 
@@ -46,8 +52,35 @@
 		canvas.audioUrl || selectedVideo?.audio || null
 	);
 
+	const progressPercent = $derived.by(() => {
+		if (!Number.isFinite(canvas.duration) || canvas.duration <= 0) return 0;
+		const pct = (canvas.currentTime / canvas.duration) * 100;
+		return Math.min(100, Math.max(0, pct));
+	});
+
+	function syncProgressFrom(element: HTMLMediaElement | undefined) {
+		if (!element) return;
+		if (Number.isFinite(element.duration) && element.duration > 0) {
+			canvas.duration = element.duration;
+		}
+		canvas.currentTime = element.currentTime;
+	}
+
 	function togglePlayback() {
 		if (!videoElement) return;
+
+		// If video is silently looping because browser autoplay blocked unmuted audio,
+		// treat the first tap on the surface as unmute + start audio rather than pausing.
+		if (!videoElement.paused && audioElement && activeAudioSrc && audioAutoplayBlocked) {
+			audioAutoplayBlocked = false;
+			canvas.videoMuted = false;
+			audioElement.muted = false;
+			audioElement.currentTime = videoElement.currentTime;
+			audioElement.play().catch(() => {
+				// Ignore if still blocked.
+			});
+			return;
+		}
 
 		if (videoElement.paused) {
 			if (audioElement && Number.isFinite(videoElement.duration) && videoElement.duration > 0) {
@@ -61,6 +94,7 @@
 			});
 
 			if (audioElement) {
+				audioAutoplayBlocked = false;
 				audioElement.play().catch(() => {
 					// Audio playback can fail independently.
 				});
@@ -71,6 +105,14 @@
 		}
 	}
 
+	function handleSurfaceClick() {
+		if (suppressNextSurfaceClick) {
+			suppressNextSurfaceClick = false;
+			return;
+		}
+		togglePlayback();
+	}
+
 	// videoElement가 만들어진 뒤 부모에게 제어 함수를 전달
 	$effect(() => {
 		if (videoElement) {
@@ -78,14 +120,23 @@
 		}
 	});
 
-	// 볼륨 동기화 (내장 오디오 + 분리 오디오)
+	// 볼륨 및 음소거 해제 시 차단되었던 분리 오디오 재개
 	$effect(() => {
 		const vol = canvas.volume;
+		const muted = canvas.videoMuted;
 		if (videoElement) {
 			videoElement.volume = vol;
 		}
 		if (audioElement) {
 			audioElement.volume = vol;
+			if (!muted && audioAutoplayBlocked && videoElement && !videoElement.paused) {
+				audioAutoplayBlocked = false;
+				audioElement.muted = false;
+				audioElement.currentTime = videoElement.currentTime;
+				audioElement.play().catch(() => {
+					// Ignore if still blocked.
+				});
+			}
 		}
 	});
 
@@ -95,6 +146,10 @@
 		const audioSrc = activeAudioSrc;
 
 		if (!videoId || !videoElement) return;
+
+		canvas.currentTime = 0;
+		canvas.duration = 0;
+		audioAutoplayBlocked = false;
 
 		tick().then(() => {
 			if (!videoElement) return;
@@ -111,7 +166,9 @@
 
 			if (audioElement && audioSrc) {
 				audioElement.play().catch(() => {
-					// Audio playback can fail independently.
+					// Browser autoplay policy blocked unmuted audio; reflect muted state accurately.
+					audioAutoplayBlocked = true;
+					canvas.videoMuted = true;
 				});
 			}
 		});
@@ -124,17 +181,39 @@
 	<div class="video">
 		{#if canvas.selectedVideo}
 			<video
-                bind:this={videoElement}
-                src={selectedVideo?.video}
-                poster={selectedVideo?.poster}
-                loop
-                playsinline
-                muted={canvas.videoMuted || Boolean(activeAudioSrc)}
-                onplay={() => (canvas.isPlaying = true)}
-                onpause={() => (canvas.isPlaying = false)}
-            >
-                <track kind="captions" />
-            </video>
+				bind:this={videoElement}
+				src={selectedVideo?.video}
+				poster={selectedVideo?.poster}
+				loop
+				playsinline
+				muted={canvas.videoMuted || Boolean(activeAudioSrc)}
+				onplay={() => (canvas.isPlaying = true)}
+				onpause={() => (canvas.isPlaying = false)}
+				ontimeupdate={() => {
+					if (!activeAudioSrc || audioAutoplayBlocked || audioElement?.paused) {
+						syncProgressFrom(videoElement);
+					}
+				}}
+				onloadedmetadata={() => {
+					if (!activeAudioSrc || audioAutoplayBlocked || audioElement?.paused) {
+						syncProgressFrom(videoElement);
+					}
+				}}
+				ondurationchange={() => {
+					if (!activeAudioSrc || audioAutoplayBlocked || audioElement?.paused) {
+						syncProgressFrom(videoElement);
+					}
+				}}
+			>
+				<track kind="captions" />
+			</video>
+
+			<button
+				type="button"
+				class="playback-surface"
+				onclick={handleSurfaceClick}
+				aria-label={audioAutoplayBlocked ? 'Unmute and play audio' : canvas.isPlaying ? 'Pause canvas preview' : 'Play canvas preview'}
+			></button>
 		{:else}
 			<div class="placeholder">
 				No video selected
@@ -146,39 +225,46 @@
 				src={activeAudioSrc}
 				loop
 				muted={canvas.videoMuted}
-				ontimeupdate={() => {
-					if (audioElement) {
-						canvas.currentTime = audioElement.currentTime;
-					}
-				}}
-				onloadedmetadata={() => {
-					if (audioElement) {
-						canvas.duration = audioElement.duration;
-					}
-				}}
+				ontimeupdate={() => syncProgressFrom(audioElement)}
+				onloadedmetadata={() => syncProgressFrom(audioElement)}
+				ondurationchange={() => syncProgressFrom(audioElement)}
 			></audio>
 		{/if}
 	</div>
 
-	<div class="overlay">
+	<div
+		class="overlay"
+		class:compact={canvas.previewMode === 'compact'}
+		class:hidden-mode={canvas.previewMode === 'hidden'}
+	>
 		<div class="bottom">
-			<div class="track">
-				{#if selectedVideo?.artwork}
-					<img
-						class="artwork"
-						src={selectedVideo.artwork}
-						alt=""
-					/>
-				{:else}
-					<div class="artwork placeholder-artwork"></div>
-				{/if}
+			<div
+				class="track"
+				class:compact={canvas.previewMode === 'compact'}
+				class:minimal={canvas.previewMode === 'hidden'}
+			>
+				{#if canvas.previewMode === 'expanded'}
+					{#if selectedVideo?.artwork}
+						<img
+							class="artwork"
+							src={selectedVideo.artwork}
+							alt=""
+						/>
+					{:else}
+						<div class="artwork placeholder-artwork"></div>
+					{/if}
 
-				<div class="track-info">
-					<div class="title">{canvas.title || 'Track title'}</div>
-					<div class="artist">
-						{canvas.artist || 'Artist name'}
+					<div class="track-info">
+						<div class="title">{canvas.title || 'Track title'}</div>
+						<div class="artist">
+							{canvas.artist || 'Artist name'}
+						</div>
 					</div>
-				</div>
+				{:else if canvas.previewMode === 'compact'}
+					<div class="track-info compact-line">
+						<span class="compact-title">{canvas.title || 'Track title'}</span>{#if canvas.artist.trim()}<span class="compact-artist"> · {canvas.artist.trim()}</span>{/if}
+					</div>
+				{/if}
 
 				<div class="track-actions">
 					<div class="volume-anchor" bind:this={volumeAnchor}>
@@ -251,9 +337,18 @@
 				</div>
 			</div>
 
-			<div class="progress">
-				<div class="progress-bar"></div>
-			</div>
+			{#if canvas.previewMode === 'expanded'}
+				<div
+					class="progress"
+					role="progressbar"
+					aria-label="Playback progress"
+					aria-valuemin={0}
+					aria-valuemax={100}
+					aria-valuenow={Math.round(progressPercent)}
+				>
+					<div class="progress-bar" style:width={`${progressPercent}%`}></div>
+				</div>
+			{/if}
 		</div>
 	</div>
 </div>
@@ -281,6 +376,24 @@
 		object-fit: cover;
 	}
 
+	.playback-surface {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.playback-surface:focus-visible {
+		outline: 2px solid rgba(255, 255, 255, 0.85);
+		outline-offset: -3px;
+		border-radius: 12px;
+	}
+
 	.placeholder {
 		width: 100%;
 		height: 100%;
@@ -293,6 +406,7 @@
 	.overlay {
 		position: absolute;
 		inset: 0;
+		z-index: 2;
 		padding: 16px;
 		display: flex;
 		flex-direction: column;
@@ -316,20 +430,18 @@
 		);
 	}
 
-	.track {
-		position: relative;
-
-		display: flex;
-		align-items: center;
-		gap: 10px;
-
-		margin-bottom: 14px;
-		padding: 0 2px;
+	.overlay.compact::after {
+		inset: 74% -16px -16px;
+		background: linear-gradient(
+			to bottom,
+			rgba(0, 0, 0, 0),
+			rgba(0, 0, 0, 0.28) 45%,
+			rgba(0, 0, 0, 0.62) 100%
+		);
 	}
 
-	.track-info {
-		min-width: 0;
-		flex: 1;
+	.overlay.hidden-mode::after {
+		display: none;
 	}
 
 	.bottom {
@@ -340,11 +452,46 @@
 	}
 
 	.track {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 10px;
 		margin-bottom: 14px;
 		padding: 0 2px;
+	}
+
+	.track.compact {
+		margin-bottom: 0;
+	}
+
+	.track.minimal {
+		justify-content: flex-end;
+		margin-bottom: 0;
+		padding: 0;
+	}
+
+	.track-info {
+		min-width: 0;
+		flex: 1;
+	}
+
+	.compact-line {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 13px;
+		line-height: 1.25;
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+	}
+
+	.compact-title {
+		color: white;
+		font-weight: 600;
+	}
+
+	.compact-artist {
+		color: rgba(255, 255, 255, 0.68);
+		font-weight: 400;
 	}
 
 	.artwork {
@@ -398,7 +545,7 @@
 	}
 
 	.progress-bar {
-		width: 35%;
+		width: 0%;
 		height: 100%;
 		background: white;
 	}
@@ -456,6 +603,12 @@
 	.popover-mute:hover {
 		color: white;
 		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.popover-mute:focus-visible,
+	.mute-button:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
 	}
 
 	.volume-range {
