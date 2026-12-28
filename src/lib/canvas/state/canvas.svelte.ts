@@ -26,7 +26,11 @@ export interface CanvasState {
 	safeZone: boolean;
 	isPlaying: boolean;
 	videoMuted: boolean;
+	audioBlocked: boolean;
 	volume: number;
+
+	selectedMood: string;
+	targetBpm: string;
 }
 
 export const canvas = $state<CanvasState>({
@@ -53,7 +57,11 @@ export const canvas = $state<CanvasState>({
 	safeZone: false,
 	isPlaying: false,
 	videoMuted: false,
+	audioBlocked: false,
 	volume: 1,
+
+	selectedMood: 'all',
+	targetBpm: '',
 });
 
 export function selectCanvasVideo(video: VideoSource) {
@@ -75,7 +83,9 @@ export function toggleCanvasMute() {
 	if (canvas.videoMuted) {
 		if (canvas.volume === 0) canvas.volume = 0.8;
 		canvas.videoMuted = false;
+		canvas.audioBlocked = false;
 	} else {
 		canvas.videoMuted = true;
+		canvas.audioBlocked = false;
 	}
 }

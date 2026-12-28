@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { tick } from 'svelte';
+    import { goto } from '$app/navigation';
     import { availableVideos } from '$lib/canvas/data/availableVideos';
     import { demoVideos } from '$lib/canvas/data/demoVideos';
     import { soldAlbums } from '$lib/canvas/data/soldAlbums';
@@ -12,14 +14,20 @@
     const demoById = new Map(demoVideos.map((video) => [video.id, video]));
 
 	let {
-		onTogglePlayback
+		onTogglePlayback,
+		onEnableAudio,
+		onBrowseAvailable
 	}: {
 		onTogglePlayback: () => void;
+		onEnableAudio?: () => void;
+		onBrowseAvailable?: () => void;
 	} = $props();
 
     let audioFiles = $state<FileList | null>(null);
     let audioInput = $state<HTMLInputElement>();
+    let fallbackInput = $state<HTMLInputElement>();
     let copied = $state(false);
+    let copyFailed = $state(false);
     let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
 
     const selectedVideo = $derived(
@@ -52,14 +60,15 @@
         }
         const demo = demoById.get(selectedVideo.id);
         if (demo) {
-            return `${SITE_ORIGIN}/canvas/demo/${demo.demoTrackSlug}`;
+            return `${SITE_ORIGIN}/canvas/demo/${demo.demoTrackSlug}?candidate=${encodeURIComponent(demo.id)}`;
         }
         return `${SITE_ORIGIN}/canvas`;
     });
 
     $effect(() => {
-        void canvas.selectedVideo;
+        void canonicalUrl;
         copied = false;
+        copyFailed = false;
         if (copyResetTimer) {
             clearTimeout(copyResetTimer);
             copyResetTimer = null;
@@ -76,7 +85,11 @@
     });
 
     async function copyLink() {
+        copyFailed = false;
         try {
+            if (!navigator.clipboard?.writeText) {
+                throw new Error('Clipboard API unavailable');
+            }
             await navigator.clipboard.writeText(canonicalUrl);
             copied = true;
             if (copyResetTimer) clearTimeout(copyResetTimer);
@@ -85,8 +98,23 @@
                 copyResetTimer = null;
             }, 1800);
         } catch {
-            // Clipboard API unavailable or blocked.
+            copyFailed = true;
+            tick().then(() => {
+                fallbackInput?.focus();
+                fallbackInput?.select();
+            });
         }
+    }
+
+    function browseAvailableNearBpm() {
+        if (!selectedVideo?.bpm) return;
+        canvas.selectedMood = 'all';
+        canvas.targetBpm = String(selectedVideo.bpm);
+        onBrowseAvailable?.();
+        goto('/canvas/available', {
+            noScroll: true,
+            keepFocus: true
+        });
     }
 
 	function handleAudioChange() {
@@ -146,6 +174,32 @@
             </button>
         </div>
 
+        {#if copyFailed}
+            <div class="copy-fallback">
+                <input
+                    bind:this={fallbackInput}
+                    type="text"
+                    readonly
+                    value={canonicalUrl}
+                    aria-label="Shareable link"
+                    onfocus={(event) => event.currentTarget.select()}
+                    onclick={(event) => event.currentTarget.select()}
+                />
+            </div>
+        {/if}
+
+        <p class="share-note">Local audio and text edits stay on this device.</p>
+
+        {#if canvas.audioBlocked && canvas.isPlaying}
+            <button
+                type="button"
+                class="enable-audio-button"
+                onclick={() => onEnableAudio?.()}
+            >
+                Autoplay muted — Enable sound
+            </button>
+        {/if}
+
         <div class="volume-control">
             <div class="volume-header">
                 <span>Volume</span>
@@ -155,7 +209,13 @@
                 <button
                     type="button"
                     class="volume-icon-button"
-                    onclick={toggleCanvasMute}
+                    onclick={() => {
+                        if (canvas.videoMuted && canvas.audioBlocked && canvas.isPlaying) {
+                            onEnableAudio?.();
+                        } else {
+                            toggleCanvasMute();
+                        }
+                    }}
                     aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
                     aria-pressed={canvas.videoMuted}
                 >
@@ -202,7 +262,14 @@
                     oninput={(event) => {
                         const next = Number(event.currentTarget.value);
                         canvas.volume = next;
-                        canvas.videoMuted = next === 0;
+                        if (next === 0) {
+                            canvas.videoMuted = true;
+                            canvas.audioBlocked = false;
+                        } else if (canvas.audioBlocked && canvas.isPlaying) {
+                            onEnableAudio?.();
+                        } else {
+                            canvas.videoMuted = false;
+                        }
                     }}
                     aria-label="Volume"
                 />
@@ -260,8 +327,18 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                Open Spotify ↗
+                Open on Spotify ↗
             </a>
+        {/if}
+
+        {#if selectedStatus === 'Sold' && selectedVideo?.bpm}
+            <button
+                type="button"
+                class="available-near-button"
+                onclick={browseAvailableNearBpm}
+            >
+                Browse Available near {selectedVideo.bpm} BPM →
+            </button>
         {/if}
 
         <div class="upload-row">
@@ -576,6 +653,55 @@
         color: white;
     }
 
+    .available-near-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 32px;
+        padding: 0 10px;
+        border: 1px solid #242424;
+        border-radius: 6px;
+        background: transparent;
+        color: #9a9a9a;
+        font-size: 11px;
+    }
+
+    .available-near-button:hover {
+        border-color: #3a3a3a;
+        color: #e5e5e5;
+    }
+
+    .copy-fallback input[type='text'] {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: #d4d4d4;
+    }
+
+    .share-note {
+        margin: -2px 0 0;
+        color: #777;
+        font-size: 10.5px;
+        line-height: 1.35;
+    }
+
+    .enable-audio-button {
+        width: 100%;
+        height: 30px;
+        padding: 0 10px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 6px;
+        background: #1a1a1a;
+        color: #f0f0f0;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .enable-audio-button:hover {
+        border-color: rgba(255, 255, 255, 0.55);
+        background: #222;
+    }
+
     .volume-control {
         display: flex;
         flex-direction: column;
@@ -635,7 +761,8 @@
     }
 
     @media (max-width: 800px) {
-        input[type='text'] {
+        input[type='text'],
+        .copy-fallback input[type='text'] {
             font-size: 16px;
         }
     }

@@ -6,7 +6,10 @@
 	let {
 		onRegisterPlayback
 	}: {
-		onRegisterPlayback?: (callback: () => void) => void;
+		onRegisterPlayback?: (actions: {
+			togglePlayback: () => void;
+			enableAudio: () => void;
+		}) => void;
 	} = $props();
 
 	let videoElement = $state<HTMLVideoElement>();
@@ -15,7 +18,6 @@
 	let volumeOpen = $state(false);
 	let suppressNextSurfaceClick = false;
 	let isScrubbing = false;
-	let audioAutoplayBlocked = $state(false);
 
 	$effect(() => {
 		if (!volumeOpen) return;
@@ -100,42 +102,91 @@
 		}
 	}
 
+	function syncAudioToVideoTime() {
+		if (!videoElement || !audioElement) return;
+		const maxAudio =
+			Number.isFinite(audioElement.duration) && audioElement.duration > 0
+				? audioElement.duration
+				: videoElement.currentTime;
+		audioElement.currentTime = Math.min(Math.max(0, videoElement.currentTime), maxAudio);
+	}
+
+	function enableBlockedAudio() {
+		if (canvas.volume === 0) {
+			canvas.volume = 0.8;
+		}
+		canvas.videoMuted = false;
+		canvas.audioBlocked = false;
+
+		if (!audioElement || !activeAudioSrc || !videoElement) return;
+
+		audioElement.muted = false;
+		audioElement.volume = canvas.volume;
+
+		if (!videoElement.paused) {
+			syncAudioToVideoTime();
+			audioElement.play().catch((err: unknown) => {
+				if (err instanceof DOMException && err.name === 'AbortError') return;
+				canvas.audioBlocked = true;
+				canvas.videoMuted = true;
+			});
+		}
+	}
+
+	function pausePlayback() {
+		videoElement?.pause();
+		audioElement?.pause();
+		canvas.isPlaying = false;
+	}
+
+	function playPlayback() {
+		if (!videoElement) return;
+
+		if (
+			audioElement &&
+			activeAudioSrc &&
+			Number.isFinite(videoElement.duration) &&
+			videoElement.duration > 0
+		) {
+			videoElement.currentTime = audioElement.currentTime % videoElement.duration;
+		}
+
+		videoElement.play().catch(() => {
+			canvas.isPlaying = false;
+		});
+
+		if (audioElement && activeAudioSrc) {
+			// If autoplay previously blocked audio (rather than manual user mute),
+			// an explicit Play action retries audio unmuted.
+			const retryUnmuted = canvas.audioBlocked;
+			if (retryUnmuted) {
+				if (canvas.volume === 0) canvas.volume = 0.8;
+				canvas.videoMuted = false;
+				canvas.audioBlocked = false;
+				audioElement.volume = canvas.volume;
+				audioElement.muted = false;
+				syncAudioToVideoTime();
+			} else {
+				audioElement.muted = canvas.videoMuted;
+			}
+
+			audioElement.play().catch((err: unknown) => {
+				if (err instanceof DOMException && err.name === 'AbortError') return;
+				if (!audioElement?.muted) {
+					canvas.audioBlocked = true;
+					canvas.videoMuted = true;
+				}
+			});
+		}
+	}
+
 	function togglePlayback() {
 		if (!videoElement) return;
 
-		// If video is silently looping because browser autoplay blocked unmuted audio,
-		// treat the first tap on the surface as unmute + start audio rather than pausing.
-		if (!videoElement.paused && audioElement && activeAudioSrc && audioAutoplayBlocked) {
-			audioAutoplayBlocked = false;
-			canvas.videoMuted = false;
-			audioElement.muted = false;
-			audioElement.currentTime = videoElement.currentTime;
-			audioElement.play().catch(() => {
-				// Ignore if still blocked.
-			});
-			return;
-		}
-
 		if (videoElement.paused) {
-			if (audioElement && Number.isFinite(videoElement.duration) && videoElement.duration > 0) {
-				videoElement.currentTime = audioElement.currentTime % videoElement.duration;
-			}
-
-			const videoPlay = videoElement.play();
-
-			videoPlay.catch(() => {
-				canvas.isPlaying = false;
-			});
-
-			if (audioElement) {
-				audioAutoplayBlocked = false;
-				audioElement.play().catch(() => {
-					// Audio playback can fail independently.
-				});
-			}
+			playPlayback();
 		} else {
-			videoElement.pause();
-			audioElement?.pause();
+			pausePlayback();
 		}
 	}
 
@@ -144,17 +195,34 @@
 			suppressNextSurfaceClick = false;
 			return;
 		}
+
+		// When video is silently looping because browser autoplay blocked audio,
+		// tapping the preview surface enables audio instead of pausing.
+		if (
+			videoElement &&
+			!videoElement.paused &&
+			audioElement &&
+			activeAudioSrc &&
+			canvas.audioBlocked
+		) {
+			enableBlockedAudio();
+			return;
+		}
+
 		togglePlayback();
 	}
 
 	// videoElement가 만들어진 뒤 부모에게 제어 함수를 전달
 	$effect(() => {
 		if (videoElement) {
-			onRegisterPlayback?.(togglePlayback);
+			onRegisterPlayback?.({
+				togglePlayback,
+				enableAudio: enableBlockedAudio
+			});
 		}
 	});
 
-	// 볼륨 및 음소거 해제 시 차단되었던 분리 오디오 재개
+	// 볼륨 및 음소거 상태 DOM 동기화
 	$effect(() => {
 		const vol = canvas.volume;
 		const muted = canvas.videoMuted;
@@ -163,14 +231,7 @@
 		}
 		if (audioElement) {
 			audioElement.volume = vol;
-			if (!muted && audioAutoplayBlocked && videoElement && !videoElement.paused) {
-				audioAutoplayBlocked = false;
-				audioElement.muted = false;
-				audioElement.currentTime = videoElement.currentTime;
-				audioElement.play().catch(() => {
-					// Ignore if still blocked.
-				});
-			}
+			audioElement.muted = muted;
 		}
 	});
 
@@ -181,12 +242,13 @@
 
 		if (!videoId || !videoElement) return;
 
+		let cancelled = false;
 		canvas.currentTime = 0;
 		canvas.duration = 0;
-		audioAutoplayBlocked = false;
+		canvas.audioBlocked = false;
 
 		tick().then(() => {
-			if (!videoElement) return;
+			if (cancelled || !videoElement) return;
 
 			videoElement.currentTime = 0;
 
@@ -195,17 +257,27 @@
 			}
 
 			videoElement.play().catch(() => {
+				if (cancelled) return;
 				canvas.isPlaying = false;
 			});
 
 			if (audioElement && audioSrc) {
-				audioElement.play().catch(() => {
-					// Browser autoplay policy blocked unmuted audio; reflect muted state accurately.
-					audioAutoplayBlocked = true;
-					canvas.videoMuted = true;
+				const wasMuted = canvas.videoMuted;
+				audioElement.muted = wasMuted;
+				audioElement.play().catch((err: unknown) => {
+					if (cancelled) return;
+					if (err instanceof DOMException && err.name === 'AbortError') return;
+					if (!wasMuted) {
+						canvas.audioBlocked = true;
+						canvas.videoMuted = true;
+					}
 				});
 			}
 		});
+
+		return () => {
+			cancelled = true;
+		};
 	});
 </script>
 
@@ -224,17 +296,17 @@
 				onplay={() => (canvas.isPlaying = true)}
 				onpause={() => (canvas.isPlaying = false)}
 				ontimeupdate={() => {
-					if (!activeAudioSrc || audioAutoplayBlocked || audioElement?.paused) {
+					if (!activeAudioSrc || canvas.audioBlocked || audioElement?.paused) {
 						syncProgressFrom(videoElement);
 					}
 				}}
 				onloadedmetadata={() => {
-					if (!activeAudioSrc || audioAutoplayBlocked || audioElement?.paused) {
+					if (!activeAudioSrc || canvas.audioBlocked || audioElement?.paused) {
 						syncProgressFrom(videoElement);
 					}
 				}}
 				ondurationchange={() => {
-					if (!activeAudioSrc || audioAutoplayBlocked || audioElement?.paused) {
+					if (!activeAudioSrc || canvas.audioBlocked || audioElement?.paused) {
 						syncProgressFrom(videoElement);
 					}
 				}}
@@ -246,7 +318,7 @@
 				type="button"
 				class="playback-surface"
 				onclick={handleSurfaceClick}
-				aria-label={audioAutoplayBlocked ? 'Unmute and play audio' : canvas.isPlaying ? 'Pause canvas preview' : 'Play canvas preview'}
+				aria-label={canvas.audioBlocked && canvas.isPlaying && activeAudioSrc ? 'Tap to enable sound' : canvas.isPlaying ? 'Pause canvas preview' : 'Play canvas preview'}
 			></button>
 		{:else}
 			<div class="placeholder">
@@ -294,6 +366,19 @@
 					<polygon points="8,5 20,12 8,19" />
 				</svg>
 			</div>
+		{:else if canvas.selectedVideo && canvas.isPlaying && canvas.audioBlocked && activeAudioSrc}
+			<div
+				class="audio-blocked-pill"
+				class:expanded-pill={canvas.previewMode === 'expanded'}
+				aria-hidden="true"
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+					<path d="m17 9 4 4" />
+					<path d="m21 9-4 4" />
+				</svg>
+				<span>Tap for sound</span>
+			</div>
 		{/if}
 
 		<div class="bottom" class:expanded-bottom={canvas.previewMode === 'expanded'}>
@@ -336,7 +421,14 @@
 									oninput={(event) => {
 										const next = Number(event.currentTarget.value);
 										canvas.volume = next;
-										canvas.videoMuted = next === 0;
+										if (next === 0) {
+											canvas.videoMuted = true;
+											canvas.audioBlocked = false;
+										} else if (canvas.audioBlocked && canvas.isPlaying) {
+											enableBlockedAudio();
+										} else {
+											canvas.videoMuted = false;
+										}
 									}}
 									aria-label="Volume"
 								/>
@@ -344,7 +436,13 @@
 								<button
 									class="popover-mute"
 									type="button"
-									onclick={toggleCanvasMute}
+									onclick={() => {
+										if (canvas.videoMuted && canvas.audioBlocked && canvas.isPlaying) {
+											enableBlockedAudio();
+										} else {
+											toggleCanvasMute();
+										}
+									}}
 									aria-label={canvas.videoMuted ? 'Unmute audio' : 'Mute audio'}
 									aria-pressed={canvas.videoMuted}
 								>
@@ -665,6 +763,37 @@
 
 	.pause-indicator svg {
 		display: block;
+	}
+
+	.audio-blocked-pill {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 8px 13px;
+		border: 1px solid rgba(255, 255, 255, 0.24);
+		border-radius: 999px;
+		background: rgba(10, 10, 10, 0.68);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+		color: white;
+		font-size: 12px;
+		font-weight: 500;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
+	.audio-blocked-pill.expanded-pill {
+		top: 34%;
+	}
+
+	.audio-blocked-pill svg {
+		display: block;
+		flex: 0 0 auto;
 	}
 
 	.bottom {

@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import CanvasPreview from '$lib/canvas/components/CanvasPreview.svelte';
 	import SourcePicker from '$lib/canvas/components/controls/SourcePicker.svelte';
 	import Controls from '$lib/canvas/components/controls/Controls.svelte';
+	import { demoVideos } from '$lib/canvas/data/demoVideos';
 	import { videos } from '$lib/canvas/data/videos';
 	import { canvas, selectCanvasVideo } from '$lib/canvas/state/canvas.svelte';
+
+	const demoById = new Map(demoVideos.map((video) => [video.id, video]));
 
 	let {
 		exactVideoId,
@@ -18,7 +22,33 @@
 	} = $props();
 
 	let togglePreviewPlayback = $state<() => void>(() => {});
+	let enablePreviewAudio = $state<() => void>(() => {});
 	let mobilePanel = $state<'library' | 'controls'>('library');
+	let previewPanel = $state<HTMLElement>();
+	let lastRouteKey = '';
+
+	const activeVideo = $derived(
+		videos.find((item) => item.id === canvas.selectedVideo) ?? null
+	);
+
+	const activeDemoBadge = $derived.by(() => {
+		if (!activeVideo) return null;
+		const demo = demoById.get(activeVideo.id);
+		if (!demo) return null;
+		const match = demo.slug.match(/(\d+)$/) ?? demo.id.match(/(\d+)$/);
+		return match ? match[1].padStart(2, '0') : null;
+	});
+
+	function scrollToPreview() {
+		if (!previewPanel) return;
+		const reducedMotion =
+			typeof window !== 'undefined' &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		previewPanel.scrollIntoView({
+			behavior: reducedMotion ? 'auto' : 'smooth',
+			block: 'start'
+		});
+	}
 
 	onMount(() => {
 		const prevHtmlBg = document.documentElement.style.backgroundColor;
@@ -37,15 +67,57 @@
 	});
 
 	$effect(() => {
+		if (!browser) return;
+
+		const pathname = page.url.pathname.replace(/\/$/, '') || '/';
 		const targetExact = exactVideoId;
 		const targetDefault = defaultVideoId;
 		const allowedIds = tabVideoIds;
-		const querySlug =
-			!targetExact && page.url.pathname.replace(/\/$/, '') === '/canvas'
-				? page.url.searchParams.get('v')
-				: null;
+		const routeKey = `${pathname}|${targetExact ?? ''}|${targetDefault ?? ''}`;
+
+		if (routeKey === lastRouteKey) return;
+		lastRouteKey = routeKey;
+
+		// Read query params strictly client-side so static prerendering never accesses url.searchParams.
+		const params = new URLSearchParams(window.location.search);
 
 		untrack(() => {
+			if (pathname.startsWith('/canvas/demo/')) {
+				const trackSlug = pathname.slice('/canvas/demo/'.length);
+				const trackCandidates = demoVideos.filter(
+					(item) => item.demoTrackSlug === trackSlug
+				);
+				const candidateParam = params.get('candidate');
+				const matchedCandidate = candidateParam
+					? trackCandidates.find(
+							(item) => item.id === candidateParam || item.slug === candidateParam
+						)
+					: undefined;
+				const target =
+					matchedCandidate ??
+					trackCandidates.find((item) => item.id === targetExact) ??
+					trackCandidates[0];
+				if (target && canvas.selectedVideo !== target.id) {
+					selectCanvasVideo(target);
+				}
+				return;
+			}
+
+			if (pathname === '/canvas/demo') {
+				const candidateParam = params.get('candidate');
+				const matchedCandidate = candidateParam
+					? demoVideos.find(
+							(item) => item.id === candidateParam || item.slug === candidateParam
+						)
+					: undefined;
+				if (matchedCandidate) {
+					if (canvas.selectedVideo !== matchedCandidate.id) {
+						selectCanvasVideo(matchedCandidate);
+					}
+					return;
+				}
+			}
+
 			if (targetExact) {
 				if (canvas.selectedVideo !== targetExact) {
 					const video = videos.find((item) => item.id === targetExact);
@@ -54,13 +126,16 @@
 				return;
 			}
 
-			if (querySlug) {
-				const matched = videos.find((item) => item.slug === querySlug);
-				if (matched) {
-					if (canvas.selectedVideo !== matched.id) {
-						selectCanvasVideo(matched);
+			if (pathname === '/canvas') {
+				const querySlug = params.get('v');
+				if (querySlug) {
+					const matched = videos.find((item) => item.slug === querySlug);
+					if (matched) {
+						if (canvas.selectedVideo !== matched.id) {
+							selectCanvasVideo(matched);
+						}
+						return;
 					}
-					return;
 				}
 			}
 
@@ -78,25 +153,46 @@
 	</header>
 
 	<main class="workspace">
-		<div class="mobile-panel-tabs" role="tablist" aria-label="Workspace panels">
-			<button
-				type="button"
-				role="tab"
-				aria-selected={mobilePanel === 'library'}
-				class:active={mobilePanel === 'library'}
-				onclick={() => (mobilePanel = 'library')}
-			>
-				Video Library
-			</button>
-			<button
-				type="button"
-				role="tab"
-				aria-selected={mobilePanel === 'controls'}
-				class:active={mobilePanel === 'controls'}
-				onclick={() => (mobilePanel = 'controls')}
-			>
-				Controls
-			</button>
+		<div class="mobile-sticky-bar">
+			{#if activeVideo}
+				<div class="mobile-active-strip">
+					<span class="mobile-active-name">
+						{#if activeDemoBadge}
+							<span class="mobile-active-badge">{activeDemoBadge}</span>
+						{/if}
+						<span class="mobile-active-title">{activeVideo.title}</span>
+					</span>
+					<button
+						type="button"
+						class="mobile-preview-jump"
+						onclick={scrollToPreview}
+						aria-label="Jump back to preview"
+					>
+						Preview ↑
+					</button>
+				</div>
+			{/if}
+
+			<div class="mobile-panel-tabs" role="tablist" aria-label="Workspace panels">
+				<button
+					type="button"
+					role="tab"
+					aria-selected={mobilePanel === 'library'}
+					class:active={mobilePanel === 'library'}
+					onclick={() => (mobilePanel = 'library')}
+				>
+					Video Library
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={mobilePanel === 'controls'}
+					class:active={mobilePanel === 'controls'}
+					onclick={() => (mobilePanel = 'controls')}
+				>
+					Controls
+				</button>
+			</div>
 		</div>
 
 		<aside class="library-panel" class:mobile-hidden={mobilePanel !== 'library'}>
@@ -109,10 +205,11 @@
 			</div>
 		</aside>
 
-		<section class="preview-panel">
+		<section class="preview-panel" bind:this={previewPanel}>
             <CanvasPreview
-                onRegisterPlayback={(callback) => {
-                    togglePreviewPlayback = callback;
+                onRegisterPlayback={(actions) => {
+                    togglePreviewPlayback = actions.togglePlayback;
+                    enablePreviewAudio = actions.enableAudio;
                 }}
             />
         </section>
@@ -125,6 +222,8 @@
             <div class="controls-content">
                 <Controls
                     onTogglePlayback={togglePreviewPlayback}
+                    onEnableAudio={enablePreviewAudio}
+                    onBrowseAvailable={() => (mobilePanel = 'library')}
                 />
             </div>
         </aside>
@@ -261,7 +360,7 @@
         padding: 12px;
     }
 
-    .mobile-panel-tabs {
+    .mobile-sticky-bar {
         display: none;
     }
 
@@ -291,19 +390,81 @@
             max-height: 68dvh;
         }
 
-        .mobile-panel-tabs {
+        .mobile-sticky-bar {
             order: -1;
             position: sticky;
             top: 0;
             z-index: 10;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: block;
             background: #0d0d0d;
             border-bottom: 1px solid #222;
         }
 
+        .mobile-active-strip {
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 12px;
+            border-bottom: 1px solid #1b1b1b;
+        }
+
+        .mobile-active-name {
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #d4d4d4;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .mobile-active-badge {
+            flex: 0 0 auto;
+            padding: 1px 5px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            background: white;
+            color: black;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.3;
+        }
+
+        .mobile-active-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .mobile-preview-jump {
+            flex: 0 0 auto;
+            padding: 3px 8px;
+            border: 1px solid #2d2d2d;
+            border-radius: 999px;
+            background: #151515;
+            color: #d4d4d4;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .mobile-preview-jump:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.75);
+            outline-offset: 2px;
+        }
+
+        .mobile-panel-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
         .mobile-panel-tabs button {
-            height: 44px;
+            height: 40px;
             border: 0;
             border-bottom: 2px solid transparent;
             background: transparent;
