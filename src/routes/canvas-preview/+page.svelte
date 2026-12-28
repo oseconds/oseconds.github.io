@@ -21,6 +21,8 @@
 
 <svelte:head>
 	<title>Canvas Preview — 0seconds</title>
+	<meta name="robots" content="noindex, nofollow" />
+	<link rel="canonical" href="https://oseconds.github.io/canvas" />
 </svelte:head>
 
 <CanvasWorkspace />

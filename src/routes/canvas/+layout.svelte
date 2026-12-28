@@ -21,10 +21,14 @@
 		meta.image.startsWith('http') ? meta.image : `${SITE_ORIGIN}${meta.image}`
 	);
 	const ogUrl = $derived(`${SITE_ORIGIN}${page.url.pathname}`);
+	const isNoIndex = $derived(page.url.pathname.startsWith('/canvas/demo'));
 </script>
 
 <svelte:head>
 	<title>{meta.title}</title>
+	{#if isNoIndex}
+		<meta name="robots" content="noindex, nofollow" />
+	{/if}
 	<meta name="theme-color" content="#0a0a0a" />
 	<meta name="description" content={meta.description} />
 	<link rel="canonical" href={ogUrl} />
