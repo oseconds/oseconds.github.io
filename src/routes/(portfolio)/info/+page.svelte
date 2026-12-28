@@ -16,6 +16,11 @@
     />
     <meta property="og:url" content="https://oseconds.github.io/info" />
     <meta property="og:type" content="profile" />
+    <meta
+        property="og:image"
+        content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="info-page">
@@ -417,6 +422,12 @@
         gap: 10px 24px;
     }
 
+    @media (max-width: 900px) {
+        .identity-statements .artist-statement {
+            margin-left: 0;
+        }
+    }
+
     @media (max-width: 700px) {
         .info-page {
             width: min(100% - 32px, 1120px);
@@ -425,6 +436,10 @@
 
         .identity-hero {
             grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "name"
+                "artist"
+                "developer";
             gap: 40px;
         }
 
@@ -440,6 +455,17 @@
         .identity-statements p {
             max-width: 360px;
             font-size: clamp(18px, 5vw, 22px);
+        }
+
+        .identity-statements .artist-statement,
+        .identity-statements .developer-statement {
+            margin: 0;
+            align-self: start;
+        }
+
+        .identity-statements .artist-statement span,
+        .identity-statements .developer-statement span {
+            margin-left: 0;
         }
 
         .info-sections {

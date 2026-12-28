@@ -4,6 +4,15 @@
 
 <svelte:head>
 	<title>Live — 0seconds</title>
+	<meta name="description" content="VJ, realtime audiovisual, and live performance work by 0seconds." />
+	<link rel="canonical" href="https://oseconds.github.io/live" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="0seconds" />
+	<meta property="og:title" content="Live — 0seconds" />
+	<meta property="og:description" content="VJ, realtime audiovisual, and live performance work by 0seconds." />
+	<meta property="og:url" content="https://oseconds.github.io/live" />
+	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="section-page">
@@ -113,11 +122,6 @@
 		opacity: 0.75;
 	}
 
-	.embed {
-		aspect-ratio: 16 / 9;
-		background: #111;
-	}
-
 	.embed-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -132,13 +136,6 @@
 		margin-top: 8px;
 		font-size: 14px;
 		opacity: 0.75;
-	}
-
-	.embed iframe {
-		width: 100%;
-		height: 100%;
-		display: block;
-		border: 0;
 	}
 
 	@media (max-width: 700px) {

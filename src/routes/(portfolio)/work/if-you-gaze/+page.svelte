@@ -1,6 +1,14 @@
 <svelte:head>
 	<title>If you gaze — 0seconds</title>
 	<meta name="description" content="If you gaze, a 2022 video work combining filmed movement, generated imagery, animation, and sound." />
+	<link rel="canonical" href="https://oseconds.github.io/work/if-you-gaze" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="0seconds" />
+	<meta property="og:title" content="If you gaze — 0seconds" />
+	<meta property="og:description" content="If you gaze, a 2022 video work combining filmed movement, generated imagery, animation, and sound." />
+	<meta property="og:url" content="https://oseconds.github.io/work/if-you-gaze" />
+	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="project gaze-page">

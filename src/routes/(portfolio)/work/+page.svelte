@@ -1,6 +1,14 @@
 <svelte:head>
 	<title>Work — 0seconds</title>
 	<meta name="description" content="Selected work by 0seconds across installation, video, and robotic painting." />
+	<link rel="canonical" href="https://oseconds.github.io/work" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="0seconds" />
+	<meta property="og:title" content="Work — 0seconds" />
+	<meta property="og:description" content="Selected work by 0seconds across installation, video, and robotic painting." />
+	<meta property="og:url" content="https://oseconds.github.io/work" />
+	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="work-page">

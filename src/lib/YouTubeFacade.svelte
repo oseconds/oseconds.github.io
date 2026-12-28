@@ -1,9 +1,35 @@
 <script lang="ts">
-	let { id, title }: { id: string; title: string } = $props();
+	let {
+		id,
+		title,
+		aspectRatio = '16 / 9',
+		eager = false
+	}: {
+		id: string;
+		title: string;
+		aspectRatio?: string;
+		eager?: boolean;
+	} = $props();
+
 	let playing = $state(false);
+	let fallbackToHq = $state(false);
+
+	const thumbSrc = $derived.by(() => {
+		if (fallbackToHq) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+		const preferred = aspectRatio.replace(/\s+/g, '') === '4/3' ? 'sddefault.jpg' : 'maxresdefault.jpg';
+		return `https://i.ytimg.com/vi/${id}/${preferred}`;
+	});
+
+	function handleThumbLoad(event: Event) {
+		const img = event.currentTarget as HTMLImageElement;
+		// YouTube returns a 120x90 grey placeholder with HTTP 200 when maxresdefault/sddefault is unavailable.
+		if (!fallbackToHq && img.naturalWidth <= 120) {
+			fallbackToHq = true;
+		}
+	}
 </script>
 
-<div class="facade">
+<div class="facade" style="aspect-ratio: {aspectRatio}">
 	{#if playing}
 		<iframe
 			src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&iv_load_policy=3`}
@@ -14,7 +40,14 @@
 		></iframe>
 	{:else}
 		<button type="button" onclick={() => (playing = true)} aria-label={`Play ${title}`}>
-			<img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+			<img
+				src={thumbSrc}
+				alt=""
+				loading={eager ? 'eager' : 'lazy'}
+				fetchpriority={eager ? 'high' : undefined}
+				onload={handleThumbLoad}
+				onerror={() => (fallbackToHq = true)}
+			/>
 			<span class="play" aria-hidden="true"></span>
 		</button>
 	{/if}
@@ -42,6 +75,11 @@
 		background: #111;
 		cursor: pointer;
 		display: block;
+	}
+
+	.facade button:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
 	}
 
 	.facade img {

@@ -4,6 +4,15 @@
 
 <svelte:head>
 	<title>Archive — 0seconds</title>
+	<meta name="description" content="Selected visual archive by 0seconds: projection video, AI-generated music video, realtime sound visuals, and audiovisual studies." />
+	<link rel="canonical" href="https://oseconds.github.io/archive" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="0seconds" />
+	<meta property="og:title" content="Archive — 0seconds" />
+	<meta property="og:description" content="Selected visual archive by 0seconds: projection video, AI-generated music video, realtime sound visuals, and audiovisual studies." />
+	<meta property="og:url" content="https://oseconds.github.io/archive" />
+	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="section-page">
@@ -114,18 +123,6 @@
 		font-size: 16px;
 		line-height: 1.5;
 		opacity: 0.75;
-	}
-
-	.embed {
-		aspect-ratio: 16 / 9;
-		background: #111;
-	}
-
-	.embed iframe {
-		width: 100%;
-		height: 100%;
-		display: block;
-		border: 0;
 	}
 
 	@media (max-width: 700px) {

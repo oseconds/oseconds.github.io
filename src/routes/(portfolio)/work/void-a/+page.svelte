@@ -48,6 +48,14 @@
 <svelte:head>
 	<title>VOID-a — 0seconds</title>
 	<meta name="description" content="VOID-a (보이다), an interactive audiovisual installation from 2023." />
+	<link rel="canonical" href="https://oseconds.github.io/work/void-a" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="0seconds" />
+	<meta property="og:title" content="VOID-a — 0seconds" />
+	<meta property="og:description" content="VOID-a (보이다), an interactive audiovisual installation from 2023." />
+	<meta property="og:url" content="https://oseconds.github.io/work/void-a" />
+	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<script type="application/ld+json">
 		{
 			"@context": "https://schema.org",

@@ -1,6 +1,18 @@
+<script lang="ts">
+	import YouTubeFacade from '$lib/YouTubeFacade.svelte';
+</script>
+
 <svelte:head>
 	<title>Robot Painting System — 0seconds</title>
 	<meta name="description" content="A 2022 robotic painting project translating hand-shaped movement into physical traces through a handmade robot, paint, and a rotating canvas." />
+	<link rel="canonical" href="https://oseconds.github.io/work/robot-painting-system" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="0seconds" />
+	<meta property="og:title" content="Robot Painting System — 0seconds" />
+	<meta property="og:description" content="A 2022 robotic painting project translating hand-shaped movement into physical traces through a handmade robot, paint, and a rotating canvas." />
+	<meta property="og:url" content="https://oseconds.github.io/work/robot-painting-system" />
+	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/robot-painting-system/image16.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="project robot-page">
@@ -13,15 +25,7 @@
 		</header>
 
 		<figure class="operation">
-			<iframe
-				src="https://www.youtube.com/embed/s1nOQkkjCUI"
-				title="Robot Painting System — operation documentation"
-				width="960"
-				height="720"
-				allow="encrypted-media; picture-in-picture; fullscreen"
-				referrerpolicy="strict-origin-when-cross-origin"
-				allowfullscreen
-			></iframe>
+			<YouTubeFacade id="s1nOQkkjCUI" title="Robot Painting System — operation documentation" aspectRatio="4 / 3" eager />
 			<figcaption>
 				<span>Operation documentation · 24 seconds</span>
 				<a href="https://youtu.be/s1nOQkkjCUI" target="_blank" rel="noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
@@ -65,10 +69,9 @@
 	.dek { max-width: 620px; margin: 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.35; letter-spacing: -.025em; }
 	.title-note { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
 	.operation { width: min(100%, 880px); margin-inline: auto; }
-	.operation iframe { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 0; background: #181815; }
 	.operation figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
 	a { color: inherit; text-underline-offset: 4px; }
-	a:focus-visible, iframe:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+	a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
 	h2 { margin: 0 0 22px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; font-weight: 450; letter-spacing: -.05em; }
 	.movement { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); margin-top: 88px; }
 	.movement-copy { min-width: 0; }

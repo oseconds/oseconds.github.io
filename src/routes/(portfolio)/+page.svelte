@@ -8,15 +8,31 @@
 
     <link rel="canonical" href="https://oseconds.github.io/" />
 
+    <meta property="og:site_name" content="0seconds" />
     <meta property="og:title" content="0seconds — New Media Artist" />
 
     <meta
         property="og:description"
         content="0seconds — new media artist working across visuals, sound, AI, and interactive systems."
     />
-    
+
     <meta property="og:url" content="https://oseconds.github.io/" />
     <meta property="og:type" content="website" />
+    <meta
+        property="og:image"
+        content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="0seconds — New Media Artist" />
+    <meta
+        name="twitter:description"
+        content="0seconds — new media artist working across visuals, sound, AI, and interactive systems."
+    />
+    <meta
+        name="twitter:image"
+        content="https://oseconds.github.io/media/portfolio/void-a/void-a-primary-poster.jpg"
+    />
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
