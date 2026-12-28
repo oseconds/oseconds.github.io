@@ -1,16 +1,14 @@
 <script lang="ts">
-    const EXCERPT_START = 3;
-    const EXCERPT_END = 7;
     const DROP_START = 4;
     const DROP_END = 6;
+    const JUMP_BEFORE_DROP = 3;
     const DEFAULT_DURATION = 16;
 
     let videoEl = $state<HTMLVideoElement | null>(null);
     let duration = $state(DEFAULT_DURATION);
     let currentTime = $state(0);
     let isPlaying = $state(false);
-    let playMode = $state<'idle' | 'excerpt' | 'full'>('idle');
-    let hasCompletedExcerpt = $state(false);
+    let hasPlayed = $state(false);
     let playError = $state('');
 
     let rafId: number | null = null;
@@ -24,14 +22,14 @@
     );
     const inDropWindow = $derived(currentTime >= DROP_START && currentTime <= DROP_END);
     const primaryButtonLabel = $derived(
-        isPlaying && playMode === 'excerpt'
-            ? 'Pause 00:03–00:07'
-            : hasCompletedExcerpt
-              ? 'Replay 00:03–00:07'
-              : 'Listen 00:03–00:07'
+        isPlaying ? 'Pause' : hasPlayed ? 'Replay with sound · 0:16' : 'Watch with sound · 0:16'
     );
-    const secondaryButtonLabel = $derived(
-        isPlaying && playMode === 'full' ? 'Pause' : 'Play full 16s'
+    const liveStatusLabel = $derived(
+        inDropWindow
+            ? 'Line of sight blocked · image & sound drop'
+            : isPlaying || currentTime > 0.05
+              ? 'In line of sight · image & sound'
+              : '00:04–00:06 · sight & sound vanish'
     );
 
     function formatTime(seconds: number): string {
@@ -51,20 +49,7 @@
 
     function syncFromVideo() {
         if (!videoEl) return;
-        const t = videoEl.currentTime;
-
-        if (playMode === 'excerpt' && !videoEl.paused && t >= EXCERPT_END) {
-            videoEl.pause();
-            videoEl.currentTime = EXCERPT_END;
-            currentTime = EXCERPT_END;
-            isPlaying = false;
-            playMode = 'idle';
-            hasCompletedExcerpt = true;
-            stopLoop();
-            return;
-        }
-
-        currentTime = t;
+        currentTime = videoEl.currentTime;
     }
 
     function startLoop() {
@@ -82,59 +67,18 @@
         rafId = requestAnimationFrame(tick);
     }
 
-    async function handleListenExcerpt() {
+    async function handleTogglePlay() {
         if (!videoEl) return;
         playError = '';
 
-        if (isPlaying && playMode === 'excerpt') {
+        if (isPlaying) {
             videoEl.pause();
             isPlaying = false;
             stopLoop();
             return;
         }
 
-        playMode = 'excerpt';
-        videoEl.muted = false;
-
-        if (videoEl.readyState >= 1) {
-            videoEl.currentTime = EXCERPT_START;
-            currentTime = EXCERPT_START;
-        }
-
-        try {
-            await videoEl.play();
-            if (videoEl.currentTime < EXCERPT_START - 0.15 || videoEl.currentTime >= EXCERPT_END) {
-                videoEl.currentTime = EXCERPT_START;
-                currentTime = EXCERPT_START;
-            }
-            isPlaying = true;
-            startLoop();
-        } catch {
-            isPlaying = false;
-            playMode = 'idle';
-            stopLoop();
-            playError = 'Playback could not start in this browser. Try clicking again.';
-        }
-    }
-
-    async function handlePlayFull() {
-        if (!videoEl) return;
-        playError = '';
-
-        if (isPlaying && playMode === 'full') {
-            videoEl.pause();
-            isPlaying = false;
-            stopLoop();
-            return;
-        }
-
-        const shouldRestart =
-            playMode === 'excerpt' ||
-            videoEl.ended ||
-            videoEl.currentTime >= duration - 0.15 ||
-            Math.abs(videoEl.currentTime - EXCERPT_END) < 0.15;
-
-        playMode = 'full';
+        const shouldRestart = videoEl.ended || videoEl.currentTime >= duration - 0.15;
         videoEl.muted = false;
 
         if (shouldRestart && videoEl.readyState >= 1) {
@@ -149,23 +93,36 @@
                 currentTime = 0;
             }
             isPlaying = true;
+            hasPlayed = true;
             startLoop();
         } catch {
             isPlaying = false;
-            playMode = 'idle';
             stopLoop();
             playError = 'Playback could not start in this browser. Try clicking again.';
         }
     }
 
-    function handleVideoToggle() {
+    async function handleJumpToCrossing() {
         if (!videoEl) return;
-        if (isPlaying) {
-            videoEl.pause();
+        playError = '';
+        videoEl.muted = false;
+        if (videoEl.readyState >= 1) {
+            videoEl.currentTime = JUMP_BEFORE_DROP;
+            currentTime = JUMP_BEFORE_DROP;
+        }
+        try {
+            await videoEl.play();
+            if (videoEl.currentTime < JUMP_BEFORE_DROP - 0.2) {
+                videoEl.currentTime = JUMP_BEFORE_DROP;
+                currentTime = JUMP_BEFORE_DROP;
+            }
+            isPlaying = true;
+            hasPlayed = true;
+            startLoop();
+        } catch {
             isPlaying = false;
             stopLoop();
-        } else {
-            void handlePlayFull();
+            playError = 'Playback could not start in this browser. Try clicking again.';
         }
     }
 
@@ -176,9 +133,6 @@
         currentTime = nextTime;
         if (videoEl) {
             videoEl.currentTime = nextTime;
-            if (playMode === 'excerpt' && (nextTime < EXCERPT_START || nextTime >= EXCERPT_END)) {
-                playMode = 'full';
-            }
         }
     }
 
@@ -190,6 +144,7 @@
 
     function handlePlay() {
         isPlaying = true;
+        hasPlayed = true;
         playError = '';
         startLoop();
     }
@@ -201,7 +156,6 @@
 
     function handleEnded() {
         isPlaying = false;
-        playMode = 'idle';
         currentTime = duration;
         stopLoop();
     }
@@ -290,7 +244,9 @@
                 Seoul-based new media artist working across visuals, sound, realtime systems, and interactive media.
             </p>
             <div class="work-plaque">
-                <p class="plaque-title">VOID-a · <time datetime="2023">2023</time></p>
+                <p class="plaque-title">
+                    VOID-a <span class="plaque-ko" lang="ko">보이다</span> <span class="plaque-sep" aria-hidden="true">·</span> <time datetime="2023">2023</time>
+                </p>
                 <p class="plaque-medium">Installation / Realtime Visuals / Directional Sound</p>
             </div>
         </header>
@@ -324,9 +280,18 @@
                     <button
                         type="button"
                         class="video-surface-toggle"
-                        onclick={handleVideoToggle}
-                        aria-label={isPlaying ? 'Pause VOID-a documentation video' : 'Play VOID-a documentation video'}
-                    ></button>
+                        onclick={handleTogglePlay}
+                        aria-label={isPlaying ? 'Pause VOID-a documentation video' : 'Play VOID-a documentation video with sound'}
+                    >
+                        {#if !isPlaying}
+                            <span class="video-cue-pill" aria-hidden="true">
+                                <svg viewBox="0 0 12 12" width="10" height="10">
+                                    <polygon points="2.5,1.5 10.5,6 2.5,10.5" fill="currentColor" />
+                                </svg>
+                                <span>0:16 · Sound</span>
+                            </span>
+                        {/if}
+                    </button>
                 </div>
 
                 <div class="timeline">
@@ -356,9 +321,15 @@
                     </div>
                     <div class="timeline-meta">
                         <span class="timecode">{formatTime(currentTime)}</span>
-                        <span class="timeline-note" class:is-active={inDropWindow}>
-                            00:04–00:06 sight &amp; sound drop
-                        </span>
+                        <button
+                            type="button"
+                            class="timeline-note"
+                            class:is-active={inDropWindow}
+                            onclick={handleJumpToCrossing}
+                            aria-label="Jump to 00:03 right before the 00:04 to 00:06 crossing"
+                        >
+                            {liveStatusLabel}
+                        </button>
                         <span class="timecode">{formatTime(duration)}</span>
                     </div>
                 </div>
@@ -366,22 +337,20 @@
         </div>
 
         <div class="stage-controls">
-            <div class="moment-cue" class:is-active={inDropWindow}>
-                <p class="moment-range">00:04–00:06</p>
-                <p class="moment-description">
-                    When someone crosses the work’s line of sight, both the on-screen form and directional sound briefly drop out.
-                </p>
-            </div>
+            <p class="stage-statement">
+                Two 90° displays and a directional speaker track the viewer’s gaze.
+                When someone crosses the line of sight (00:04–00:06), both the on-screen form and directional sound vanish.
+            </p>
 
             <div class="playback-actions">
                 <button
                     type="button"
-                    class="listen-button"
-                    onclick={handleListenExcerpt}
-                    aria-pressed={isPlaying && playMode === 'excerpt'}
+                    class="watch-button"
+                    onclick={handleTogglePlay}
+                    aria-pressed={isPlaying}
                 >
                     <svg class="button-icon" viewBox="0 0 12 12" aria-hidden="true">
-                        {#if isPlaying && playMode === 'excerpt'}
+                        {#if isPlaying}
                             <rect x="2" y="1.5" width="2.5" height="9" fill="currentColor" />
                             <rect x="7.5" y="1.5" width="2.5" height="9" fill="currentColor" />
                         {:else}
@@ -389,15 +358,6 @@
                         {/if}
                     </svg>
                     <span>{primaryButtonLabel}</span>
-                </button>
-
-                <button
-                    type="button"
-                    class="full-button"
-                    onclick={handlePlayFull}
-                    aria-pressed={isPlaying && playMode === 'full'}
-                >
-                    {secondaryButtonLabel}
                 </button>
             </div>
 
@@ -411,34 +371,34 @@
         </div>
     </section>
 
-    <section class="selected-work" aria-labelledby="selected-work-title">
+    <section class="more-work" aria-labelledby="more-work-title">
         <div class="section-heading">
-            <h2 id="selected-work-title">Selected work</h2>
+            <h2 id="more-work-title">More work</h2>
             <a href="/work">All work <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="material-pair">
-            <article class="contrast-entry contrast-entry--gaze">
+        <div class="work-pair">
+            <article class="pair-entry pair-entry--gaze">
                 <a
-                    class="contrast-media"
+                    class="pair-media"
                     href="/work/if-you-gaze"
                     aria-label="Explore If you gaze"
                 >
                     <img
-                        src="/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg"
-                        alt="Horned bull-like form framing a raised arm in the If you gaze cover"
-                        width="480"
-                        height="384"
+                        src="/media/portfolio/if-you-gaze/if-you-gaze-cover.jpg"
+                        alt="Horned bull-like form framing a raised arm in If you gaze"
+                        width="900"
+                        height="720"
                         loading="lazy"
                     />
                 </a>
-                <div class="contrast-details">
-                    <p class="contrast-meta">
+                <div class="pair-details">
+                    <p class="pair-meta">
                         <time datetime="2022">2022</time> · Video / Generative Imagery / Sound
                     </p>
                     <h3><a href="/work/if-you-gaze">If you gaze</a></h3>
-                    <p class="contrast-summary">
-                        Filmed movement and generated imagery are composited into a shifting audiovisual portrait.
+                    <p class="pair-summary">
+                        Filmed movement and generated imagery composited into a shifting audiovisual portrait.
                     </p>
                     <a class="project-link" href="/work/if-you-gaze">
                         Explore If you gaze <span aria-hidden="true">→</span>
@@ -446,9 +406,9 @@
                 </div>
             </article>
 
-            <article class="contrast-entry contrast-entry--robot">
+            <article class="pair-entry pair-entry--robot">
                 <a
-                    class="contrast-media"
+                    class="pair-media"
                     href="/work/robot-painting-system"
                     aria-label="Explore Robot Painting System"
                 >
@@ -460,13 +420,13 @@
                         loading="lazy"
                     />
                 </a>
-                <div class="contrast-details">
-                    <p class="contrast-meta">
+                <div class="pair-details">
+                    <p class="pair-meta">
                         <time datetime="2022">2022</time> · Robotic Painting / Physical Computing
                     </p>
                     <h3><a href="/work/robot-painting-system">Robot Painting System</a></h3>
-                    <p class="contrast-summary">
-                        A robotic arm moves a paint-covered ball across a rotating canvas, turning mechanical motion into a physical painting.
+                    <p class="pair-summary">
+                        A hand-guided robotic arm moves a paint-covered ball across a rotating canvas.
                     </p>
                     <a class="project-link" href="/work/robot-painting-system">
                         Explore Robot Painting System <span aria-hidden="true">→</span>
@@ -542,7 +502,7 @@
             'intro media'
             'controls media';
         column-gap: clamp(36px, 6vw, 96px);
-        row-gap: clamp(24px, 3vw, 36px);
+        row-gap: clamp(20px, 2.6vw, 30px);
         align-items: center;
         min-height: min(calc(100dvh - 110px), 780px);
     }
@@ -581,12 +541,24 @@
         font-size: clamp(19px, 1.8vw, 24px);
         font-weight: 400;
         letter-spacing: -0.025em;
-        line-height: 1.2;
+        line-height: 1.25;
         font-variant-numeric: tabular-nums;
     }
 
+    .plaque-ko {
+        margin-left: 4px;
+        font-family: var(--font-ko-serif);
+        font-size: 0.8em;
+        color: #464640;
+    }
+
+    .plaque-sep {
+        margin-inline: 3px;
+        color: var(--page-muted);
+    }
+
     .plaque-medium {
-        margin: 5px 0 0;
+        margin: 6px 0 0;
         color: var(--page-muted);
         font-size: 13.5px;
         line-height: 1.45;
@@ -623,10 +595,31 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        padding: 0;
+        padding: 16px;
         border: 0;
         background: transparent;
         cursor: pointer;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+    }
+
+    .video-cue-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 11px;
+        background: rgb(23 23 21 / 72%);
+        color: #f4f4f0;
+        font: 400 12px/1 var(--font-sans);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        backdrop-filter: blur(4px);
+        transition: background-color 140ms ease;
+    }
+
+    .video-surface-toggle:hover .video-cue-pill {
+        background: rgb(23 23 21 / 92%);
     }
 
     .video-surface-toggle:focus-visible {
@@ -735,56 +728,54 @@
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 12px;
+        gap: 10px;
         margin-top: 2px;
         color: var(--page-muted);
         font-size: 12px;
         font-variant-numeric: tabular-nums;
-        line-height: 1.3;
+        line-height: 1.35;
     }
 
     .timeline-note {
-        font-size: 11.5px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--page-muted);
+        font: 400 11.5px/1.35 var(--font-sans);
+        font-variant-numeric: tabular-nums;
         letter-spacing: 0.01em;
+        text-align: center;
+        cursor: pointer;
         transition: color 140ms ease;
     }
 
+    .timeline-note:hover,
     .timeline-note.is-active {
         color: var(--page-ink);
     }
 
-    /* Controls & moment cue */
+    .timeline-note.is-active {
+        font-weight: 500;
+    }
+
+    .timeline-note:focus-visible {
+        outline: 2px solid var(--page-ink);
+        outline-offset: 3px;
+    }
+
+    /* Controls & statement */
     .stage-controls {
         grid-area: controls;
         align-self: start;
         min-width: 0;
     }
 
-    .moment-cue {
-        padding-left: 14px;
-        border-left: 2px solid var(--page-rule);
-        transition: border-color 140ms ease;
-    }
-
-    .moment-cue.is-active {
-        border-left-color: var(--page-ink);
-    }
-
-    .moment-range {
+    .stage-statement {
+        max-width: 42ch;
         margin: 0;
-        font-size: 13px;
-        font-weight: 500;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.03em;
-        line-height: 1.3;
-    }
-
-    .moment-description {
-        max-width: 38ch;
-        margin: 6px 0 0;
-        color: #464640;
-        font-size: 14px;
-        line-height: 1.55;
+        color: #3f3f3b;
+        font-size: 14.5px;
+        line-height: 1.6;
         text-wrap: pretty;
     }
 
@@ -793,15 +784,15 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 10px 18px;
-        margin-top: 24px;
+        margin-top: 22px;
     }
 
-    .listen-button {
+    .watch-button {
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        min-block-size: 40px;
-        padding: 0 18px;
+        min-block-size: 42px;
+        padding: 0 20px;
         border: 1px solid var(--page-ink);
         border-radius: 0;
         background: var(--page-ink);
@@ -813,23 +804,22 @@
         transition: background-color 140ms ease, color 140ms ease;
     }
 
-    .listen-button:hover {
+    .watch-button:hover {
         background: #2e2e2a;
         border-color: #2e2e2a;
     }
 
-    .listen-button[aria-pressed='true'] {
+    .watch-button[aria-pressed='true'] {
         background: #fff;
         color: var(--page-ink);
     }
 
-    .listen-button:focus-visible,
-    .full-button:focus-visible,
+    .watch-button:focus-visible,
     .stage-work-link:focus-visible,
     .section-heading a:focus-visible,
     .project-link:focus-visible,
-    .contrast-media:focus-visible,
-    .contrast-details h3 a:focus-visible {
+    .pair-media:focus-visible,
+    .pair-details h3 a:focus-visible {
         outline: 2px solid var(--page-ink);
         outline-offset: 4px;
     }
@@ -838,26 +828,6 @@
         width: 11px;
         height: 11px;
         flex-shrink: 0;
-    }
-
-    .full-button {
-        min-block-size: 40px;
-        padding: 0 2px;
-        border: 0;
-        background: transparent;
-        color: var(--page-ink);
-        font: 400 13.5px/1 var(--font-sans);
-        font-variant-numeric: tabular-nums;
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-decoration-color: rgb(23 23 21 / 28%);
-        text-underline-offset: 4px;
-        cursor: pointer;
-        transition: text-decoration-color 140ms ease;
-    }
-
-    .full-button:hover {
-        text-decoration-color: currentColor;
     }
 
     .play-error {
@@ -869,7 +839,7 @@
 
     .stage-work-link {
         display: inline-block;
-        margin-top: 22px;
+        margin-top: 20px;
         color: inherit;
         font-size: 14px;
         text-decoration: underline;
@@ -883,8 +853,8 @@
         text-decoration-color: currentColor;
     }
 
-    /* Section 2: Material contrast pair */
-    .selected-work {
+    /* Section 2: More work pair */
+    .more-work {
         margin-top: clamp(96px, 12vw, 164px);
     }
 
@@ -910,33 +880,33 @@
         text-underline-offset: 4px;
     }
 
-    .material-pair {
+    .work-pair {
         display: grid;
-        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.9fr);
-        gap: clamp(32px, 5vw, 76px);
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 5vw, 80px);
         align-items: start;
     }
 
-    .contrast-entry {
+    .pair-entry {
         min-width: 0;
     }
 
-    .contrast-media {
+    .pair-media {
         display: block;
         min-width: 0;
     }
 
-    .contrast-media img {
+    .pair-media img {
         display: block;
         width: 100%;
         height: auto;
     }
 
-    .contrast-details {
+    .pair-details {
         margin-top: 20px;
     }
 
-    .contrast-meta {
+    .pair-meta {
         margin: 0;
         color: var(--page-muted);
         font-size: 12.5px;
@@ -945,7 +915,7 @@
         line-height: 1.45;
     }
 
-    .contrast-details h3 {
+    .pair-details h3 {
         margin: 10px 0 0;
         font-size: clamp(26px, 2.8vw, 40px);
         font-weight: 400;
@@ -954,19 +924,19 @@
         text-wrap: balance;
     }
 
-    .contrast-details h3 a {
+    .pair-details h3 a {
         color: inherit;
         text-decoration: none;
     }
 
-    .contrast-details h3 a:hover {
+    .pair-details h3 a:hover {
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 6px;
     }
 
-    .contrast-summary {
-        max-width: 48ch;
+    .pair-summary {
+        max-width: 46ch;
         margin: 12px 0 0;
         color: #3f3f3b;
         font-size: 15.5px;
@@ -1105,11 +1075,11 @@
             margin-top: 20px;
         }
 
-        .selected-work {
+        .more-work {
             margin-top: 88px;
         }
 
-        .material-pair {
+        .work-pair {
             grid-template-columns: minmax(0, 1fr);
             gap: 64px;
         }
@@ -1144,17 +1114,23 @@
             font-size: clamp(48px, 15vw, 72px);
         }
 
+        .timeline-meta {
+            flex-wrap: wrap;
+        }
+
         .timeline-note {
-            display: none;
+            order: 3;
+            flex-basis: 100%;
+            text-align: left;
+            margin-top: 2px;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
+        .video-cue-pill,
         .timeline-cue-window,
         .timeline-note,
-        .moment-cue,
-        .listen-button,
-        .full-button,
+        .watch-button,
         .stage-work-link {
             transition: none;
         }

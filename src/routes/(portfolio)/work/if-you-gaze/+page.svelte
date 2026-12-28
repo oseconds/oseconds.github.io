@@ -1,4 +1,6 @@
 <script lang="ts">
+	import YouTubeFacade from '$lib/YouTubeFacade.svelte';
+
 	const stages = [
 		{ id: '02', file: '02', pass: 'Pass 1 · Pre', label: 'Pass 1 · Midjourney composite', size: 1530, alt: 'Raised arms integrated with generated horns and a pale background' },
 		{ id: '03', file: '03', pass: 'Pass 1 · SD', label: 'Pass 1 · Stable Diffusion img2img', size: 1024, alt: 'Generated grey figure with red details and transformed facial features' },
@@ -19,7 +21,7 @@
 	<meta property="og:title" content="If you gaze — 0seconds" />
 	<meta property="og:description" content="If you gaze, a 2022 video work combining filmed movement, generated imagery, animation, and sound." />
 	<meta property="og:url" content="https://oseconds.github.io/work/if-you-gaze" />
-	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg" />
+	<meta property="og:image" content="https://oseconds.github.io/media/portfolio/if-you-gaze/if-you-gaze-cover.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
@@ -33,21 +35,12 @@
 				<p class="inspiration">The 2022 process post names Picasso’s Minotaur series as an inspiration.</p>
 			</div>
 			<figure class="player">
-				<!-- svelte-ignore a11y_media_has_caption: this archived copy has audio, but no verified caption source -->
-				<video
-					src="/media/portfolio/if-you-gaze/AQOwlujb0Js5kK7GF6DJMSfJF6Uk6m-dKe4LWEVc28KWtZHFd5vE-9IrlkdDSznc8ZK2O37Q6_HlxKOylVnOPHk.mp4"
-					poster="/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg"
-					aria-label="If you gaze animation in a locally preserved Facebook platform copy"
-					controls
-					playsinline
-					preload="metadata"
-				></video>
+				<YouTubeFacade id="1QaB-1zvylU" title="If you gaze — 0seconds" aspectRatio="5 / 4" eager />
 				<figcaption>
 					<div class="film-meta">
-						<span>21.5 seconds · Facebook copy · 426 × 340</span>
+						<span>21 seconds · 2022</span>
 						<a href="https://youtu.be/1QaB-1zvylU" target="_blank" rel="noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
 					</div>
-					The local copy has not been verified as the same export as the YouTube video.
 				</figcaption>
 			</figure>
 		</header>
@@ -87,7 +80,7 @@
 				<p>2022<br />Video / Generative Imagery / Sound</p>
 				<p>Runway · Midjourney · Stable Diffusion</p>
 				<p class="archive-notes">
-					Poster · Archived Instagram Reel cover<br />
+					Video · YouTube (2022)<br />
 					Process · Archived screenshots from 2022
 				</p>
 			</div>
@@ -103,7 +96,7 @@
 <style>
 	.project { --ink: #191916; --muted: #686761; color: var(--ink); width: min(100% - 48px, 1280px); margin: 0 auto; padding: clamp(32px, 5vw, 64px) 0 116px; font: 16px/1.55 var(--font-sans); }
 	figure { margin: 0; }
-	img, video { display: block; width: 100%; height: auto; }
+	img { display: block; width: 100%; height: auto; }
 	figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; letter-spacing: .015em; }
 	.eyebrow, .section-index { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 	.eyebrow span { padding: 0 5px; }
@@ -113,7 +106,6 @@
 	.intro { max-width: 38ch; margin: 0; font-size: clamp(18px, 2vw, 24px); line-height: 1.38; letter-spacing: -.02em; text-wrap: pretty; }
 	.inspiration { max-width: 44ch; margin: 20px 0 0; color: var(--muted); font-size: 13px; text-wrap: pretty; }
 	.film-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; margin-bottom: 4px; color: var(--ink); }
-	.player video { aspect-ratio: 426 / 340; background: #e4e2db; }
 	.player figcaption { font-variant-numeric: tabular-nums; }
 	.project a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 	.project a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }

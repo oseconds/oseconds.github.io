@@ -39,7 +39,7 @@
 				<h2><a href="/work/void-a">VOID-a</a></h2>
 				<p class="entry-type">Interactive Installation / Realtime Visuals / Directional Sound</p>
 				<p class="entry-context">
-					Viewer tracking shifts the realtime visual viewpoint while a directional speaker shapes how sound is heard.
+					Viewer tracking shifts a 90° dual-display virtual space and aims a directional speaker; interrupting the line of sight drops both image and sound.
 				</p>
 				<a class="project-link" href="/work/void-a">View project <span aria-hidden="true">→</span></a>
 			</div>
@@ -48,10 +48,10 @@
 		<article class="work-entry work-entry--gaze">
 			<a class="entry-media gaze-media" href="/work/if-you-gaze" aria-label="Explore If you gaze">
 				<img
-					src="/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg"
-					alt="Horned bull-like form framing a raised arm in the If you gaze cover"
-					width="480"
-					height="384"
+					src="/media/portfolio/if-you-gaze/if-you-gaze-cover.jpg"
+					alt="Horned bull-like form framing a raised arm in If you gaze"
+					width="900"
+					height="720"
 				/>
 			</a>
 			<div class="entry-details">
