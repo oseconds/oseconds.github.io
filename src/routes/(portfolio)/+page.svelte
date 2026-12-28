@@ -80,7 +80,7 @@
     <section class="selected-work" aria-labelledby="selected-work-title">
         <div class="section-heading">
             <h2 id="selected-work-title">Selected work</h2>
-            <a href="/work">All work <span aria-hidden="true">↗</span></a>
+            <a href="/work">All work <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="work-sequence">
@@ -108,7 +108,7 @@
                         Directional Sound
                     </p>
                     <a class="project-link" href="/work/void-a"
-                        >Explore VOID-a <span aria-hidden="true">↗</span></a
+                        >Explore VOID-a <span aria-hidden="true">→</span></a
                     >
                 </div>
             </article>
@@ -135,7 +135,7 @@
                     </div>
                     <p class="entry-type">Video / Generative Imagery / Sound</p>
                     <a class="project-link" href="/work/if-you-gaze"
-                        >Explore If you gaze <span aria-hidden="true">↗</span></a
+                        >Explore If you gaze <span aria-hidden="true">→</span></a
                     >
                 </div>
             </article>
@@ -169,7 +169,7 @@
                         physical painting.
                     </p>
                     <a class="project-link" href="/work/robot-painting-system"
-                        >Explore Robot Painting System <span aria-hidden="true">↗</span></a
+                        >Explore Robot Painting System <span aria-hidden="true">→</span></a
                     >
                 </div>
             </article>
@@ -180,8 +180,8 @@
         <div class="section-heading">
             <h2 id="selected-index-title">Selected Live &amp; Archive</h2>
             <div class="section-heading-links">
-                <a href="/live">Live <span aria-hidden="true">↗</span></a>
-                <a href="/archive">Archive <span aria-hidden="true">↗</span></a>
+                <a href="/live">Live <span aria-hidden="true">→</span></a>
+                <a href="/archive">Archive <span aria-hidden="true">→</span></a>
             </div>
         </div>
 
@@ -191,7 +191,7 @@
                     <span class="index-section">Live</span>
                     <span class="index-title">adidas Originals EQUIPMENT — WYXX × 0seconds</span>
                     <span class="index-summary">Realtime audiovisual performance · Layer 41, 2024</span>
-                    <span class="index-arrow" aria-hidden="true">↗</span>
+                    <span class="index-arrow" aria-hidden="true">→</span>
                 </a>
             </li>
             <li>
@@ -199,7 +199,7 @@
                     <span class="index-section">Live</span>
                     <span class="index-title">Seoul Community Radio × MASIO Vol.1</span>
                     <span class="index-summary">Realtime audio-reactive visuals across five DJ sets</span>
-                    <span class="index-arrow" aria-hidden="true">↗</span>
+                    <span class="index-arrow" aria-hidden="true">→</span>
                 </a>
             </li>
             <li>
@@ -207,7 +207,7 @@
                     <span class="index-section">Archive</span>
                     <span class="index-title">OUMTT — Human Exhibition: 空</span>
                     <span class="index-summary">Projection video for an immersive dance performance exhibition</span>
-                    <span class="index-arrow" aria-hidden="true">↗</span>
+                    <span class="index-arrow" aria-hidden="true">→</span>
                 </a>
             </li>
             <li>
@@ -215,7 +215,7 @@
                     <span class="index-section">Archive</span>
                     <span class="index-title">yunè pinku — Heartbeat</span>
                     <span class="index-summary">AI-generated music video</span>
-                    <span class="index-arrow" aria-hidden="true">↗</span>
+                    <span class="index-arrow" aria-hidden="true">→</span>
                 </a>
             </li>
         </ul>

@@ -28,6 +28,8 @@
 			<a href="/archive">Archive</a>
 			<a href="/live">Live</a>
 			<a href="/info">Info</a>
+			<span class="footer-sep" aria-hidden="true"></span>
+			<a class="footer-canvas" href="/canvas">Canvas <span aria-hidden="true">→</span></a>
 		</nav>
 	</footer>
 </div>
@@ -119,8 +121,19 @@
 	.footer-links {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		column-gap: clamp(12px, 2vw, 24px);
 		row-gap: 8px;
+	}
+
+	.footer-sep {
+		width: 1px;
+		height: 12px;
+		background: #d8d7d1;
+	}
+
+	.footer-canvas {
+		color: #686761;
 	}
 
 	.portfolio-footer a:hover {

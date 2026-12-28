@@ -38,7 +38,7 @@
 				<h2><a href="/work/void-a">VOID-a</a></h2>
 				<p>Interactive Installation / Realtime Visuals / Directional Sound</p>
 				<p class="work-description">Viewer tracking shifts the realtime visual viewpoint while a directional speaker shapes how sound is heard.</p>
-				<a class="work-link" href="/work/void-a">View project <span aria-hidden="true">↗</span></a>
+				<a class="work-link" href="/work/void-a">View project <span aria-hidden="true">→</span></a>
 			</div>
 		</article>
 
@@ -57,7 +57,7 @@
 				<h2><a href="/work/if-you-gaze">If you gaze</a></h2>
 				<p>Video / Generative Imagery / Sound</p>
 				<p class="work-description">Filmed movement and generated imagery are composited into a shifting audiovisual portrait.</p>
-				<a class="work-link" href="/work/if-you-gaze">View project <span aria-hidden="true">↗</span></a>
+				<a class="work-link" href="/work/if-you-gaze">View project <span aria-hidden="true">→</span></a>
 			</div>
 		</article>
 
@@ -76,7 +76,7 @@
 				<h2><a href="/work/robot-painting-system">Robot Painting System</a></h2>
 				<p>Robotic Painting / Physical Computing</p>
 				<p class="work-description">A robotic arm moves a paint-covered ball across a rotating canvas, translating mechanical motion into a physical painting.</p>
-				<a class="work-link" href="/work/robot-painting-system">View project <span aria-hidden="true">↗</span></a>
+				<a class="work-link" href="/work/robot-painting-system">View project <span aria-hidden="true">→</span></a>
 			</div>
 		</article>
 	</section>

@@ -10,7 +10,7 @@
 	<main class="error-page">
 		<p class="status">{page.status}</p>
 		<h1>{page.error?.message || 'Page not found'}</h1>
-		<a class="home-link" href="/">Return home <span aria-hidden="true">↗</span></a>
+		<a class="home-link" href="/">Return home <span aria-hidden="true">→</span></a>
 	</main>
 </div>
 
