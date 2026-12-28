@@ -105,13 +105,13 @@
 	.eyebrow, .section-index { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 	.eyebrow span { padding: 0 5px; }
 	.opening { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(44px, 10vw, 150px); padding: 52px 8% 126px 4%; }
-	h1 { margin: 43px 0 28px; font-size: clamp(74px, 13vw, 178px); font-weight: 450; letter-spacing: -.09em; line-height: .76; }
-	h1 em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.09em; }
+	h1 { margin: 43px 0 28px; font-size: clamp(74px, 13vw, 178px); font-weight: 400; letter-spacing: -.05em; line-height: .84; }
+	h1 em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.04em; }
 	.intro { max-width: 450px; margin: 0; font-size: clamp(18px, 2.3vw, 28px); line-height: 1.25; letter-spacing: -.035em; }
 	.inspiration { max-width: 390px; margin: 26px 0 0; color: var(--muted); font-size: 13px; }
 	.cover img { aspect-ratio: 5 / 4; object-fit: cover; }
 	.film { display: grid; grid-template-columns: .55fr 1.2fr .6fr; gap: clamp(24px, 4vw, 56px); align-items: end; border-top: 1px solid #c9c8c1; padding: 29px 0 138px; }
-	.film-heading h2, .process-intro h2 { margin: 39px 0 0; font-size: clamp(32px, 4vw, 56px); font-weight: 450; letter-spacing: -.06em; line-height: 1.02; }
+	.film-heading h2, .process-intro h2 { margin: 39px 0 0; font-size: clamp(32px, 4vw, 56px); font-weight: 400; letter-spacing: -.035em; line-height: 1.04; }
 	.player video { aspect-ratio: 426 / 340; background: #e4e2db; }
 	.player figcaption { font-variant-numeric: tabular-nums; }
 	.film-note { padding-bottom: 4px; color: var(--muted); font-size: 13px; }

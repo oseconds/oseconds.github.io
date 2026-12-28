@@ -101,9 +101,8 @@
 	.eyebrow {
 		margin: 0 0 18px;
 		color: var(--page-muted);
-		font-family: var(--font-mono);
 		font-size: 12px;
-		letter-spacing: 0.05em;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
 
@@ -111,8 +110,8 @@
 		margin: 0;
 		font-size: clamp(72px, 13vw, 172px);
 		font-weight: 400;
-		letter-spacing: -0.085em;
-		line-height: 0.85;
+		letter-spacing: -0.048em;
+		line-height: 0.9;
 	}
 
 	.section-intro > p {
@@ -139,7 +138,7 @@
 		margin: 0 0 8px;
 		font-size: clamp(24px, 3vw, 40px);
 		font-weight: 400;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.02em;
 	}
 
 	.embed-block p {

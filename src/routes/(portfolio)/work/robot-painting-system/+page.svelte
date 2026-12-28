@@ -78,13 +78,13 @@
 	.intro { padding-bottom: 36px; }
 	.eyebrow { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 	.eyebrow span { padding: 0 5px; }
-	h1 { margin: 22px 0 18px; font-size: clamp(42px, 6.4vw, 80px); line-height: 1; font-weight: 500; letter-spacing: -.065em; text-wrap: balance; }
+	h1 { margin: 22px 0 18px; font-size: clamp(42px, 6.4vw, 80px); line-height: 1.02; font-weight: 500; letter-spacing: -.038em; text-wrap: balance; }
 	.dek { max-width: 620px; margin: 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.35; letter-spacing: -.025em; }
 	.operation { width: min(100%, 880px); margin-inline: auto; }
 	.operation figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
 	a { color: inherit; text-underline-offset: 4px; }
 	a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-	h2 { margin: 0 0 22px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; font-weight: 450; letter-spacing: -.05em; }
+	h2 { margin: 0 0 22px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; font-weight: 400; letter-spacing: -.03em; }
 	.movement { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); margin-top: 88px; }
 	.movement-copy { min-width: 0; }
 	.movement-copy p, .result-copy p { color: #4d4d47; }

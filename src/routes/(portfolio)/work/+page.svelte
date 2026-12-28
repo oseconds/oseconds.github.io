@@ -102,9 +102,8 @@
 	.eyebrow {
 		margin: 0 0 18px;
 		color: var(--page-muted);
-		font-family: var(--font-mono);
 		font-size: 12px;
-		letter-spacing: 0.05em;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
 
@@ -112,8 +111,8 @@
 		margin: 0;
 		font-size: clamp(72px, 13vw, 172px);
 		font-weight: 400;
-		letter-spacing: -0.085em;
-		line-height: 0.85;
+		letter-spacing: -0.048em;
+		line-height: 0.9;
 	}
 
 	.work-intro > p {
@@ -142,8 +141,8 @@
 		display: grid;
 		gap: 9px;
 		color: var(--page-muted);
-		font-family: var(--font-mono);
-		font-size: 12px;
+		font-size: 13px;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.work-number span {
@@ -170,7 +169,7 @@
 		margin: 0;
 		font-size: clamp(36px, 5.2vw, 76px);
 		font-weight: 400;
-		letter-spacing: -0.065em;
+		letter-spacing: -0.035em;
 		line-height: 1.02;
 	}
 

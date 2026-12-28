@@ -151,7 +151,7 @@
         display: grid;
         grid-template-rows: 48px minmax(0, 1fr);
 
-        font-family: var(--font-sans);
+        font-family: var(--font-canvas);
         background: #0a0a0a;
         color: white;
         overflow: hidden;

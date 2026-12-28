@@ -15,7 +15,9 @@
 
 <style>
 	:global(:root) {
-		--font-sans: 'Geist', 'Hahmlet', 'Noto Serif KR', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		--font-sans: 'Switzer', 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		--font-ko-serif: 'Noto Serif KR', serif;
+		--font-canvas: 'Geist', 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 	}
 

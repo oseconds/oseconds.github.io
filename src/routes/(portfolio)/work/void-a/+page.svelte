@@ -298,8 +298,8 @@
 		align-items: center;
 	}
 	.opening-copy { min-width: 0; }
-	.opening h1 { margin-bottom: 2px; font-size: clamp(40px, 5.5vw, 72px); font-weight: 400; letter-spacing: -.055em; line-height: 1; }
-	.subtitle { margin: 0 0 22px; font-size: clamp(21px, 2.4vw, 30px); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; }
+	.opening h1 { margin-bottom: 4px; font-size: clamp(40px, 5.5vw, 72px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+	.subtitle { margin: 0 0 22px; font-family: var(--font-ko-serif); font-size: clamp(20px, 2.2vw, 28px); font-weight: 400; letter-spacing: -.015em; line-height: 1.25; }
 	.format { margin-bottom: 4px; font-size: clamp(16px, 1.5vw, 20px); }
 	.opening-details { margin-bottom: 0; color: var(--page-muted); font-size: 16px; line-height: 1.55; }
 	.play-note { margin: 18px 0 0; color: var(--page-muted); font-size: 13px; line-height: 1.55; }

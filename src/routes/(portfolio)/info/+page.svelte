@@ -302,8 +302,8 @@
         margin: 0;
         font-size: clamp(64px, 10vw, 128px);
         font-weight: 400;
-        letter-spacing: -0.085em;
-        line-height: 0.88;
+        letter-spacing: -0.048em;
+        line-height: 0.9;
     }
 
     .identity-statements {
@@ -319,9 +319,7 @@
     .identity-statements .artist-statement {
         grid-area: artist;
         align-self: end;
-        margin: 0 0 -7px;
-        margin-left: -50px;
-        /* margin-top: clamp(20px, 2vw, 20px); */
+        margin: 0 0 -4px;
     }
 
     .identity-statements .artist-statement span {
@@ -381,8 +379,7 @@
 
     .year {
         color: var(--page-muted);
-        font-family: var(--font-mono);
-        font-size: 12.5px;
+        font-size: 13px;
         font-variant-numeric: tabular-nums;
         line-height: 1.55;
     }
@@ -430,12 +427,6 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px 24px;
-    }
-
-    @media (max-width: 900px) {
-        .identity-statements .artist-statement {
-            margin-left: 0;
-        }
     }
 
     @media (max-width: 700px) {

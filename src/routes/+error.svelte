@@ -32,7 +32,6 @@
 	.status {
 		margin: 0 0 16px;
 		color: #686761;
-		font-family: var(--font-mono);
 		font-size: 13px;
 		letter-spacing: 0.06em;
 		font-variant-numeric: tabular-nums;
@@ -42,8 +41,8 @@
 		margin: 0;
 		font-size: clamp(40px, 8vw, 96px);
 		font-weight: 400;
-		letter-spacing: -0.06em;
-		line-height: 0.96;
+		letter-spacing: -0.035em;
+		line-height: 0.98;
 	}
 
 	.home-link {

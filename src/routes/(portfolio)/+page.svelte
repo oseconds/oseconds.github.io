@@ -242,8 +242,8 @@
         margin: 0;
         font-size: clamp(64px, 12vw, 156px);
         font-weight: 400;
-        letter-spacing: -0.085em;
-        line-height: 0.88;
+        letter-spacing: -0.048em;
+        line-height: 0.9;
     }
 
     .discipline {
@@ -275,7 +275,7 @@
         margin: 0;
         font-size: clamp(21px, 2.2vw, 30px);
         font-weight: 400;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.025em;
     }
 
     .section-heading a,
@@ -324,8 +324,8 @@
     .entry-index {
         margin: 0 0 clamp(24px, 3vw, 44px);
         color: var(--page-muted);
-        font-family: var(--font-mono);
         font-size: 12px;
+        font-variant-numeric: tabular-nums;
         letter-spacing: 0.06em;
         text-transform: uppercase;
     }
@@ -342,15 +342,15 @@
         margin: 0;
         font-size: clamp(32px, 4.5vw, 68px);
         font-weight: 400;
-        letter-spacing: -0.06em;
+        letter-spacing: -0.035em;
         line-height: 1.03;
     }
 
     .entry-heading time {
         flex-shrink: 0;
         color: var(--page-muted);
-        font-family: var(--font-mono);
         font-size: 13px;
+        font-variant-numeric: tabular-nums;
     }
 
     .entry-type {
@@ -462,7 +462,6 @@
 
     .index-section {
         color: var(--page-muted);
-        font-family: var(--font-mono);
         font-size: 11.5px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
