@@ -2,19 +2,39 @@
 	import { onMount } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 
-	let recording: HTMLVideoElement;
-	let position = $state(0);
+	let position = $state(-100);
 	const offset = $derived(prefersReducedMotion.current ? Math.round(position / 100) * 100 : position);
-	// Illustrative coordinates only. The passerby crosses halfway along the sound path.
-	const viewerX = $derived(180 + offset * 1.32);
+	// Plan coordinates relative to the projecting corner (180, 242).
+	// The two panels run to (±72, 72) in x/depth. The viewer is 136 units in front.
+	const eyeX = $derived(offset * 0.68);
+	const viewerX = $derived(180 + eyeX);
 	const midpoint = $derived((180 + viewerX) / 2);
 	const blocked = $derived(Math.abs(midpoint - 180) <= 10);
-	const pathLabel = $derived(blocked ? 'A passerby interrupts the sound path.' : 'The speaker has a clear path to the viewer.');
+	const pathLabel = $derived(
+		blocked
+			? 'Line of sight interrupted: both the on-screen visual and directional sound drop out.'
+			: 'In line of sight: the work tracks the viewer in perspective and directional sound.'
+	);
 
-	function playCrossing() {
-		recording.currentTime = 3;
-		void recording.play().catch(() => recording.focus());
+	// Viewer-space projection onto the plane through the two outer edges.
+	// One continuous room seen through both panels keeps every ray aligned at the seam.
+	function project(x: number, y: number, depth: number) {
+		const scale = 1.75 * (136 + 72) / (136 + depth);
+		return { x: 180 + 1.75 * eyeX + (x - eyeX) * scale, y: 90 + y * scale };
 	}
+
+	function point(x: number, y: number, depth: number) {
+		const p = project(x, y, depth);
+		return `${p.x},${p.y}`;
+	}
+
+	const top = $derived(point(0, -25, 0));
+	const bottom = $derived(point(0, 25, 0));
+	const outline = $derived([
+		point(-72, -25, 72), top, point(72, -25, 72),
+		point(72, 25, 72), bottom, point(-72, 25, 72)
+	].join(' '));
+	const iris = $derived(project(0, 0, 90));
 
 	const copy = {
 		about: [
@@ -123,41 +143,73 @@
 				<p class="subtitle" lang="ko">보이다</p>
 				<p class="format">Interactive audiovisual installation</p>
 				<p class="opening-details">Dual-display real-time visuals · Viewer tracking<br />{' '}Custom parametric directional speaker · 2023</p>
-				<p class="play-note">Play with sound.<br />Around 4–6 seconds, a passerby crosses the speaker’s path and the sound briefly drops.</p>
+				<p class="play-note">Play with sound.<br />Around 4–6 seconds, a passerby crosses the work’s line of sight—both the on-screen visual and directional sound briefly disappear.</p>
 				<div class="listening">
-					<button type="button" onclick={playCrossing}>Play from 00:03</button>
 					<details>
 						<summary>Operating principle</summary>
 						<figure class="schematic">
-							<figcaption>Schematic diagram · Not to scale<br />Move the viewer to shift both perspectives and aim the speaker.</figcaption>
+							<figcaption>Schematic diagram · Not to scale<br />Move the viewer to shift perspective and sound; blocking the line of sight hides both.</figcaption>
 							<div class="plan">
-								<svg viewBox="0 0 360 240" role="img" aria-labelledby="diagram-title diagram-desc">
-									<title id="diagram-title">Two displays and a directional speaker</title>
-									<desc id="diagram-desc">Both perspectives shift with the viewer. Below, a plan view shows the speaker aiming at the viewer. {pathLabel}</desc>
-									<text x="180" y="14" text-anchor="middle">Display views</text>
-									{#each [34, 184] as x}
-										{@const vanishingX = x + 71 + offset * 0.42}
-										<g stroke="currentColor" fill="none">
-											<rect {x} y="24" width="142" height="62" />
-											{#each [x, x + 47, x + 95, x + 142] as edge}
-												<path d="M{edge} 24 L{vanishingX} 55 L{edge} 86" opacity=".36" />
-											{/each}
-											<circle cx={vanishingX} cy="55" r="3" fill="currentColor" />
-										</g>
-									{/each}
-									<text x="164" y="116" text-anchor="end">Speaker</text>
-									<path d="M174 108 H186 L190 117 H170 Z" transform="rotate({-Math.atan2(viewerX - 180, 104) * 180 / Math.PI} 180 112)" />
-									<g stroke="currentColor" fill="none">
-										<path d="M180 112 L{midpoint} 164" stroke-width="2" />
-										<path d="M{midpoint} 164 L{viewerX} 216" stroke-width="2" stroke-dasharray={blocked ? '3 5' : undefined} opacity={blocked ? 0.45 : 1} />
-										<path d="M70 164 H290 M283 160 L290 164 L283 168" stroke-dasharray="4 3" opacity=".6" />
-										<circle cx="180" cy="164" r="10" fill={blocked ? 'currentColor' : 'white'} />
-										<path d="M48 216 H312" opacity=".35" />
-										<circle cx={viewerX} cy="216" r="10" fill="white" stroke-width="2" />
-										<circle cx={viewerX} cy="216" r="4" fill="currentColor" />
+								<svg viewBox="0 0 360 400" role="img" aria-labelledby="diagram-title diagram-desc">
+									<title id="diagram-title">Two displays meeting at a projecting 90° corner</title>
+									<desc id="diagram-desc">A single virtual room spans both 90-degree screens while the viewer is in sight. When the line of sight is blocked, both the on-screen visual and directional sound drop out. {pathLabel}</desc>
+									<text x="180" y="14" text-anchor="middle">Display view</text>
+									<defs>
+										<clipPath id="screen-outline"><polygon points={outline} /></clipPath>
+									</defs>
+									<g clip-path="url(#screen-outline)">
+										<polygon points={outline} fill={blocked ? '#171715' : '#f5f5f2'} />
+										{#if !blocked}
+											<g stroke="currentColor" fill="none" stroke-width="0.8" opacity=".55">
+												<!-- Ceiling, floor and rear wall share the same depth grid. -->
+												{#each [-72, -48, -24, 0, 24, 48, 72] as x}
+													<polyline points="{point(x, -25, 0)} {point(x, -25, 216)} {point(x, 25, 216)} {point(x, 25, 0)}" />
+												{/each}
+												{#each [24, 48, 72, 108, 144, 180, 216] as z}
+													{#each [-25, 25] as y}
+														<polyline points="{point(-72, y, z)} {point(72, y, z)}" />
+													{/each}
+													{#if z >= 72}
+														{#each [-72, 72] as x}
+															<polyline points="{point(x, -25, z)} {point(x, 25, z)}" />
+														{/each}
+													{/if}
+												{/each}
+												{#each [-12.5, 0, 12.5] as y}
+													<polyline points="{point(-72, y, 72)} {point(-72, y, 216)} {point(72, y, 216)} {point(72, y, 72)}" />
+												{/each}
+											</g>
+											<g transform="translate({iris.x} {iris.y})">
+												<circle r="19" fill="white" stroke="currentColor" stroke-width="1.5" />
+												<circle r="13" fill="none" stroke="currentColor" />
+												<circle r="7" />
+											</g>
+										{:else}
+											<text x="180" y="94" text-anchor="middle" fill="#a8a7a0" font-size="11" letter-spacing="0.08em">NOT SEEN</text>
+										{/if}
 									</g>
-									<text x="351" y="155" text-anchor="end">Passerby</text>
-									<text x={viewerX + (offset > 0 ? -18 : 18)} y="206" text-anchor={offset > 0 ? 'end' : 'start'} class="viewer-label">Viewer</text>
+									<g stroke={blocked ? '#4a4a45' : 'currentColor'} fill="none" stroke-width="1.8">
+										<polygon points={outline} />
+										<polyline points="{top} {bottom}" />
+									</g>
+
+									<text x="10" y="182">Plan view</text>
+									<path d="M108 170 L180 242 L252 170" fill="none" stroke="currentColor" stroke-width="4" />
+									<path d="M170 232 l10 -10 10 10" fill="none" stroke="currentColor" />
+									<text x="180" y="212" text-anchor="middle">90°</text>
+									<text x="159" y="258" text-anchor="end">Speaker</text>
+									<path d="M174 250 H186 L190 259 H170 Z" transform="rotate({-Math.atan2(viewerX - 180, 124) * 180 / Math.PI} 180 254)" />
+									<g stroke="currentColor" fill="none">
+										<path d="M180 254 L{midpoint} 316" stroke-width="2" />
+										<path d="M{midpoint} 316 L{viewerX} 378" stroke-width="2" stroke-dasharray={blocked ? '3 5' : undefined} opacity={blocked ? 0.45 : 1} />
+										<path d="M70 316 H290 M283 312 L290 316 L283 320" stroke-dasharray="4 3" opacity=".6" />
+										<circle cx="180" cy="316" r="10" fill={blocked ? 'currentColor' : 'white'} />
+										<path d="M112 378 H248" opacity=".35" />
+										<circle cx={viewerX} cy="378" r="10" fill="white" stroke-width="2" />
+										<circle cx={viewerX} cy="378" r="4" fill="currentColor" />
+									</g>
+									<text x="351" y="307" text-anchor="end">Passerby</text>
+									<text x={viewerX + (offset < 0 ? -18 : 18)} y="369" text-anchor={offset < 0 ? 'end' : 'start'}>Viewer</text>
 								</svg>
 								<input
 									type="range" min="-100" max="100" step={prefersReducedMotion.current ? 100 : 2}
@@ -179,7 +231,6 @@
 			</div>
 			<figure class="primary-media">
 				<video
-					bind:this={recording}
 					src="/media/portfolio/void-a/void-a-primary-result.mp4"
 					poster="/media/portfolio/void-a/void-a-primary-poster.jpg"
 					aria-label="VOID-a installation and directional sound documentation"
@@ -374,20 +425,18 @@
 	.listening { margin-top: 8px; font-size: 14px; }
 	.listening button, summary { cursor: pointer; color: inherit; font: inherit; }
 	.listening button { padding: 0; border: 0; background: none; min-height: 44px; }
-	.listening > button { text-decoration: underline; text-underline-offset: 4px; }
 	details { border-top: 1px solid var(--page-rule); }
 	summary { line-height: 44px; }
 	.listening button:focus-visible, summary:focus-visible { outline: 2px solid; outline-offset: 3px; }
 	.schematic figcaption { margin: 0 0 14px; }
 	.plan { position: relative; }
 	.plan svg { width: 100%; display: block; fill: currentColor; font-size: 13px; }
-	.viewer-label { stroke: white; stroke-width: 4px; paint-order: stroke; }
 	/* Overlay the native range on the drawn rail, including the thumb's half-width at each end. */
 	.plan input {
 		position: absolute;
-		width: calc(73.333% + 20px);
-		left: calc(13.333% - 10px);
-		top: calc(90% - 22px);
+		width: calc(37.778% + 20px);
+		left: calc(31.111% - 10px);
+		top: calc(94.5% - 22px);
 		height: 44px;
 		margin: 0;
 		cursor: ew-resize;

@@ -1,9 +1,9 @@
 <script lang="ts">
 	const stages = [
-		{ id: '02', label: 'Midjourney · image integration', size: 1530, alt: 'Raised arms integrated with generated horns and a pale background' },
-		{ id: '03', label: 'Stable Diffusion · img2img', size: 1024, alt: 'Generated grey figure with red details and transformed facial features' },
-		{ id: '04', label: 'Composite / color stage', size: 1530, alt: 'Figure with a red heart over the head and outlined dark clothing' },
-		{ id: '05', label: 'Later transformation', size: 1024, alt: 'Later red creature-like transformation of the figure' }
+		{ id: '02', file: '02', pass: 'Pass 1 · Pre', label: 'Pass 1 · Midjourney composite', size: 1530, alt: 'Raised arms integrated with generated horns and a pale background' },
+		{ id: '03', file: '03', pass: 'Pass 1 · SD', label: 'Pass 1 · Stable Diffusion img2img', size: 1024, alt: 'Generated grey figure with red details and transformed facial features' },
+		{ id: '04', file: '04', pass: 'Pass 2 · Pre', label: 'Pass 2 · Graphic pre-composite (heart & outline)', size: 1530, alt: 'Figure with a red heart over the head and outlined dark clothing' },
+		{ id: '05', file: '05', pass: 'Pass 2 · SD', label: 'Pass 2 · Stable Diffusion img2img', size: 1024, alt: 'Later red creature-like transformation of the figure' }
 	];
 
 	let selected = $state(0);
@@ -67,15 +67,15 @@
 							{#each stages as item, i (item.id)}
 								<label>
 									<input type="radio" name="process-stage" value={i} bind:group={selected} aria-label={item.id + ' · ' + item.label} />
-									<img src="/media/portfolio/if-you-gaze/process-{item.id}.jpg" width={item.size} height={item.size} alt="" loading="lazy" />
-									<span>{item.id}</span>
+									<img src="/media/portfolio/if-you-gaze/process-{item.file}.jpg" width={item.size} height={item.size} alt="" loading="lazy" />
+									<span>{item.id} <small>{item.pass}</small></span>
 								</label>
 							{/each}
 						</div>
 					</fieldset>
 				</div>
 				<figure>
-					<img src="/media/portfolio/if-you-gaze/process-{stage.id}.jpg" alt={stage.alt} width={stage.size} height={stage.size} loading="lazy" />
+					<img src="/media/portfolio/if-you-gaze/process-{stage.file}.jpg" alt={stage.alt} width={stage.size} height={stage.size} loading="lazy" />
 					<figcaption aria-live="polite">{stage.id}　{stage.label}</figcaption>
 				</figure>
 			</div>
@@ -125,7 +125,8 @@
 	.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.3vw, 20px); }
 	label { position: relative; cursor: pointer; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 	label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-	label span { display: block; margin-top: 6px; padding-top: 4px; border-top: 1px solid #c9c8c1; }
+	label span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; margin-top: 6px; padding-top: 4px; border-top: 1px solid #c9c8c1; }
+	label small { font-size: 10.5px; font-weight: 400; color: var(--muted); letter-spacing: 0.01em; }
 	input:checked ~ span { color: var(--ink); font-weight: 600; border-color: currentColor; box-shadow: 0 -1px currentColor; }
 	input:focus-visible + img { outline: 2px solid var(--ink); outline-offset: 4px; }
 	.project-information { border-top: 1px solid #c9c8c1; padding: 29px 0 0; }

@@ -357,7 +357,7 @@
                     <div class="timeline-meta">
                         <span class="timecode">{formatTime(currentTime)}</span>
                         <span class="timeline-note" class:is-active={inDropWindow}>
-                            00:04–00:06 sound softens
+                            00:04–00:06 sight &amp; sound drop
                         </span>
                         <span class="timecode">{formatTime(duration)}</span>
                     </div>
@@ -369,7 +369,7 @@
             <div class="moment-cue" class:is-active={inDropWindow}>
                 <p class="moment-range">00:04–00:06</p>
                 <p class="moment-description">
-                    When someone crosses in front of the directional speaker, the sound momentarily softens.
+                    When someone crosses the work’s line of sight, both the on-screen form and directional sound briefly drop out.
                 </p>
             </div>
 
@@ -425,10 +425,10 @@
                     aria-label="Explore If you gaze"
                 >
                     <img
-                        src="/media/portfolio/if-you-gaze/process-01.jpg"
-                        alt="Filmed figure raising an arm against a green background"
-                        width="2040"
-                        height="1148"
+                        src="/media/portfolio/if-you-gaze/496626927_3520912781377923_7866999277964543427_n.jpg"
+                        alt="Horned bull-like form framing a raised arm in the If you gaze cover"
+                        width="480"
+                        height="384"
                         loading="lazy"
                     />
                 </a>
