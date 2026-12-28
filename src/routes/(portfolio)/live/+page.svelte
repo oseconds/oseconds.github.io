@@ -21,8 +21,8 @@
 <main class="section-page">
 	<header class="section-intro">
 		<div>
-			<p class="eyebrow">Performance &amp; VJ</p>
 			<h1>Live</h1>
+			<p class="subtitle">Performance &amp; VJ</p>
 		</div>
 		<p>VJ, realtime audiovisual, and performance work.</p>
 	</header>
@@ -92,32 +92,33 @@
 
 	.section-intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(260px, 450px);
-		gap: 32px;
+		grid-template-columns: max-content minmax(240px, 420px);
+		justify-content: start;
+		column-gap: clamp(32px, 5vw, 76px);
+		row-gap: 24px;
 		align-items: end;
-		margin-bottom: clamp(64px, 10vw, 136px);
+		margin-bottom: clamp(64px, 9vw, 120px);
 	}
 
-	.eyebrow {
-		margin: 0 0 18px;
+	.subtitle {
+		margin: 18px 0 0;
 		color: var(--page-muted);
-		font-size: 12px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: clamp(14px, 1.3vw, 17px);
+		line-height: 1.45;
 	}
 
 	.section-intro h1 {
 		margin: 0;
-		font-size: clamp(72px, 13vw, 172px);
+		font-size: clamp(64px, 11.5vw, 156px);
 		font-weight: 400;
 		letter-spacing: -0.048em;
 		line-height: 0.9;
 	}
 
 	.section-intro > p {
-		max-width: 38ch;
-		margin: 0 0 4px;
-		font-size: clamp(17px, 1.55vw, 20px);
+		max-width: 34ch;
+		margin: 0 0 2px;
+		font-size: clamp(16px, 1.5vw, 19px);
 		line-height: 1.55;
 		text-wrap: pretty;
 	}

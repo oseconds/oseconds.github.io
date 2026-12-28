@@ -17,8 +17,8 @@
 <main class="work-page">
 	<header class="work-intro">
 		<div>
-			<p class="eyebrow">Selected authored works</p>
 			<h1>Work</h1>
+			<p class="subtitle">Selected authored works</p>
 		</div>
 		<p>Installation, video, and physical systems.</p>
 	</header>
@@ -93,33 +93,35 @@
 
 	.work-intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(260px, 450px);
-		gap: 32px;
+		grid-template-columns: max-content minmax(240px, 420px);
+		justify-content: start;
+		column-gap: clamp(32px, 5vw, 76px);
+		row-gap: 24px;
 		align-items: end;
-		margin-bottom: clamp(88px, 13vw, 176px);
+		margin-bottom: clamp(72px, 10vw, 136px);
 	}
 
-	.eyebrow {
-		margin: 0 0 18px;
+	.subtitle {
+		margin: 18px 0 0;
 		color: var(--page-muted);
-		font-size: 12px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: clamp(14px, 1.3vw, 17px);
+		line-height: 1.45;
 	}
 
 	.work-intro h1 {
 		margin: 0;
-		font-size: clamp(72px, 13vw, 172px);
+		font-size: clamp(64px, 11.5vw, 156px);
 		font-weight: 400;
 		letter-spacing: -0.048em;
 		line-height: 0.9;
 	}
 
 	.work-intro > p {
-		max-width: 32ch;
-		margin: 0 0 4px;
-		font-size: clamp(17px, 1.65vw, 21px);
-		line-height: 1.5;
+		max-width: 34ch;
+		margin: 0 0 2px;
+		font-size: clamp(16px, 1.5vw, 19px);
+		line-height: 1.55;
+		text-wrap: pretty;
 	}
 
 	.work-list {
@@ -186,11 +188,12 @@
 	}
 
 	.work-copy p {
-		max-width: 32ch;
-		margin: 18px 0 0;
+		max-width: 44ch;
+		margin: 16px 0 0;
 		color: var(--page-muted);
 		font-size: 15px;
 		line-height: 1.55;
+		text-wrap: pretty;
 	}
 
 	.work-copy .work-description {

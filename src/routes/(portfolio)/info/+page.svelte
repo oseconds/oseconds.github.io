@@ -37,8 +37,15 @@
         <h1 id="identity-title">0seconds</h1>
 
         <div class="identity-statements">
-            <p>Artist working across sound, image, and moving media.</p>
-            <p>Developer working with AI and interactive systems.</p>
+            <p class="artist-statement">
+                Artist working across
+                <span>sound, image, and moving media.</span>
+            </p>
+
+            <p class="developer-statement">
+                Developer working with
+                <span>AI and interactive systems.</span>
+            </p>
         </div>
     </section>
     <div class="info-sections">
@@ -273,7 +280,7 @@
 <style>
     .info-page {
         --page-muted: #686761;
-        width: min(100% - 48px, 1440px);
+        width: min(100% - 48px, 1120px);
         margin-inline: auto;
         padding: clamp(40px, 7vw, 100px) 0 120px;
         color: #171715;
@@ -281,44 +288,62 @@
 
     .identity-hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(280px, 500px);
-        gap: clamp(28px, 6vw, 88px);
-        align-items: end;
+        grid-template-columns: auto minmax(280px, 1fr);
+        grid-template-areas:
+            "name artist"
+            "developer developer";
+        column-gap: clamp(28px, 4.2vw, 56px);
+        row-gap: clamp(20px, 2.6vw, 32px);
+        align-items: start;
     }
 
     .identity-hero h1 {
+        grid-area: name;
         margin: 0;
-        font-size: clamp(64px, 12vw, 156px);
+        font-size: clamp(64px, 10vw, 128px);
         font-weight: 400;
         letter-spacing: -0.048em;
         line-height: 0.9;
     }
 
     .identity-statements {
-        display: grid;
-        gap: 10px;
-        margin-bottom: 4px;
+        display: contents;
     }
 
     .identity-statements p {
         margin: 0;
-        max-width: 36ch;
-        font-size: clamp(17px, 1.55vw, 21px);
-        line-height: 1.5;
-        text-wrap: pretty;
+        color: #171715;
+        font-size: clamp(18px, 1.9vw, 24px);
+        line-height: 1.45;
+        letter-spacing: -0.015em;
+    }
+
+    .identity-statements span {
+        display: block;
+        padding-left: 1em;
+    }
+
+    .identity-statements .artist-statement {
+        grid-area: artist;
+        align-self: end;
+        padding-bottom: 0.14em;
+    }
+
+    .identity-statements .developer-statement {
+        grid-area: developer;
+        max-width: 440px;
+        margin-left: 16px;
     }
 
     .info-sections {
         display: grid;
-        gap: clamp(56px, 8vw, 96px);
-        margin-top: clamp(72px, 10vw, 136px);
-        padding-top: clamp(48px, 6vw, 72px);
-        border-top: 1px solid #c9c8c2;
+        gap: clamp(64px, 9vw, 112px);
+        margin-top: clamp(84px, 10vw, 132px);
     }
 
     .info-section {
         display: grid;
-        grid-template-columns: minmax(170px, 260px) minmax(0, 1fr);
+        grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
         column-gap: clamp(28px, 6vw, 88px);
         align-items: start;
     }
@@ -400,33 +425,45 @@
 
     @media (max-width: 800px) {
         .info-page {
-            width: min(100% - 32px, 1440px);
+            width: min(100% - 32px, 1120px);
             padding-top: 44px;
         }
 
         .identity-hero {
             grid-template-columns: minmax(0, 1fr);
-            gap: 24px;
+            grid-template-areas:
+                "name"
+                "artist"
+                "developer";
+            gap: 20px;
         }
 
         .identity-hero h1 {
             font-size: clamp(56px, 17vw, 96px);
-        }
-
-        .identity-statements {
-            margin-bottom: 0;
-            gap: 10px;
+            margin-bottom: 6px;
         }
 
         .identity-statements p {
-            max-width: 44ch;
-            font-size: clamp(16px, 4.5vw, 19px);
+            max-width: 360px;
+            font-size: clamp(17px, 4.6vw, 21px);
+        }
+
+        .identity-statements .artist-statement {
+            align-self: start;
+            padding-bottom: 0;
+        }
+
+        .identity-statements .developer-statement {
+            margin-left: 0;
+        }
+
+        .identity-statements span {
+            padding-left: 0.9em;
         }
 
         .info-sections {
-            gap: 52px;
-            margin-top: 64px;
-            padding-top: 40px;
+            gap: 56px;
+            margin-top: 68px;
         }
 
         .info-section {

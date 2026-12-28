@@ -94,7 +94,7 @@
 	.result figure { width: min(100%, 720px); }
 	.project-information { margin-top: 84px; border-top: 1px solid #c9c8c1; padding-top: 28px; }
 	.project-information h2 { margin: 0 0 20px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.035em; line-height: 1.15; }
-	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(200px, 300px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
+	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(240px, 340px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
 	.project-facts p { margin: 0; }
 	.project-note { color: var(--muted); }
 	.project-nav { margin-top: clamp(56px, 6.5vw, 84px); padding-top: 24px; border-top: 1px solid #c9c8c1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; font-size: 14px; }

@@ -258,7 +258,7 @@
     }
 
     .introduction-copy {
-        max-width: 44ch;
+        max-width: 48ch;
         margin: 0 0 2px;
         font-size: clamp(16px, 1.45vw, 19px);
         line-height: 1.6;
@@ -355,7 +355,7 @@
     }
 
     .entry-context {
-        max-width: 40ch;
+        max-width: 46ch;
         margin: 14px 0 0;
         color: #3f3f3b;
         font-size: 16px;
