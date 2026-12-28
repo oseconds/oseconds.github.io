@@ -324,6 +324,7 @@
     .entry-index {
         margin: 0 0 clamp(24px, 3vw, 44px);
         color: var(--page-muted);
+        font-family: var(--font-mono);
         font-size: 12px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -348,6 +349,7 @@
     .entry-heading time {
         flex-shrink: 0;
         color: var(--page-muted);
+        font-family: var(--font-mono);
         font-size: 13px;
     }
 
@@ -460,7 +462,8 @@
 
     .index-section {
         color: var(--page-muted);
-        font-size: 12px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
     }

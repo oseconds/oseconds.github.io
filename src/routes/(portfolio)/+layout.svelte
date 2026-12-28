@@ -41,7 +41,7 @@
 		flex-direction: column;
 		background: #fff;
 		color: #171715;
-		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		font-family: var(--font-sans);
 	}
 
 	.portfolio-main {
@@ -53,7 +53,7 @@
 		margin-inline: auto;
 		padding-block: 16px;
 		color: #171715;
-		font: 1rem/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		font: 1rem/1.4 var(--font-sans);
 	}
 
 	.portfolio-header nav {

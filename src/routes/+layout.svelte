@@ -14,6 +14,11 @@
 {@render children()}
 
 <style>
+	:global(:root) {
+		--font-sans: 'Geist', 'Hahmlet', 'Noto Serif KR', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	}
+
 	:global(body) {
 		margin: 0;
 	}

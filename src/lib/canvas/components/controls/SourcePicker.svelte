@@ -317,8 +317,9 @@
         border-radius: 999px;
         background: rgba(10, 10, 10, 0.72);
         color: rgba(255, 255, 255, 0.85);
+        font-family: var(--font-mono);
         font-size: 9px;
-        font-weight: 600;
+        font-weight: 500;
         letter-spacing: 0.06em;
         backdrop-filter: blur(4px);
     }
@@ -348,6 +349,7 @@
         gap: 4px;
         margin-top: 4px;
         color: rgba(255, 255, 255, 0.7);
+        font-family: var(--font-mono);
         font-size: 10px;
         white-space: nowrap;
     }

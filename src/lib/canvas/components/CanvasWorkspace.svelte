@@ -151,7 +151,7 @@
         display: grid;
         grid-template-rows: 48px minmax(0, 1fr);
 
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-family: var(--font-sans);
         background: #0a0a0a;
         color: white;
         overflow: hidden;

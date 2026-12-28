@@ -98,7 +98,7 @@
 </main>
 
 <style>
-	.project { --ink: #191916; --muted: #686761; color: var(--ink); width: min(100% - 64px, 1320px); margin: 0 auto; padding: 28px 0 116px; font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+	.project { --ink: #191916; --muted: #686761; color: var(--ink); width: min(100% - 64px, 1320px); margin: 0 auto; padding: 28px 0 116px; font: 16px/1.55 var(--font-sans); }
 	figure { margin: 0; }
 	img, video { display: block; width: 100%; height: auto; }
 	figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; letter-spacing: .015em; }

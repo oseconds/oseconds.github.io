@@ -26,12 +26,13 @@
 		width: min(100% - 48px, 1120px);
 		margin-inline: auto;
 		padding: clamp(64px, 12vw, 144px) 0;
-		font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		font: 16px/1.5 var(--font-sans);
 	}
 
 	.status {
 		margin: 0 0 16px;
 		color: #686761;
+		font-family: var(--font-mono);
 		font-size: 13px;
 		letter-spacing: 0.06em;
 		font-variant-numeric: tabular-nums;

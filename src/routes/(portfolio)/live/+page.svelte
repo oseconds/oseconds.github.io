@@ -101,7 +101,8 @@
 	.eyebrow {
 		margin: 0 0 18px;
 		color: var(--page-muted);
-		font-size: 13px;
+		font-family: var(--font-mono);
+		font-size: 12px;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 	}

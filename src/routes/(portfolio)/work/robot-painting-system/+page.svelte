@@ -71,7 +71,7 @@
 </main>
 
 <style>
-	.project { --ink: #181815; --muted: #74736d; color: var(--ink); width: min(100% - 64px, 1080px); margin: 0 auto; padding: 48px 0 112px; font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+	.project { --ink: #181815; --muted: #74736d; color: var(--ink); width: min(100% - 64px, 1080px); margin: 0 auto; padding: 48px 0 112px; font: 16px/1.55 var(--font-sans); }
 	figure { margin: 0; min-width: 0; }
 	img { display: block; width: 100%; height: auto; }
 	figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; letter-spacing: .015em; }

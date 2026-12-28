@@ -593,6 +593,7 @@
 
     .volume-value {
         color: #b5b5b5;
+        font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
     }
 

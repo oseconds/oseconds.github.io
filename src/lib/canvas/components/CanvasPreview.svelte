@@ -700,6 +700,7 @@
 		margin-top: -2px;
 		padding: 0 2px;
 		color: rgba(255, 255, 255, 0.68);
+		font-family: var(--font-mono);
 		font-size: 10px;
 		font-variant-numeric: tabular-nums;
 	}
@@ -1008,6 +1009,7 @@
 
 	.volume-pct {
 		color: rgba(255, 255, 255, 0.72);
+		font-family: var(--font-mono);
 		font-size: 9px;
 		line-height: 1;
 		font-variant-numeric: tabular-nums;

@@ -381,7 +381,8 @@
 
     .year {
         color: var(--page-muted);
-        font-size: 13px;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
         font-variant-numeric: tabular-nums;
         line-height: 1.55;
     }
