@@ -46,7 +46,7 @@
 				</li>
 				<li>
 					<h3><span>03</span> The trace</h3>
-					<img src="/media/portfolio/robot-painting-system/image4.jpg" alt="Overlapping trails of paint around the ball in the opening painting" width="1416" height="1374" loading="lazy" />
+					<img src="/media/portfolio/robot-painting-system/image16.jpg" alt="The robotic arm beside the paint-covered ball and pools of blue and red paint" width="1600" height="1200" loading="lazy" />
 					<p>As the canvas turns, the ball lays one trail of paint across another.</p>
 				</li>
 			</ol>
@@ -57,7 +57,6 @@
 			<div class="project-facts">
 				<p>2022<br />Robotic Painting / Physical Computing</p>
 				<p>Arduino · Servo motors · Potentiometer dummy arm</p>
-				<p class="project-note">Note: Portfolio working title</p>
 			</div>
 		</section>
 
@@ -90,9 +89,8 @@
 	li a { display: inline-block; font-size: 14px; margin-top: 12px; }
 	.project-information { margin-top: 84px; border-top: 1px solid #c9c8c1; padding-top: 28px; }
 	.project-information h2 { margin: 0 0 20px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.035em; line-height: 1.15; }
-	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(240px, 340px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
+	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(240px, 340px); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
 	.project-facts p { margin: 0; }
-	.project-note { color: var(--muted); }
 	.project-nav { margin-top: clamp(56px, 6.5vw, 84px); padding-top: 24px; border-top: 1px solid #c9c8c1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; font-size: 14px; }
 	.project-nav a { text-decoration: none; }
 	.project-nav a:hover { text-decoration: underline; }

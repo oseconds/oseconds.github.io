@@ -278,10 +278,6 @@
 
 					<div class="overlay">
 						<div class="title">
-							{#if demoBadge}
-								<span class="title-candidate">{demoBadge}</span>
-								<span>·</span>
-							{/if}
 							<span>{video.title}</span>
 						</div>
 
@@ -297,7 +293,7 @@
 							{:else if soldIdSet.has(video.id) && video.artist}
 								<span>·</span>
 								<span class="meta-label">{video.artist}</span>
-							{:else if video.tags[0]}
+							{:else if !demoBadge && video.tags[0]}
 								<span>·</span>
 								<span class="meta-label">{video.tags[0]}</span>
 							{/if}
@@ -597,14 +593,6 @@
     .title > span:last-child {
         overflow: hidden;
         text-overflow: ellipsis;
-    }
-
-    .title-candidate {
-        flex: 0 0 auto;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-variant-numeric: tabular-nums;
-        color: rgba(255, 255, 255, 0.85);
     }
 
     .meta {

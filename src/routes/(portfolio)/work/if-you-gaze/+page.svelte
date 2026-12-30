@@ -32,7 +32,7 @@
 				<p class="eyebrow">2022 <span>·</span> Video / Generative Imagery / Sound</p>
 				<h1>If you<br /><em>gaze</em></h1>
 				<p class="intro">A figure changes shape between filmed movement and generated imagery, held together through animation and sound.</p>
-				<p class="inspiration">The 2022 process post names Picasso’s Minotaur series as an inspiration.</p>
+				<p class="inspiration">Inspired by Picasso’s Minotaur series.</p>
 			</div>
 			<figure class="player">
 				<YouTubeFacade id="1QaB-1zvylU" title="If you gaze — 0seconds" aspectRatio="5 / 4" eager />
@@ -79,10 +79,6 @@
 			<div class="project-facts">
 				<p>2022<br />Video / Generative Imagery / Sound</p>
 				<p>Runway · Midjourney · Stable Diffusion</p>
-				<p class="archive-notes">
-					Video · YouTube (2022)<br />
-					Process · Archived screenshots from 2022
-				</p>
 			</div>
 		</section>
 
@@ -123,9 +119,8 @@
 	input:focus-visible + img { outline: 2px solid var(--ink); outline-offset: 4px; }
 	.project-information { border-top: 1px solid #c9c8c1; padding: 29px 0 0; }
 	.project-information h2 { margin: 0 0 22px; font-size: clamp(20px, 2vw, 26px); font-weight: 450; letter-spacing: -.03em; line-height: 1.15; }
-	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(200px, 280px) minmax(0, 1fr); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
+	.project-facts { display: grid; grid-template-columns: minmax(200px, 260px) minmax(200px, 280px); gap: 16px 48px; font-size: 13px; line-height: 1.6; }
 	.project-facts p { margin: 0; }
-	.archive-notes { color: var(--muted); }
 	.project-nav { margin-top: clamp(56px, 6.5vw, 84px); padding-top: 24px; border-top: 1px solid #c9c8c1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; font-size: 14px; }
 	.project-nav a { text-decoration: none; }
 	.project-nav a:hover { text-decoration: underline; }

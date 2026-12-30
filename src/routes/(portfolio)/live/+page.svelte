@@ -36,7 +36,7 @@
 			index: '02',
 			title: 'Seoul Community Radio × MASIO Vol.1',
 			venueYear: 'Seoul Community Radio',
-			role: 'Realtime audio-reactive visuals across five DJ sets',
+			role: 'Realtime audio-reactive visuals',
 			sets: [
 				{
 					id: 'weissen',
@@ -179,7 +179,6 @@
 			<h1>Live</h1>
 			<p class="subtitle">Performance &amp; VJ</p>
 		</div>
-		<p>VJ, realtime audiovisual, and performance work.</p>
 	</header>
 
 	<div class="live-layout">
@@ -196,8 +195,10 @@
 					<div class="stage-title-group">
 						<h2>{activePerf.title}</h2>
 						<p class="stage-meta">
-							<span>{activePerf.venueYear}</span>
-							<span class="meta-sep" aria-hidden="true">·</span>
+							{#if !activePerf.title.includes(activePerf.venueYear)}
+								<span>{activePerf.venueYear}</span>
+								<span class="meta-sep" aria-hidden="true">·</span>
+							{/if}
 							<span>{activeRoleText}</span>
 						</p>
 					</div>
@@ -257,7 +258,7 @@
 							<span class="programme-copy">
 								<span class="programme-title">{perf.title}</span>
 								<span class="programme-meta">
-									{perf.role} · {perf.venueYear}
+									{perf.role}{#if !perf.title.includes(perf.venueYear)} · {perf.venueYear}{/if}
 								</span>
 							</span>
 							{#if perf.sets}
@@ -303,14 +304,6 @@
 		font-weight: 400;
 		letter-spacing: -0.048em;
 		line-height: 0.9;
-	}
-
-	.section-intro > p {
-		max-width: 34ch;
-		margin: 0 0 2px;
-		font-size: clamp(16px, 1.5vw, 19px);
-		line-height: 1.55;
-		text-wrap: pretty;
 	}
 
 	.live-layout {

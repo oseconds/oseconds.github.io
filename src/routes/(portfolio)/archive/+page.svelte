@@ -57,7 +57,7 @@
 			id: 'chen-lingchi',
 			index: '06',
 			ytId: 'fTWsoZmrpQs',
-			title: '능지: 기록 사진의 전율 — Audio by 0seconds',
+			title: '능지: 기록 사진의 전율',
 			iframeTitle: '능지: 기록 사진의 전율 — Audio by 0seconds',
 			note: 'CHEN Chieh-Jen, Lingchi – Echoes of a Historical Photograph (2002). Audio reinterpretation.',
 			creditBadge: 'Audio by 0seconds'
@@ -66,7 +66,7 @@
 			id: 'chen-factory',
 			index: '07',
 			ytId: '2uw4sORf6NU',
-			title: '공장 (Factory) — Audio by 0seconds',
+			title: '공장 (Factory)',
 			iframeTitle: '공장 (Factory) — Audio by 0seconds',
 			note: 'CHEN Chieh-Jen, Factory (2003). Audio reinterpretation.',
 			creditBadge: 'Audio by 0seconds'
@@ -75,7 +75,7 @@
 			id: 'chen-twelve-karmas',
 			index: '08',
 			ytId: 'kfEp-Rboyt0',
-			title: '12연기(緣起)에 대한 노트 — Audio by 0seconds',
+			title: '12연기(緣起)에 대한 노트',
 			iframeTitle: '12연기(緣起)에 대한 노트 — Audio by 0seconds',
 			note: 'CHEN Chieh-Jen, Notes on the Twelve Karmas (1999-2000, re-edited 2018). Audio reinterpretation.',
 			creditBadge: 'Audio by 0seconds'
