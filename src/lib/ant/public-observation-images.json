@@ -1,0 +1,27 @@
+{
+  "silk-early": {
+    "src": "/media/ant/organic-silk-early.webp",
+    "width": 960,
+    "height": 576
+  },
+  "silk-late": {
+    "src": "/media/ant/organic-silk-late.webp",
+    "width": 960,
+    "height": 576
+  },
+  "section-early": {
+    "src": "/media/ant/organic-section-early.webp",
+    "width": 1100,
+    "height": 660
+  },
+  "section-late": {
+    "src": "/media/ant/organic-section-late.webp",
+    "width": 1100,
+    "height": 660
+  },
+  "hanji-ink": {
+    "src": "/media/ant/organic-hanji-ink.webp",
+    "width": 1100,
+    "height": 660
+  }
+}

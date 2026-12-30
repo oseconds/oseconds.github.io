@@ -1,0 +1,74 @@
+{
+  "media": {
+    "early": {
+      "poster": "/media/ant/early.webp",
+      "small": "/media/ant/early-small.webp",
+      "plate": "/media/ant/early-plate.webp",
+      "video": "/media/ant/early.webm",
+      "width": 1280,
+      "height": 960
+    },
+    "silk": {
+      "poster": "/media/ant/silk.webp",
+      "small": "/media/ant/silk-small.webp",
+      "plate": "/media/ant/silk-plate.webp",
+      "video": "/media/ant/silk.mp4",
+      "width": 960,
+      "height": 576
+    },
+    "loam": {
+      "poster": "/media/ant/loam.webp",
+      "small": "/media/ant/loam-small.webp",
+      "plate": "/media/ant/loam-plate.webp",
+      "video": "/media/ant/loam.mp4",
+      "width": 1200,
+      "height": 720
+    },
+    "section": {
+      "poster": "/media/ant/section.webp",
+      "small": "/media/ant/section.webp",
+      "plate": "/media/ant/section-plate.webp",
+      "video": "/media/ant/section.mp4",
+      "width": 1200,
+      "height": 720
+    },
+    "understory": {
+      "poster": "/media/ant/understory.webp",
+      "small": "/media/ant/understory.webp",
+      "plate": "/media/ant/understory-plate.webp",
+      "video": ""
+    },
+    "hanji": {
+      "poster": "/media/ant/hanji.webp",
+      "small": "/media/ant/hanji-small.webp",
+      "plate": "/media/ant/hanji-plate.webp",
+      "video": "/media/ant/hanji.mp4",
+      "width": 1440,
+      "height": 864
+    },
+    "verso": {
+      "poster": "/media/ant/verso.webp",
+      "small": "/media/ant/verso.webp",
+      "plate": "/media/ant/verso-plate.webp",
+      "video": "/media/ant/verso.mp4",
+      "width": 900,
+      "height": 1600
+    },
+    "afterimage": {
+      "poster": "/media/ant/afterimage.webp",
+      "small": "/media/ant/afterimage-small.webp",
+      "plate": "/media/ant/afterimage-plate.webp",
+      "video": "/media/ant/afterimage.mp4",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "worlds": [
+    "silk",
+    "loam",
+    "section",
+    "understory",
+    "aftersoil",
+    "verso"
+  ]
+}

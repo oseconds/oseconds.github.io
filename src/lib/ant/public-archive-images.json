@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "src": "/media/ant/burrow-raw.webp",
+    "width": 800,
+    "height": 538
+  },
+  "petal": {
+    "src": "/media/ant/burrow-petal.webp",
+    "width": 800,
+    "height": 480
+  },
+  "living": {
+    "src": "/media/ant/burrow-living.webp",
+    "width": 800,
+    "height": 450
+  },
+  "object": {
+    "src": "/media/ant/burrow-object.webp",
+    "width": 800,
+    "height": 450
+  },
+  "ecdysis": {
+    "src": "/media/ant/burrow-ecdysis.webp",
+    "width": 800,
+    "height": 450
+  }
+}

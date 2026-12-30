@@ -1,0 +1,122 @@
+{
+  "negative": {
+    "src": "/media/ant/study-negative.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "interbody41": {
+    "src": "/media/ant/study-interbody41.webp",
+    "width": 960,
+    "height": 540
+  },
+  "interbody68": {
+    "src": "/media/ant/study-interbody68.webp",
+    "width": 960,
+    "height": 540
+  },
+  "interleaf": {
+    "src": "/media/ant/study-interleaf.webp",
+    "width": 960,
+    "height": 576
+  },
+  "grain": {
+    "src": "/media/ant/study-grain.webp",
+    "width": 960,
+    "height": 576
+  },
+  "rooms": {
+    "src": "/media/ant/study-rooms.webp",
+    "width": 1152,
+    "height": 768
+  },
+  "hollow": {
+    "src": "/media/ant/study-hollow.webp",
+    "width": 1200,
+    "height": 800
+  },
+  "rubbing": {
+    "src": "/media/ant/study-rubbing.webp",
+    "width": 1200,
+    "height": 880
+  },
+  "transmission": {
+    "src": "/media/ant/study-transmission.webp",
+    "width": 1200,
+    "height": 880
+  },
+  "work-of-time": {
+    "src": "/media/ant/study-work-of-time.webp",
+    "width": 1200,
+    "height": 880
+  },
+  "morphology": {
+    "src": "/media/ant/study-morphology.webp",
+    "width": 1280,
+    "height": 1006
+  },
+  "minimum": {
+    "src": "/media/ant/study-minimum.webp",
+    "width": 840,
+    "height": 1248
+  },
+  "feelers": {
+    "src": "/media/ant/study-feelers.webp",
+    "width": 880,
+    "height": 1320
+  },
+  "undertow": {
+    "src": "/media/ant/study-undertow.webp",
+    "width": 1280,
+    "height": 800
+  },
+  "undertow-absence": {
+    "src": "/media/ant/study-undertow-absence.webp",
+    "width": 1280,
+    "height": 800
+  },
+  "undertow-return": {
+    "src": "/media/ant/study-undertow-return.webp",
+    "width": 1280,
+    "height": 800
+  },
+  "seep-60": {
+    "src": "/media/ant/study-seep-60.webp",
+    "width": 1180,
+    "height": 708
+  },
+  "seep-300": {
+    "src": "/media/ant/study-seep-300.webp",
+    "width": 1180,
+    "height": 708
+  },
+  "suture-60": {
+    "src": "/media/ant/study-suture-60.webp",
+    "width": 1138,
+    "height": 682
+  },
+  "suture-300": {
+    "src": "/media/ant/study-suture-300.webp",
+    "width": 1138,
+    "height": 682
+  },
+  "ink-pool-crossing": {
+    "src": "/media/ant/study-ink-pool-crossing.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "ink-pool-marbling": {
+    "src": "/media/ant/study-ink-pool-marbling.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "ink-pool-fibre": {
+    "src": "/media/ant/study-ink-pool-fibre.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "ink-pool-wide": {
+    "src": "/media/ant/study-ink-pool-wide.webp",
+    "width": 1280,
+    "height": 720
+  }
+}

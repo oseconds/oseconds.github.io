@@ -243,6 +243,7 @@
             <p class="artist-line">
                 Seoul-based new media artist working across visuals, sound, realtime systems, and interactive media.
             </p>
+            <a class="ant-context-link ant-context-link--mobile" href="/ant" data-sveltekit-preload-data="off" data-sveltekit-preload-code="off">Ongoing research · ANT <span aria-hidden="true">→</span></a>
             <div class="work-plaque">
                 <p class="plaque-title">
                     VOID-a <span class="plaque-ko" lang="ko">보이다</span> <span class="plaque-sep" aria-hidden="true">·</span> <time datetime="2023">2023</time>
@@ -368,6 +369,28 @@
             <a class="stage-work-link" href="/work/void-a">
                 Explore VOID-a <span aria-hidden="true">→</span>
             </a>
+            <a class="ant-context-link ant-context-link--desktop" href="/ant" data-sveltekit-preload-data="off" data-sveltekit-preload-code="off">Ongoing research · ANT <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+
+    <section class="ant-feature" aria-labelledby="ant-feature-title">
+        <figure class="ant-feature-primary">
+            <a href="/ant" data-sveltekit-preload-data="off" data-sveltekit-preload-code="off" aria-label="Explore the ANT atlas">
+                <img src="/media/ant/hanji.webp" width="1280" height="768" loading="lazy" decoding="async" alt="An amber flower, root traces and small ant bodies on pale paper in Hanji" />
+            </a>
+            <figcaption>Hanji / Aftersoil · 2026</figcaption>
+        </figure>
+        <div class="ant-feature-editorial">
+            <p class="ant-feature-meta">2023– · Ongoing artistic research</p>
+            <h2 id="ant-feature-title">ANT</h2>
+            <p class="ant-feature-statement">Repeated ant routes become material, and material becomes sound again.</p>
+            <a class="project-link" href="/ant" data-sveltekit-preload-data="off" data-sveltekit-preload-code="off">Explore the atlas <span aria-hidden="true">→</span></a>
+            <figure class="ant-feature-secondary">
+                <a href="/ant/studies#study-ink-pool" data-sveltekit-preload-data="off" data-sveltekit-preload-code="off" aria-label="Explore the Ink Pool material study">
+                    <img src="/media/ant/study-ink-pool-crossing.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An ant near branching blue and ochre pigment on paper in Ink Pool" />
+                </a>
+                <figcaption>Ink Pool · material study, 2026</figcaption>
+            </figure>
         </div>
     </section>
 
@@ -853,6 +876,48 @@
         text-decoration-color: currentColor;
     }
 
+    .ant-context-link {
+        display: block;
+        width: fit-content;
+        margin-top: 13px;
+        color: var(--page-muted);
+        font-size: 14px;
+        text-underline-offset: 4px;
+    }
+
+    .ant-context-link--mobile { display: none; }
+
+    .ant-feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(28px, 5vw, 72px);
+        margin-top: clamp(88px, 10vw, 140px);
+    }
+
+    .ant-feature figure { margin: 0; }
+    .ant-feature figure a { display: block; }
+    .ant-feature img { display: block; width: 100%; height: auto; }
+    .ant-feature figcaption, .ant-feature-meta {
+        margin-top: 9px;
+        color: var(--page-muted);
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .ant-feature-editorial { padding-top: 2px; }
+    .ant-feature-editorial .ant-feature-meta { margin-top: 0; }
+    .ant-feature h2 {
+        margin: 8px 0 13px;
+        font-size: clamp(36px, 5vw, 76px);
+        font-weight: 400;
+        line-height: .95;
+        letter-spacing: -.06em;
+    }
+    .ant-feature-statement { max-width: 30ch; margin: 0 0 16px; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.35; }
+    .ant-feature-secondary { max-width: 360px; margin-top: 34px !important; }
+    .ant-feature a:focus-visible, .ant-context-link:focus-visible { outline: 2px solid var(--page-ink); outline-offset: 4px; }
+
     /* Section 2: More work pair */
     .more-work {
         margin-top: clamp(96px, 12vw, 164px);
@@ -1074,6 +1139,13 @@
         .playback-actions {
             margin-top: 20px;
         }
+
+        .ant-context-link--mobile { display: block; }
+        .ant-context-link--desktop { display: none; }
+        .ant-feature { grid-template-columns: minmax(0, 1fr); gap: 21px; margin-top: 88px; }
+        .ant-feature-editorial { display: flex; flex-direction: column; align-items: flex-start; }
+        .ant-feature h2 { font-size: clamp(38px, 12vw, 58px); }
+        .ant-feature-secondary { max-width: 260px; margin-top: 26px !important; }
 
         .more-work {
             margin-top: 88px;

@@ -1,0 +1,2 @@
+<script lang="ts">import ArchivePage from '$lib/ant/ArchivePage.svelte';</script>
+<ArchivePage id="fracture-sintering" title="Fracture–sintering" subtitle="What remains when the drive stops?" note="An independent AIS Neon material experiment archived on 1 December. The archived source was replayed on 30 December; these viewing copies record that replay, not historical screenshots or an adopted production branch." back="neon-history"/>

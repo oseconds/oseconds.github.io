@@ -1,0 +1,2 @@
+<script lang="ts">import {medium} from './media'; import {work} from './works'; let {id,small=false,eager=false,cls=''}:{id:string;small?:boolean;eager?:boolean;cls?:string}=$props();const m=$derived(medium(id)),w=$derived(work(id));</script>
+{#if m}<img class={'visual '+cls} src={small?m.small:m.poster} alt={w.alt} width={m.width} height={m.height} loading={eager?'eager':'lazy'} decoding="async"/>{:else}<div class="placeholder">Observation reserved · {w.title}</div>{/if}

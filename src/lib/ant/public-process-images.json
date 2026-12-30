@@ -1,0 +1,297 @@
+{
+  "gait": {
+    "src": "/media/ant/process-gait.webp",
+    "width": 640,
+    "height": 640
+  },
+  "articulation": {
+    "src": "/media/ant/process-articulation.webp",
+    "width": 1400,
+    "height": 1868
+  },
+  "prebirth": {
+    "src": "/media/ant/process-prebirth.webp",
+    "width": 1400,
+    "height": 982,
+    "canvas": {
+      "src": "/media/ant/process-prebirth-canvas.webp",
+      "width": 640,
+      "height": 650
+    }
+  },
+  "first-birth": {
+    "src": "/media/ant/process-first-birth.webp",
+    "width": 1400,
+    "height": 982,
+    "canvas": {
+      "src": "/media/ant/process-first-birth-canvas.webp",
+      "width": 640,
+      "height": 650
+    }
+  },
+  "plate-180": {
+    "src": "/media/ant/process-plate-180.webp",
+    "width": 1400,
+    "height": 982,
+    "canvas": {
+      "src": "/media/ant/process-plate-180-canvas.webp",
+      "width": 640,
+      "height": 650
+    }
+  },
+  "plate-600": {
+    "src": "/media/ant/process-plate-600.webp",
+    "width": 1400,
+    "height": 982,
+    "canvas": {
+      "src": "/media/ant/process-plate-600-canvas.webp",
+      "width": 640,
+      "height": 650
+    }
+  },
+  "strata": {
+    "src": "/media/ant/process-strata.webp",
+    "width": 1280,
+    "height": 1010,
+    "canvas": {
+      "src": "/media/ant/process-strata-canvas.webp",
+      "width": 640,
+      "height": 650
+    }
+  },
+  "local-z": {
+    "src": "/media/ant/process-local-z.webp",
+    "width": 1200,
+    "height": 900
+  },
+  "founder": {
+    "src": "/media/ant/process-founder.webp",
+    "width": 1100,
+    "height": 1280
+  },
+  "plate-sonic": {
+    "src": "/media/ant/process-plate-sonic.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "reader": {
+    "src": "/media/ant/process-reader.webp",
+    "width": 1400,
+    "height": 934,
+    "canvas": {
+      "src": "/media/ant/process-reader-canvas.webp",
+      "width": 640,
+      "height": 650
+    }
+  },
+  "flow-isotropic": {
+    "src": "/media/ant/process-flow-isotropic.webp",
+    "width": 752,
+    "height": 824
+  },
+  "flow-outgoing": {
+    "src": "/media/ant/process-flow-outgoing.webp",
+    "width": 752,
+    "height": 824
+  },
+  "body-alternatives": {
+    "src": "/media/ant/process-body-alternatives.webp",
+    "width": 1259,
+    "height": 2068
+  },
+  "compact-x": {
+    "src": "/media/ant/process-compact-x.webp",
+    "width": 1400,
+    "height": 534
+  },
+  "wet-film": {
+    "src": "/media/ant/process-wet-film.webp",
+    "width": 1400,
+    "height": 840
+  },
+  "sketch-start": {
+    "src": "/media/ant/process-sketch-start.webp",
+    "width": 1200,
+    "height": 520
+  },
+  "sketch-end": {
+    "src": "/media/ant/process-sketch-end.webp",
+    "width": 1200,
+    "height": 520
+  },
+  "sketch-quiet": {
+    "src": "/media/ant/process-sketch-quiet.webp",
+    "width": 1200,
+    "height": 520
+  },
+  "hydrogen-crust-early": {
+    "src": "/media/ant/process-hydrogen-crust-early.webp",
+    "width": 480,
+    "height": 482
+  },
+  "hydrogen-crust": {
+    "src": "/media/ant/process-hydrogen-crust.webp",
+    "width": 480,
+    "height": 482
+  },
+  "hydrogen-tectonic": {
+    "src": "/media/ant/process-hydrogen-tectonic.webp",
+    "width": 480,
+    "height": 482
+  },
+  "hydrogen-cleavage": {
+    "src": "/media/ant/process-hydrogen-cleavage.webp",
+    "width": 480,
+    "height": 482
+  },
+  "second-ear": {
+    "src": "/media/ant/process-second-ear.webp",
+    "width": 1150,
+    "height": 960
+  },
+  "loam-lineage": {
+    "src": "/media/ant/process-loam-lineage.webp",
+    "width": 1380,
+    "height": 1932
+  },
+  "hanji-generations": {
+    "src": "/media/ant/process-hanji-generations.webp",
+    "width": 1186,
+    "height": 416
+  },
+  "hanji-fork": {
+    "src": "/media/ant/process-hanji-fork.webp",
+    "width": 1080,
+    "height": 960
+  },
+  "verso-away": {
+    "src": "/media/ant/process-verso-away.webp",
+    "width": 1104,
+    "height": 330
+  },
+  "verso-across": {
+    "src": "/media/ant/process-verso-across.webp",
+    "width": 1200,
+    "height": 720
+  },
+  "verso-plates": {
+    "src": "/media/ant/process-verso-plates.webp",
+    "width": 1068,
+    "height": 666
+  },
+  "afterimage-paper": {
+    "src": "/media/ant/process-afterimage-paper.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "afterimage-silver": {
+    "src": "/media/ant/process-afterimage-silver.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "afterimage-borrowed": {
+    "src": "/media/ant/process-afterimage-borrowed.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "loam-twins": {
+    "src": "/media/ant/process-loam-twins.webp",
+    "width": 1200,
+    "height": 720
+  },
+  "section-four": {
+    "src": "/media/ant/process-section-four.webp",
+    "width": 1200,
+    "height": 720
+  },
+  "understory-pair-before": {
+    "src": "/media/ant/process-understory-pair-before.webp",
+    "width": 720,
+    "height": 868
+  },
+  "understory-pair-after": {
+    "src": "/media/ant/process-understory-pair-after.webp",
+    "width": 720,
+    "height": 868
+  },
+  "understory-seed": {
+    "src": "/media/ant/process-understory-seed.webp",
+    "width": 1200,
+    "height": 720
+  },
+  "neon-replay-first": {
+    "src": "/media/ant/process-neon-replay-first.webp",
+    "width": 760,
+    "height": 760
+  },
+  "neon-replay-stop": {
+    "src": "/media/ant/process-neon-replay-stop.webp",
+    "width": 760,
+    "height": 760
+  },
+  "neon-replay-residue": {
+    "src": "/media/ant/process-neon-replay-residue.webp",
+    "width": 760,
+    "height": 760
+  },
+  "push-dot": {
+    "src": "/media/ant/process-push-dot.webp",
+    "width": 960,
+    "height": 620
+  },
+  "push-body": {
+    "src": "/media/ant/process-push-body.webp",
+    "width": 960,
+    "height": 620
+  },
+  "ant2023-clones": {
+    "src": "/media/ant/process-ant2023-clones.webp",
+    "width": 522,
+    "height": 496
+  },
+  "ant2023-boundary": {
+    "src": "/media/ant/process-ant2023-boundary.webp",
+    "width": 654,
+    "height": 520
+  },
+  "ant2023-final": {
+    "src": "/media/ant/process-ant2023-final.webp",
+    "width": 700,
+    "height": 400
+  },
+  "studio-nacre": {
+    "src": "/media/ant/process-studio-nacre.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "studio-marl": {
+    "src": "/media/ant/process-studio-marl.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "studio-matrix": {
+    "src": "/media/ant/process-studio-matrix.webp",
+    "width": 1400,
+    "height": 1782
+  },
+  "studio-saltbridge": {
+    "src": "/media/ant/process-studio-saltbridge.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "studio-object2": {
+    "src": "/media/ant/process-studio-object2.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "contact-growth": {
+    "src": "/media/ant/process-contact-growth.webp",
+    "width": 1280,
+    "height": 1010,
+    "canvas": {
+      "src": "/media/ant/process-contact-growth-canvas.webp",
+      "width": 640,
+      "height": 640
+    }
+  }
+}

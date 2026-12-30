@@ -10,6 +10,7 @@
 			<a class="home-link" href="/">0seconds</a>
 			<div class="section-links">
 				<a href="/work" aria-current={page.url.pathname === '/work' ? 'page' : page.url.pathname.startsWith('/work/') ? 'location' : undefined}>Work</a>
+				<a data-sveltekit-preload-data="off" data-sveltekit-preload-code="off" href="/ant" aria-current={page.url.pathname === '/ant' ? 'page' : page.url.pathname.startsWith('/ant/') ? 'location' : undefined}>ANT</a>
 				<a href="/archive" aria-current={page.url.pathname === '/archive' ? 'page' : undefined}>Archive</a>
 				<a href="/live" aria-current={page.url.pathname === '/live' ? 'page' : undefined}>Live</a>
 				<a href="/info" aria-current={page.url.pathname === '/info' ? 'page' : undefined}>Info</a>
@@ -25,6 +26,7 @@
 		<span class="footer-identity">0seconds</span>
 		<nav class="footer-links" aria-label="Footer navigation">
 			<a href="/work">Work</a>
+			<a data-sveltekit-preload-data="off" data-sveltekit-preload-code="off" href="/ant">ANT</a>
 			<a href="/archive">Archive</a>
 			<a href="/live">Live</a>
 			<a href="/info">Info</a>
