@@ -6,4 +6,4 @@
 <a class="route-back" href={'/ant#room-'+back}>← ANT / Atlas</a>
 <header class="detail-head"><p class="eyebrow">ANT / Separate material histories</p><h1>{title}</h1><p class="lead">{subtitle}</p><p class="body-text note">{note}</p></header>
 <ProcessChronicle {id}/>
-<div class="inline-links"><a href="/ant#room-early">Main / formation ↗</a><a href="/ant/lineage">Source chronology ↗</a><a href="/ant#studio">Independent studies ↗</a></div>
+<div class="inline-links"><a href="/ant#room-early">Main / formation ↗</a><a href="/ant/lineage">Lineage ↗</a><a href="/ant#studio">Independent studies ↗</a></div>

@@ -2,7 +2,7 @@
 export type RelationKind='archive'|'documented'|'theme'|'observation';
 export type Relation={from:string;to:string;kind:RelationKind;label:string;sharedQuestion?:string};
 const r=(from:string,to:string,kind:RelationKind,label:string):Relation=>({from,to,kind,label});
-export const kinds:Record<RelationKind,string>={archive:'Verified selected archive ancestry',documented:'Documented conceptual return / reuse',theme:'Curatorial thematic comparison',observation:'Recorded observation / state'};
+export const kinds:Record<RelationKind,string>={archive:'Source ancestry',documented:'Documented influence',theme:'Shared question',observation:'Recorded states'};
 export const questions=[
  {id:'q-absence',short:'Absence',title:'What remains after absence?'},
  {id:'q-relation',short:'Relations',title:'When does a relation become material?'},
@@ -10,43 +10,43 @@ export const questions=[
  {id:'q-time',short:'Time',title:'Whose time is it?'}
 ];
 export const atlasRelations:Relation[]=[
- r('origin2023','push','theme','Separate precedents: direct and indirect influence, pushing and pulling.'),
- r('push','early','theme','A separate Push–Pull visual and conceptual precedent; not verified Git ancestry.'),
- r('early','birth','observation','An October Plate state; not the next frame of one continuous film.'),
- r('early','strata','archive','Selected main archive lineage: contact, material birth and later local material history.'),
- r('early','neon-history','theme','Independent Neon experiment archived at the December main tip; not a merged code branch.'),
- r('strata','dec-fork','archive','Hydrogen sequence shares verified December main ancestry with Silk.'),
- r('strata','silk','archive','Silk descends from the selected December main archive, with intervening revisions omitted.'),
- r('silk','loam','archive','Verified selected archive revisions: Silk Forest to Loam.'),
- r('loam','section','archive','Verified selected archive revisions: Loam to Section.'),
- r('section','understory','archive','Verified selected archive revisions: Section to Understory.'),
- r('understory','hanji','archive','Verified selected archive ancestry into Aftersoil / Hanji.'),
- r('hanji','hanji-fork','archive','Verified shared Aftersoil ancestor of independent parallel material research.'),
- r('hanji','verso','archive','Verified selected Aftersoil / Hanji to Verso ancestor relation.'),
+ r('origin2023','push','theme','Two separate studies of pushing, pulling and influence.'),
+ r('push','early','theme','Push–Pull returns as an artistic question in ANT.'),
+ r('early','birth','observation','The first Plate is a recorded state of the October studies.'),
+ r('early','strata','archive','Contact, material birth and depth grow within the main source line.'),
+ r('early','neon-history','theme','Neon independently revisits material history through fracture and residual stress.'),
+ r('strata','dec-fork','archive','Hydrogen and Silk share the December main source.'),
+ r('strata','silk','archive','Silk grows from the December main source.'),
+ r('silk','loam','archive','Loam grows from Silk Forest.'),
+ r('loam','section','archive','Section follows Loam.'),
+ r('section','understory','archive','Understory follows Section.'),
+ r('understory','hanji','archive','Understory leads to Aftersoil / Hanji.'),
+ r('hanji','hanji-fork','archive','Separate material experiments share this Aftersoil origin.'),
+ r('hanji','verso','archive','Verso grows from Aftersoil.'),
  r('verso','oneiric','archive','Selected archived ancestry toward the reserved Oneiric study.'),
  r('oneiric','afterimage','archive','Verified selected archive ancestry from the reserved study toward Afterimage.'),
- r('loam','studio-ecdysis','documented','Ecdysis working notes explicitly return to Loam’s root/center listening.'),
- r('studio-ecdysis','studio-object','documented','Object Loop notes describe reused Ecdysis gait/render material, with a different material loop.'),
- r('studio-object','studio-ink-pool','documented','Working notes describe an independent material direction; reuse/inspiration is not Git ancestry.'),
- r('q-absence','strata','theme','Compare persistent material after bodies leave.'),
- r('q-absence','neon-history','theme','Compare what changes when external drive ceases.'),
+ r('loam','studio-ecdysis','documented','Ecdysis returns to Loam’s different root and centre listening roles.'),
+ r('studio-ecdysis','studio-object','documented','Object Loop borrows Ecdysis motion and rendering for a new material loop.'),
+ r('studio-object','studio-ink-pool','documented','Ink Pool takes the material inquiry in its own direction.'),
+ r('q-absence','strata','theme','Material can persist after bodies leave.'),
+ r('q-absence','neon-history','theme','Residual stress remains when the drive ceases.'),
  r('q-absence','preserved','theme','Negative Cast makes absence a changed sounding condition.'),
  r('q-absence','studio-ink-pool','theme','Ink Pool drying and marbling can persist without ants.'),
  r('q-listening','loam','theme','Root and center can have different listening roles.'),
- r('q-listening','section','theme','Compare same-place listening variants with changed sound.'),
+ r('q-listening','section','theme','A place can be heard in different ways.'),
  r('q-listening','studio-ecdysis','theme','What reaches the ear is not identical to the view.'),
  r('q-listening','studio-saltbridge','theme','A temporary bonded route can carry a vibration.'),
  r('q-relation','hanji','theme','A past root interval can return through a later root; paper renders moisture and pigment.'),
  r('q-relation','hanji-fork','theme','Seep and Suture ask different relational-material questions from the same ancestor.'),
- r('q-relation','studio-object','theme','Compare joints and crossings as independent material bodies.'),
- r('q-time','hanji','theme','Compare a remembered interval with independent temporal histories.'),
+ r('q-relation','studio-object','theme','Joints and crossings become material bodies.'),
+ r('q-time','hanji','theme','An interval can remain after its original bodies leave.'),
  r('q-time','oneiric','theme','Independent-world observation reserved.'),
- r('q-time','afterimage','theme','Compare a shared initial body with diverging histories.')
+ r('q-time','afterimage','theme','One body can become two histories.')
 ];
 const other=[
- r('preserved','strata','theme','Curatorial comparison: absence and retained material; Negative Cast inverts the accumulating route.'),
- r('studio-ink-pool','hanji','theme','Curatorial comparison: pigment, moisture and conditions that persist; distinct material systems, not direct influence.'),
- r('strata','studio-living','documented','Living Canvas BRAINSTORM_NEON.md explicitly returns to ANT main’s persistent substrate, absence and November generative direction; not Git ancestry.')
+ r('preserved','strata','theme','Negative Cast reverses the accumulating route: absence changes the material.'),
+ r('studio-ink-pool','hanji','theme','Pigment, moisture and what remains after the bodies leave.'),
+ r('strata','studio-living','documented','Living Canvas returns to main’s persistent substrate, absence and the November artistic direction.')
 ];
 export const directRelations=[...atlasRelations.filter(e=>!e.from.startsWith('q-')),...other];
 export const questionMembers=(id:string)=>atlasRelations.filter(e=>e.from===id&&e.kind==='theme');

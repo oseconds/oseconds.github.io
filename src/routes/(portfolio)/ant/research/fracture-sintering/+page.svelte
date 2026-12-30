@@ -1,2 +1,2 @@
 <script lang="ts">import ArchivePage from '$lib/ant/ArchivePage.svelte';</script>
-<ArchivePage id="fracture-sintering" title="Fracture–sintering" subtitle="What remains when the drive stops?" note="An independent AIS Neon material experiment archived on 1 December. The archived source was replayed on 30 December; these viewing copies record that replay, not historical screenshots or an adopted production branch." back="neon-history"/>
+<ArchivePage id="fracture-sintering" title="Fracture–sintering" subtitle="What remains when the drive stops?" note="Neon explores what remains in a material after its drive ceases. The 1 December experiment is shown in a replay from 30 December." back="neon-history"/>

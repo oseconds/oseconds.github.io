@@ -28,8 +28,8 @@
  };
 </script>
 <div class="depth-atlas" id="lineage">
- <div class="atlas-key" aria-label="Map relations"><span><i class="solid"></i> Verified selected source ancestry</span><span><i class="documented"></i> Documented creative return</span><span><i class="theme"></i> Curatorial / shared question</span><span><i class="observation"></i> Recorded observation</span></div>
- <p class="key-note">The geography shows relationships, not a ranking or exact timescale. Hover or focus a chamber for its connections; open it for the full source and observations.</p>
+ <div class="atlas-key" aria-label="Map relations"><span><i class="solid"></i> Source ancestry</span><span><i class="documented"></i> Documented influence</span><span><i class="theme"></i> Shared question</span><span><i class="observation"></i> Recorded states</span></div>
+ <p class="key-note">Follow related worlds and shared questions. Hover or focus a chamber to see its connections, then enter to explore.</p>
  <div class="relation-controls" aria-label="Highlight shared questions"><span>Shared questions</span>{#each questions as q}<button type="button" aria-pressed={selectedQuestion===q.id} title={q.title} aria-label={q.title} onclick={()=>chooseQuestion(q.id)}>{q.short}</button>{/each}</div>
  <span class="sr-only" aria-live="polite">{announcement}</span>
  <div class="atlas-field" id="works" style={'--map-ratio:'+width+'/'+height}>
@@ -63,7 +63,7 @@
     <div class="family-heading"><h2>{family.title}</h2><p>{family.note}</p></div>
     {#each chambers.filter(r=>r.family===family.id) as room}
      {@const m=image(room)}
-     {#if room.id==='studio-ecdysis'}<div class="working-heading"><h3>Working directions</h3><p>Dated snapshot · 30 December</p></div>{/if}
+     {#if room.id==='studio-ecdysis'}<div class="working-heading"><h3>Working directions</h3><p>30 December</p></div>{/if}
      {@const linked=roomRelated(room.id)}
      <div class="room-entry">
      <a class="depth-room" class:primary={primaryRooms.includes(room.id)} class:dimmed={dim(room.id)} class:connected={connected(room.id)} class:selected-room={scene.room===room.id} id={'room-'+room.id} href={room.href} style={place(room)} onpointerenter={(e)=>{if(e.pointerType!=='touch')hovered=room.id}} onpointerleave={()=>{if(hovered===room.id)hovered=''}} onfocus={()=>focusRoom(room.id)} onblur={()=>{if(focused===room.id)focused=''}} data-room={room.id}>
@@ -74,7 +74,7 @@
        <path data-mobile-contour={room.id} d={contour(room,true)} fill="#f2f0eb" stroke="#bcb9b1" stroke-width="1.6"/>
        {#if m}<image href={m.src} x="-3" y="-3" width={room.w+6} height={room.h+6} preserveAspectRatio={room.focus??'xMidYMid slice'} clip-path={'url(#mobile-depth-'+room.id+')'}/>{:else}<text class="missing" x={room.w/2} y={room.h/2} text-anchor="middle">{room.id==='oneiric'?'Observation reserved':'Archive observation reserved'}</text>{/if}
       <path d={contour(room,true)} class="mobile-focus" class:related={connected(room.id)} class:highlight={scene.room===room.id} fill="none"/></svg>
-      <span class="sr-only">{m?'Open the full work and source observations.':'Observation reserved. Open the study record.'}</span>
+      <span class="sr-only">{m?'Open the work and observations.':'Observation reserved. Open the study record.'}</span>
      </a>
      <div class="mobile-relations" aria-label={'Related worlds for '+room.title}><span>Related:</span>{#each linked as edge}<a href={'#room-'+peer(edge,room.id)} title={edge.label} aria-label={name(peer(edge,room.id))+' · '+kinds[edge.kind]+(edge.sharedQuestion?' · '+questionTitle(edge.sharedQuestion):'')}><i class={edge.kind}></i>{name(peer(edge,room.id))}</a>{/each}</div>
      </div>

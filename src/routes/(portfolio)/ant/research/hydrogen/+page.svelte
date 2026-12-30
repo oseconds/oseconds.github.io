@@ -1,2 +1,2 @@
 <script lang="ts">import ArchivePage from '$lib/ant/ArchivePage.svelte';</script>
-<ArchivePage id="hydrogen" title="Three material answers" subtitle="Acoustic crust, tectonic crust, cleavage." note="One sequential Hydrogen research branch shares the December main ancestor with Silk. The three passes investigate distinct material behaviors; the later Silk line did not merge the cleavage research." back="dec-fork"/>
+<ArchivePage id="hydrogen" title="Three material answers" subtitle="Acoustic crust, tectonic crust, cleavage." note="Three material experiments grow from the same December source as Silk, following their own questions of pressure and connectivity." back="dec-fork"/>

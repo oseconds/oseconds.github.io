@@ -7,7 +7,7 @@ export const groups=[
  {id:'origins',title:'Origins',note:'Separate artistic roots'},
  {id:'formation',title:'ANT main',note:'Formation, depth and a persistent world'},
  {id:'material',title:'Material research',note:'Parallel experiments / December'},
- {id:'silk-family',title:'Silk family',note:'Selected archive ancestry and independent expressions'},
+ {id:'silk-family',title:'Silk family',note:'Related worlds and independent expressions'},
  {id:'studio',title:'Open studio',note:'Working and preserved independent studies'}
 ];
 const r=(id:string,family:string,title:string,date:string,note:string,href:string,frame:string,x:number,y:number,w:number,h:number,shape:number,canvas=false,focus?:string):AtlasRoom=>({id,family,title,date,note,href,frame:{id:frame,canvas},x,y,w,h,shape,focus});
@@ -15,25 +15,25 @@ export const chambers:AtlasRoom[]=[
  r('origin2023','origins','ANT / 2023','Original art journal','Bodies, boundaries and pushing back.','/ant/origins#process-ant2023','ant2023-final',69,194,236,154,0),
  r('push','origins','Push–Pull','21 Aug 2026 · replay','Dots become articulated bodies.','/ant/origins#process-precursors','push-body',111,484,229,164,5),
  r('early','formation','Contact / Plate','October 2026 · main','A foot leaves a material condition.','/ant/early#process-contact','contact-growth',436,187,410,407,4,true),
- r('birth','formation','First birth','5–6 Oct · state','Recorded Plate state.','/ant/early#process-birth','first-birth',890,520,142,143,2,true),
+ r('birth','formation','First birth','5–6 Oct','The first Plate.','/ant/early#process-birth','first-birth',890,520,142,143,2,true),
  r('strata','formation','Depth, memory, other bodies','Oct–Nov 2026 · main','What is buried, what guides, what persists.','/ant/early#process-strata','plate-600',481,767,415,325,1,true,'xMidYMid slice'),
- r('neon-history','material','Fracture–sintering','1 Dec · AIS Neon / replay','What remains when the drive stops?','/ant/research/fracture-sintering','neon-replay-residue',1076,201,282,184,6),
- r('dec-fork','material','Hydrogen','1–2 Dec · research sequence','Acoustic crust → tectonic crust → cleavage.','/ant/research/hydrogen','hydrogen-cleavage',1040,625,327,227,2),
+ r('neon-history','material','Fracture–sintering','1 Dec · Neon / replay','What remains when the drive stops?','/ant/research/fracture-sintering','neon-replay-residue',1076,201,282,184,6),
+ r('dec-fork','material','Hydrogen','1–2 Dec · research','Acoustic crust → tectonic crust → cleavage.','/ant/research/hydrogen','hydrogen-cleavage',1040,625,327,227,2),
  r('preserved','studio','Preserved studies','Independent studies · Dec','What remains after bodies leave?','/ant/studies#preserved','study-negative',50,878,305,175,7),
- r('silk','silk-family','Silk Forest','12 Dec · selected archive','Routes become resonant threads.','/ant/silk','poster:silk',59,1277,486,264,3),
- r('loam','silk-family','Loam','12 Dec · selected archive','The carrier travels; its root stays.','/ant/loam','poster:loam',596,1342,362,207,5),
- r('section','silk-family','Section','12 Dec · selected archive','A place remains; change what is heard.','/ant/section','poster:section',1081,1190,276,181,8),
+ r('silk','silk-family','Silk Forest','12 Dec','Routes become resonant threads.','/ant/silk','poster:silk',59,1277,486,264,3),
+ r('loam','silk-family','Loam','12 Dec','The carrier travels; its root stays.','/ant/loam','poster:loam',596,1342,362,207,5),
+ r('section','silk-family','Section','12 Dec','A place remains; change what is heard.','/ant/section','poster:section',1081,1190,276,181,8),
  r('studio-ecdysis','studio','Ecdysis / Seam','30 Dec · working','A membrane cracks, leaks and leaves a trace.','/ant/studies#study-ecdysis','studio:ecdysis',52,1729,255,155,0),
- r('studio-saltbridge','studio','Saltbridge','30 Dec · earlier exploration','A bonded path can carry a vibration.','/ant/studies#study-saltbridge','studio-saltbridge',353,1773,236,136,8),
- r('studio-living','studio','Living Canvas','30 Dec · working matrix','Bodies, surfaces and contact make a stroke.','/ant/studies#study-living','studio:living',95,1998,304,173,7),
+ r('studio-saltbridge','studio','Saltbridge','30 Dec · exploration','A bonded path can carry a vibration.','/ant/studies#study-saltbridge','studio-saltbridge',353,1773,236,136,8),
+ r('studio-living','studio','Living Canvas','30 Dec · working','Bodies, surfaces and contact make a stroke.','/ant/studies#study-living','studio:living',95,1998,304,173,7),
  r('studio-object','studio','Object Loop','30 Dec · working','Paper, film, joints and scars change each other.','/ant/studies#study-object','studio:object',428,2072,222,147,6),
- r('studio-ink-pool','studio','Ink Pool','30 Dec · completed exp2/3 observations','Wet pigment, paper strain and holes.','/ant/studies#study-ink-pool','study-ink-pool-crossing',52,2302,324,190,3),
- r('understory','silk-family','Understory','13 Dec · selected archive','Moving seeds open temporary routes.','/ant/understory','poster:understory',1055,1560,312,187,1),
- r('hanji','silk-family','Hanji / Aftersoil','15 Dec · selected archive','The earth remembers an interval.','/ant/hanji','poster:hanji',684,1841,501,315,7,false,'xMidYMid slice'),
+ r('studio-ink-pool','studio','Ink Pool','30 Dec · material study','Wet pigment, paper strain and holes.','/ant/studies#study-ink-pool','study-ink-pool-crossing',52,2302,324,190,3),
+ r('understory','silk-family','Understory','13 Dec','Moving seeds open temporary routes.','/ant/understory','poster:understory',1055,1560,312,187,1),
+ r('hanji','silk-family','Hanji / Aftersoil','15 Dec','The earth remembers an interval.','/ant/hanji','poster:hanji',684,1841,501,315,7,false,'xMidYMid slice'),
  r('hanji-fork','silk-family','Other material answers','15 Dec · parallel research','When does a relationship become material?','/ant/studies#parallel-2026','studio:petal',1094,2322,260,166,5),
- r('verso','silk-family','Verso','15 Dec · selected archive','Matter leaves an impression on the other side.','/ant/verso','poster:verso',748,2291,255,257,6,false,'xMidYMax slice'),
+ r('verso','silk-family','Verso','15 Dec','Matter leaves an impression on the other side.','/ant/verso','poster:verso',748,2291,255,257,6,false,'xMidYMax slice'),
  r('oneiric','silk-family','Oneiric study','December · reserved','Observation reserved.','/ant/oneiric','reserved',438,2574,513,273,9),
- r('afterimage','silk-family','While We Were One','27 Dec · selected archive','One body becomes two separate histories.','/ant/afterimage','poster:afterimage',1020,2682,347,193,2)
+ r('afterimage','silk-family','While We Were One','27 Dec','One body becomes two separate histories.','/ant/afterimage','poster:afterimage',1020,2682,347,193,2)
 ];
 // Explicit caption regions are separate from image bounds. Dates, titles and
 // questions occupy deliberate whitespace even on ultrawide viewports.
@@ -50,11 +50,11 @@ export const captionRegions:Record<string,{x:number;y:number;w:number}>={
 };
 export const primaryRooms=['early','silk','hanji','oneiric'];
 export const fieldLabels=[
- {x:70,y:45,text:'ORIGINS / SEPARATE REPOSITORIES'},
+ {x:70,y:45,text:'ORIGINS / ARTISTIC ROOTS'},
  {x:439,y:36,text:'ANT MAIN / MATERIAL FORMATION'},
  {x:1068,y:45,text:'INDEPENDENT MATERIAL RESEARCH'},
- {x:59,y:1131,text:'SILK FAMILY / SELECTED ARCHIVED LINEAGE'},
- {x:52,y:1600,text:'WORKING DIRECTIONS / DATED SNAPSHOT'}
+ {x:59,y:1131,text:'SILK FAMILY / SOURCE LINEAGE'},
+ {x:52,y:1600,text:'WORKING DIRECTIONS / DECEMBER'}
 ];
 // Verified selected archive ancestry. Necks route around fixed caption
 // pockets and begin/end inside the exact apertures.

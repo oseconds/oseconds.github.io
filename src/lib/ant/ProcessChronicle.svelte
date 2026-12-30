@@ -13,19 +13,19 @@
 <section class="process-chapter" id={archive?'process':'observations'}>
  <div class="process-intro">
   <div><p class="eyebrow">{archive?'ANT / A history of conditions':'ANT / Further observations'}</p><h2>{title}</h2></div>
-  <p>{archive?'Selected evidence: original recorded states and explicitly labeled later replays, not a list of every commit.':'Actual recorded alternatives help distinguish a change in the world, a matched intervention and a change in how it is observed.'}</p>
+  <p>{archive?'Selected moments trace how the world took shape. Later replays are dated.':'Earlier forms, alternate conditions and new ways of listening.'}</p>
  </div>
   {#if archive}<nav class="process-nav" aria-label="Historical studies">{#each records as item}<a href={'#process-'+item.id}>{item.title}</a>{/each}</nav>{/if}
- {#if id==='early'}<div class="moved-records" aria-label="Separate historical branches">{#each earlyRecords.filter(n=>n.id in moved) as item}<p id={'process-'+item.id}><a href={moved[item.id].href}>{item.title} ↗</a> <span>Separate archive · {item.date}</span></p>{/each}</div>{/if}
+ {#if id==='early'}<div class="moved-records" aria-label="Separate historical branches">{#each earlyRecords.filter(n=>n.id in moved) as item}<p id={'process-'+item.id}><a href={moved[item.id].href}>{item.title} ↗</a> <span>Separate study · {item.date}</span></p>{/each}</div>{/if}
  {#if id==='hydrogen'}<nav class="inline-links" aria-label="Three Hydrogen passes"><a href="#pass-1">Acoustic crust ↓</a><a href="#pass-2">Tectonic crust ↓</a><a href="#pass-3">Cleavage ↓</a></nav>{/if}
  {#snippet notes()}
   {#each records as record}
   <article id={'process-'+record.id} class="process-record">
-   <div class="record-head"><div><p class="eyebrow">{record.date}</p><p class="status">{record.status}</p><h3>{record.title}</h3>{#if record.id in moved && id!=='early'}<p class="meta"><a href={'/ant#room-'+moved[record.id].back}>Return to this chamber ↗</a></p>{:else if id==='early' && record.id in doors}<p class="meta"><a href={'/ant#room-'+doors[record.id]}>Return to this chamber ↗</a></p>{/if}</div><p>{record.description}</p></div>
+   <div class="record-head"><div><p class="eyebrow">{record.date}</p><p class="status">{record.status}</p><h3>{record.title}</h3>{#if record.id in moved && id!=='early'}<p class="meta"><a href={'/ant#room-'+moved[record.id].back}>Back to the atlas ↗</a></p>{:else if id==='early' && record.id in doors}<p class="meta"><a href={'/ant#room-'+doors[record.id]}>Back to the atlas ↗</a></p>{/if}</div><p>{record.description}</p></div>
    {#if record.images.length}<div class="observation-strip" class:single={record.images.length===1} class:four={record.images.length>=4}>
     {#each record.images as im,i}<figure id={record.id==='hydrogen'?i===0?'pass-1':i===2?'pass-2':i===3?'pass-3':undefined:undefined}><div class="evidence-image"><ProcessStill id={im.id} alt={im.alt??im.caption} canvas={im.canvas??false} linked/></div><figcaption>{im.caption}</figcaption></figure>{/each}
    </div>{/if}
-   <div class="finding"><p>{record.finding}</p><details><summary>Evidence and source record</summary><p><code>{record.source}</code></p><p class="meta">Open any provided still for its unmasked viewing copy; no film or executable is loaded by this archive section.</p></details></div>
+   <div class="finding"><p>{record.finding}</p><details><summary>Source notes</summary><p><code>{record.source}</code></p><p class="meta">Open a still to see its full image.</p></details></div>
   </article>
   {/each}
  {/snippet}

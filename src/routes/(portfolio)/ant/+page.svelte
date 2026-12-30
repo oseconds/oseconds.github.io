@@ -10,8 +10,8 @@
 </header>
 <DepthAtlas/>
 <footer class="atlas-end">
- <div id="worlds"><h2>Live editions</h2><p>Six archived worlds run only when opened. Their sound is opt-in.</p><div class="edition-links">{#each worlds as pair}{@const url=worldPath(pair[0])}{#if url}<a href={url}>{pair[1]} ↗</a>{:else}<span>{pair[1]} · edition reserved</span>{/if}{/each}</div></div>
- <div id="comparisons"><h2>Observations &amp; records</h2><p><a href="/ant/comparisons">Studies in comparison ↗</a><br/><a href="/ant/lineage">Source chronology, forks and technical evidence ↗</a><br/><a href="/ant/studies">Working and preserved studies ↗</a></p></div>
+ <div id="worlds"><h2>Live editions</h2><p>Enter six archived worlds. Turn on sound when you want to listen.</p><div class="edition-links">{#each worlds as pair}{@const url=worldPath(pair[0])}{#if url}<a href={url}>{pair[1]} ↗</a>{:else}<span>{pair[1]} · edition reserved</span>{/if}{/each}</div></div>
+ <div id="comparisons"><h2>Observations &amp; records</h2><p><a href="/ant/comparisons">Studies in comparison ↗</a><br/><a href="/ant/lineage">Lineage and material research ↗</a><br/><a href="/ant/studies">Working and preserved studies ↗</a></p></div>
 </footer>
 <style>
  .atlas-mast{max-width:1328px;margin:-28px auto 18px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
